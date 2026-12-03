@@ -65,6 +65,12 @@
   thumb: https://i.ytimg.com/vi/2LRIAfng7eA/mqdefault.jpg
   category: AI
   description: Conference talks. Some are thinly veiled sales pitches.
+- name: Ray Amjad
+  url: https://www.youtube.com/@RAmjad
+  feed: https://www.youtube.com/feeds/videos.xml?channel_id=UCLA7cJBnqr0nLF2bQBD9uUg
+  thumb: https://i.ytimg.com/vi/SfzT8cR8aek/mqdefault.jpg
+  category: AI
+  description: Some good beginner-level videos. Can lean towards the latest thing.
 - name: Nate B Jones
   url: https://www.youtube.com/@NateBJones
   feed: https://www.youtube.com/feeds/videos.xml?channel_id=UC0C-17n9iuUQPylguM1d-lQ
@@ -95,3 +101,9 @@
   thumb: https://i.ytimg.com/vi/ChsbhUjFrn4/mqdefault.jpg
   category: AI
   description: What I send people starting out with AI coding.
+- name: Matt Pocock
+  url: https://www.youtube.com/@mattpocockuk
+  feed: https://www.youtube.com/feeds/videos.xml?channel_id=UCswG6FSbgZjbWtdf_hMLaow
+  thumb: https://i.ytimg.com/vi/jVBlkOF8sHk/mqdefault.jpg
+  category: AI
+  description: A solid, simple approach to writing good agent skills.

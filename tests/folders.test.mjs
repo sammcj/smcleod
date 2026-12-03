@@ -51,7 +51,7 @@ const items = f => read(f).split(/^- /m).slice(1).map(block =>
 
 test('every YouTube card reads a channel or playlist feed by id, with a stored thumbnail for when it fails', () => {
   const list = items('data/youtube.yaml');
-  assert.equal(list.length, 18);
+  assert.equal(list.length, 20);
   for (const it of list) {
     assert.match(it.url, /^https:\/\/www\.youtube\.com\//, it.name);
     // @handle and /c/ URLs have no feed of their own, so each resolves to its channel id once, by hand
