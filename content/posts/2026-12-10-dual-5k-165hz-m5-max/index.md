@@ -1,7 +1,7 @@
 ---
 title: 'Dual 5K 165Hz Monitors on an M5 Max MacBook Pro'
 date: 2026-12-10T01:00:00+11:00
-tags: ['apple', 'monitor', 'hardware', '5k', 'macos']
+tags: ['apple', 'monitor', 'hardware', '5k', 'macOS']
 author: 'Sam McLeod'
 draft: false
 description: "Apple's M5 Max specs are wrong"
