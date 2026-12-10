@@ -15,35 +15,24 @@ And as it turns out - despite what Apple's documentation may have you thinking, 
 My criteria for choosing new monitors were:
 
 - At least full 5K (5120x2880)
-- At most 27" (even 2x 27" is slightly too wide - I would have taken 5K 24" if they existed!)
+- At most 27"
 - Run at 120Hz or higher
-- Not be ultra-wide
 - Suitable for text / coding
 - Both work at the same time on my M5 Max MacBook Pro
+- _Not_ ultra-wide or curved
 
 ## Apple's specs
 
 Apple's [display support page](https://support.apple.com/en-us/149458) for the M5 Max lists two external displays at up to 5K 120Hz (or 8K 60Hz, or 4K 240Hz). Their specs suggest 5K is limited to 120Hz, so a lot of people assume it won't work - but it does.
 
-These are **wrong**:
+Apple's _claimed_ maximum refresh rates per external display, over Thunderbolt or HDMI:
 
-> Two displays
->
-> On both displays:
->   Up to 8K (7680 x 4320) at 60Hz over Thunderbolt or HDMI
->   or up to 5K (5120 x 2880) at 120Hz over Thunderbolt or HDMI
->   or up to 4K (3840 x 2160) at 240Hz over Thunderbolt or HDMI
->
-> Three displays
->
-> On two displays:
->   Up to 6K (6144 x 3456) at 60Hz over Thunderbolt or HDMI
->   or up to 4K (3840 x 2160) at 144Hz over Thunderbolt or HDMI
->
-> On the third display:
->   Up to 8K (7680 x 4320) at 60Hz over Thunderbolt or HDMI
->   or up to 5K (5120 x 2880) at 120Hz over Thunderbolt or HDMI
->   or up to 4K (3840 x 2160) at 240Hz over Thunderbolt or HDMI
+| Displays connected       | 8K   | 6K   | 5K        | 4K    |
+| ------------------------ | ---- | ---- | --------- | ----- |
+| 2 (each)                 | 60Hz | -    | 120Hz     | 240Hz |
+| 3 (two of them)          | -    | 60Hz | -         | 144Hz |
+| 3 (the third)            | 60Hz | -    | 120Hz     | 240Hz |
+| **2 (what I'm running)** | -    | -    | **165Hz** | -     |
 
 ## Sweet, sweet pixels
 
@@ -86,12 +75,27 @@ Shout out to a neat little tool I found called "[nubless](https://github.com/win
 
 ## Would I recommend these monitors for desktop / coding?
 
-Absolutely! You do have to make some tweaks to the default settings.
+Yes, once you've changed some of the default settings (below).
+
+### Pros
+
+- Excellent colours (after calibrating them).
+- Very bright.
+- Clean, crisp text.
+- Perfect resolution for macOS at 27" (218 PPI, the same as Apple's Studio Display).
+- Smooth motion everywhere at 165Hz.
+- No noticeable performance impact on macOS.
+
+### Cons
+
+- The outer edges dim slightly (a vignette), I really noticed this at first coming from the UltraFine, but as the weeks went on I got used to it and it's not as noticeable anymore.
+- The official LG software is an abhorrent abomination, quite honestly some of the worst software I've seen last decade (yes, it's really as bad as MS Teams). Install it once to update the firmware, then set it on fire.
+- Two 27" monitors side by side is too wide for me. I'd rather have a 27" and a 24", or even a 4:3 screen, but smaller screens with this resolution and refresh rate don't exist.
+
+### Settings I changed
 
 - Turning off dynamic settings: "Game Mode", "AI Colour", "AI Upscaling", "AI Scene Optimisation" and "Local Dimming" - these are all junk and result in inconsistent image quality.
 - Setting the R/G/B to 50/50/47 (the monitors are _far_ too blue / cool by default).
 - Reducing sharpness to 45.
 - Reducing the default brightness slightly.
 - Add a custom colour profile in macOS to further reduce the white point down to around 6300K.
-
-Set those settings once, and you've got a wonderful monitor with crisp, clear text and excellent colours.
