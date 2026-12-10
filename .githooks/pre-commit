@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Auto-replace smart quotes, em-dashes and en-dashes with plain ASCII in staged
+# Runs the unit tests, then auto-replaces smart quotes, em-dashes and en-dashes with plain ASCII in staged
 # markdown. Re-stages the fixed file and lets the commit proceed.
 #
 # Aborts (non-zero) only if a file needs fixing AND has unstaged changes - this
@@ -8,6 +8,19 @@
 # Activate per clone with: git config core.hooksPath .githooks
 
 set -euo pipefail
+
+# Block commits that would fail CI's test steps. Root tests take about a second; the
+# theme's tests build its example site, so they only run when theme files are staged.
+if ! make --no-print-directory test >/dev/null 2>&1; then
+  echo "pre-commit: 'make test' failed. Run it to see the failures." >&2
+  exit 1
+fi
+if git diff --cached --name-only -- themes/deskbar | grep -q .; then
+  if ! make --no-print-directory -C themes/deskbar test >/dev/null 2>&1; then
+    echo "pre-commit: 'make -C themes/deskbar test' failed. Run it to see the failures." >&2
+    exit 1
+  fi
+fi
 
 mapfile -t files < <(git diff --cached --name-only --diff-filter=ACM -- '*.md' '*.markdown')
 

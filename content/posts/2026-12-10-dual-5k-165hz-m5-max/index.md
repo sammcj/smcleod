@@ -8,9 +8,9 @@ description: "Apple's M5 Max specs are wrong"
 searchHidden: false
 ---
 
-It took me a some time to pick monitors to replace my LG UltraFine 4K, I ended up going with two **LG UltraGear GM9**s, which are 5K at 165Hz.
+It took me some time to pick monitors to replace my LG UltraFine 4K, I ended up going with two **LG UltraGear GM9**s, which are 5K at 165Hz.
 
-And as it turns out - despite what Apple's documentation may have you thinking, macOS drives both at native 5120x2880 and 165Hz with no issues, along side the built-in 2k~ 120Hz display.
+And as it turns out - despite what Apple's documentation may have you thinking, macOS drives both at native 5120x2880 and 165Hz with no issues, alongside the built-in 2k~ 120Hz display.
 
 My criteria for choosing new monitors were:
 
@@ -25,7 +25,7 @@ My criteria for choosing new monitors were:
 
 Apple's [display support page](https://support.apple.com/en-us/149458) for the M5 Max lists two external displays at up to 5K 120Hz (or 8K 60Hz, or 4K 240Hz). Their specs suggest 5K is limited to 120Hz, so a lot of people assume it won't work - but it does.
 
-These are _*wrong*_:
+These are **wrong**:
 
 > Two displays
 >
@@ -78,7 +78,7 @@ Display 5: native 5120x2880 @ 165Hz (looks like 3360x1890, rendered 6720x3780)
 
 Displays 2 and 5 are the GM9s. Display 1 is the MacBook Pro's built-in panel.
 
-Them monitors are connected via HDMI (2.1), and USB-C to DisplayPort (2.1).
+The monitors are connected via HDMI (2.1), and USB-C to DisplayPort (2.1).
 
 Shout out to a neat little tool I found called "[nubless](https://github.com/winb1g/nubless-monitor-control)" (which saved me building one!) for controlling the GM9s from macOS:
 
@@ -94,4 +94,4 @@ Absolutely! You do have to make some tweaks to the default settings.
 - Reducing the default brightness slightly.
 - Add a custom colour profile in macOS to further reduce the white point down to around 6300K.
 
-Set those settings once, and you've got a wonderful monitor which crisp, clear text and excellent colours.
+Set those settings once, and you've got a wonderful monitor with crisp, clear text and excellent colours.
