@@ -1,0 +1,5 @@
+# Local builds (hugo server) only. Feed fetches take ~50s on a cold cache, so keep downloads longer than
+# production's 6h. hugo server --ignoreCache refreshes them.
+caches:
+  getresource:
+    maxAge: 48h

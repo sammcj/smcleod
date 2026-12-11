@@ -32,6 +32,7 @@
 
 ## Build and checks
 
+- `config/development/hugo.yaml` keeps remote fetches (feeds, previews) cached 48h for `hugo server`; production uses 6h from `hugo.yaml`. A cold cache adds ~50s.
 - `hugo server` holds the build lock. Side builds need `hugo --noBuildLock -d <dir>`.
 - After building, run `make check PUBLIC=<dir>`. It verifies posts, aliases, RSS, internal links and key pages. Missing link targets already in old content are listed in `scripts/known-broken-links.txt`.
 - Run `make test` at the repo root when `data/` or site tools change. CI runs it, and `tests/folders.test.mjs` pins each card folder's item count.
