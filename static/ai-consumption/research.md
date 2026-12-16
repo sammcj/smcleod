@@ -3,6 +3,7 @@
 Research conducted: 28 November 2025
 Updated: 3 July 2026 - see "July 2026 Update" at the end of this document for corrections and new data. Where the two conflict, the July 2026 section supersedes the original notes below.
 Updated: 2 September 2026 - see "September 2026 Update" (Knowable Magazine review) at the end of this document.
+Updated: 16 December 2026 - see "December 2026 Update" (OpenAI per-query report, then newer IEA, LBNL, company and AEMO data) at the end of this document. It supersedes the earlier figures it replaces.
 All data sources from 2024-2025 unless otherwise noted.
 
 ---
@@ -455,3 +456,84 @@ Trigger: Knowable Magazine, ["How much of a problem is AI's water use?"](https:/
 - Not read: the Masanet et al. 2025 review "The water use of data center workloads" (ScienceDirect returned 400). Knowable's framing from it (siting, local energy mix, climate and design decide the number) matches the page's existing position.
 
 **Update completed:** 2 September 2026
+
+## December 2026 Update
+
+Trigger: OpenAI, ["How much water and electricity does AI use?"](https://openai.com/index/how-much-water-and-electricity-does-ai-use/) (9 Dec 2026) and its technical report, [Inference Water and Energy Use](https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf) (Chun, Donnelly, Mohammad, Gaubert), both read in full. This section supersedes earlier notes where they conflict, mainly the 0.34 Wh / 0.32 mL Altman figures and the "boundary, not thirst" reading of the Mistral-Google gap.
+
+### OpenAI per-query figures (ChatGPT and Codex, July 2026)
+
+| Measure | Median | 90th percentile | Average |
+|---|---|---|---|
+| Energy (Wh) | 0.33 | 2.7 | 2.9 |
+| On-site water (mL) | 0.002 | 1.0 | 0.97 |
+| Electricity water, US sites (mL) | 0.91 | 11 | 11 |
+| Electricity water, no hydro (mL) | 0.55 | 4.9 | 5.7 |
+| Emissions, US sites (g CO₂e) | 0.15 | 1.5 | 1.5 |
+
+- Method: a 0.1% sample of queries, hourly GPU energy and data centre records from Google Cloud, Azure and CoreWeave, covering over 27% of inference capacity. Includes idle machines, CPUs, networking and facility overhead. Codex queries are reweighted to their share of traffic.
+- Exclusions: API traffic (under 10% of tokens), post-training, construction, hardware manufacture and user devices.
+- Verification: John Bistline (Watershed) reviewed the methodology without access to the data or code. No independent verification of the results.
+- Only 24% of the data (by compute capacity) has site-specific monthly water figures; the rest uses cloud-region averages, which OpenAI expects to bias water upward.
+- OpenAI suspects the 0.002 mL median comes from a non-evaporative site that also reports domestic water.
+- Electricity water is a range because reservoir evaporation is contested. OpenAI expects the true value to sit between the two rows. It also says on-site and electricity water should not be considered together, as they may come from different watersheds, so the page lists them separately.
+- Emissions are location-based. At the Google sites, market-based emissions are 89% lower.
+
+### Corrections this forced
+
+- **The average was understated ~8.5x.** The page multiplied 0.34 Wh by query volume, but that figure matches OpenAI's median. Totals now use the 2.9 Wh average and "typical query" comparisons use the 0.33 Wh median.
+- ChatGPT on-site water: 0.97 mL x 2.5B x 365 = ~885M L/yr (was 292M). US household leaks are ~3,800x that (was ~11,700x).
+- ChatGPT electricity water, new bar: 5.7-11 mL x 2.5B x 365 = ~5-10B L/yr. This applies a US rate to global volume.
+- ChatGPT energy: 2.9 Wh x 2.5B x 365 = ~2,650 GWh/yr (was 310 GWh).
+- Daily use: 3.6 queries x 2.9 Wh = ~10 Wh, so TV/streaming uses ~50x as much (was ~550x), or ~440x at the median. Queries per user now divides July 2025 volume by August 2025 users (700M). It was 2.8, from February 2026 users (900M). 22 average queries a day: 22 x 2.9 = ~64 Wh, ~8x below (was ~70x). Heavy users also send heavier queries, so long Codex jobs could use far more.
+- These totals pair July 2026 energy with July 2025 volume. No newer official daily volume was found on 16 December 2026. The average includes Codex, so it likely overstates chat-only use.
+- **Small number vs big number.** ChatGPT's on-site ~0.9B L/yr is ~1,200x below Morgan Stanley's 1,068B L. Electricity water closes only ~7-12x of that. The rest is scope: all AI data centres, growth to 2028 and chip-fab water. The page now says so instead of crediting the boundary alone.
+- **Viral 500 mL bottle.** Boundary alone doesn't explain it. Electricity water adds 5.7-11 mL to OpenAI's average query, which leaves the viral figure at least 40x higher.
+- **Mistral 45 mL vs Google 0.26 mL.** Mistral's is a lifecycle estimate that includes hardware manufacture and construction as well as electricity water. At OpenAI's US rate (2.0-3.8 L/kWh), electricity water would take Google's 0.24 Wh prompt to only ~0.7-1.2 mL.
+- **"Audited" removed.** Google's and OpenAI's figures are self-reported and not independently verified.
+
+### Added
+
+- **Heavy tail (derived).** The lighter half of queries use at most 0.5 x 0.33 = 0.165 Wh of the 2.9 Wh average (~6%). The 50th-90th percentile use at most 0.4 x 2.7 = 1.08 Wh. That leaves at least 57% for the top 10%.
+- **Efficiency.** Average energy per query fell 27% from March to July 2026, mostly from software, while tokens per query rose. On-site water fell 49%; OpenAI says traffic routing or seasonal cooling could explain part of it.
+- **Pretraining.** One unnamed recent flagship: 2.43 Wh per query served (ChatGPT, Codex and API) as of 7 October 2026, falling 34% month over month, trained in a closed-loop data centre with near-zero water use. OpenAI recommends against combining it with inference figures. The lifetime 60-90% inference share is now worded as an estimate.
+- **Emissions accounting.** Google's 0.03 g is market-based, confirmed in [Elsworth et al.](https://arxiv.org/abs/2508.15734), which puts its 2024 factors at 345 g/kWh location-based and 94 g/kWh market-based. It also includes ~0.01 g of Scope 1 and 3 emissions (mainly hardware manufacture), which OpenAI excludes.
+- **Independent context, as cited by OpenAI.** Microsoft's modelled median is 0.31 Wh and 0.004 mL, with 3.91 Wh for a long reasoning query (Oviedo et al., Joule 2026). LBNL puts 2023 US data centre water at 66B L on-site plus nearly 800B L for electricity, which backs the 66B figure previously taken from Knowable.
+
+### Errors found in the existing page
+
+- Quebec (32 g) vs Central US coal (1,000 g) is ~31x, not 16x.
+- The global AI water note said Morgan Stanley's 2028 figure used the same Scope 1+2 boundary. It also includes chip-fab water.
+- 17 Wh is about a minute of microwave use, not 10 seconds (data.json only).
+
+### Newer primary sources
+
+Each figure below was read in the original document on 16 December 2026, except where noted.
+
+**Replaced figures**
+
+- **US electricity share.** 192 TWh in 2024, 4.7% of US electricity. Reference case 649 TWh or 11.8% by 2030, range 521-843 TWh or 9.5-15.3% ([LBNL 2025 Update](https://escholarship.org/uc/item/33m6w3x0), June 2026). Replaces 4.4% (2023) and 6.7-12% by 2028. The 1.9% for 2018 comes from the 2024 report; the update says earlier years were revised slightly down.
+- **IEA citation was wrong.** 485 TWh, +17%, AI-focused +50% and 950 TWh by 2030 come from [Key Questions on Energy and AI](https://www.iea.org/reports/key-questions-on-energy-and-ai) (16 April 2026). Electricity 2026 was published on 6 February 2026, not December 2025.
+- **IEA projections.** 1,000 TWh by 2030 and 1,500 TWh by 2035 in the Stated Policies Scenario ([World Energy Outlook 2026](https://www.iea.org/reports/world-energy-outlook-2026), 19 November 2026). Replaces 950 and ~1,200 TWh. The report says more data centres are now expected than a year earlier, so the page's "central case unchanged" note is gone.
+- **Google.** 10,869M gal (41.1B L) consumed in 2025, up 34%; data centres alone 10,523M gal ([2026 Environmental Report](https://sustainability.google/files/google-2026-environmental-report.pdf)). The old "~9.9B gal" for 2025 was derived from replenishment, which covers freshwater only.
+- **Microsoft.** 8,170 ML consumed and 13,266 ML withdrawn in FY2025, whole company ([2026 Environmental Data Fact Sheet](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf)). FY2024 was restated from 5,807 to 6,693 ML after Microsoft found unreported volumes; earlier years were also recalculated with its FY2024 estimation method. Owned data centres averaged 0.27 L/kWh, 25% below 2022.
+- **ChatGPT users.** 1.2B weekly ([OpenAI DevDay recap](https://openai.com/index/devday-2026-recap/), September 2026). OpenAI's wording is "our collective 1.2B weekly users", so it may include other products. No newer official daily query volume was found.
+
+**Added**
+
+- **IEA water total.** All data centres worldwide consumed 885B L in 2025, of which 240B L was on site. Nearly 40% is electricity generation and about a quarter is cooling; the rest is chip manufacturing and primary energy supply (World Energy Outlook 2026, Box 1.10). It also puts ~30% of existing and planned global capacity in high water-stress areas. The page shows ChatGPT cooling as ~0.9 billion (885 million) to avoid confusion with this 885 billion.
+- **Conflict with the AI-only bar.** On-site plus electricity, the IEA total is ~590B L (240B plus nearly 40% of 885B). The older AI-only estimate runs to 765B L, so its upper end can't be right if the IEA is. The chart now shows both and says so. Golf's 2.01T L is ~2.3x the IEA's full 885B, and the page's golf headline now uses that in place of "3-6x every AI data centre", which rested on the older estimate.
+- **Electricity prices.** The same IEA report says "analysis does not yet show a clear relationship between growth in data centre capacity and increases in electricity prices". Added to the prices section beside the PJM evidence. The section heading no longer says "Not Water", and its subtitle now claims only what the PJM data shows.
+- **Meta.** 790M gal (2.99B L) consumed directly in 2025 and 26,101M gal (98.8B L) embedded in purchased electricity, 33x as much ([2026 Sustainability Report](https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf)). The electricity figure is before Meta's clean-energy offset, which would cut it to 3,497M gal.
+- **UC Riverside preprint.** 1,451 US data centres consumed 37.94B gal in 2024: 15.17B on site and 22.77B (86B L) at power plants, excluding hydropower reservoir evaporation. Their 128.1 TWh is about three-quarters of LBNL's 2023 national estimate ([Han et al.](https://arxiv.org/abs/2612.11647), 7 December 2026, not peer reviewed). Applying LBNL's 4.35 L/kWh, which counts reservoir evaporation, gives 153.0B gal (~580B L) off site for the same sites. Assumes 50% utilisation at every site. 55 subwatersheds supply half of the fresh water, and use peaks in July and August at ~35% above the monthly average.
+- **Method spread.** Assumptions seen in US studies can move one 2030 estimate ~24-fold ([Masanet](https://arxiv.org/abs/2610.04735), October 2026 preprint review of 31 studies). The case multiplies high and low choices for hydropower, PUE and other inputs.
+- **Modelled query energy.** 0.31 Wh median (IQR 0.16-0.60) for a typical query and 3.91 Wh (IQR 2.15-7.05) for a long one, for models above 200B parameters on H100 servers ([Oviedo et al., Joule](https://www.microsoft.com/en-us/research/publication/energy-use-of-ai-inference-efficiency-pathways-and-test-time-scaling/), April 2026). The 3.91 Wh figure was read in the [arXiv version](https://arxiv.org/abs/2509.20241); the journal page blocked access.
+- **Australia.** ~5 TWh in 2025-26 (2.8% of National Electricity Market consumption), ~15 TWh by 2029-30 and ~34 TWh (13%) by 2035-36 under Step Change; ~52 TWh in the high-growth sensitivity ([AEMO 2026 ESOO](https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-electricity-statement-of-opportunities.pdf?rev=4f2e73fbd906456288198fdbc24b335a&sc_lang=en)).
+
+**Considered and left out**
+
+- Amazon's 2.5B gal for 2025 is water withdrawn, so it can't sit beside the consumption bars. Not checked at source.
+- Coding agent energy (TokWatt, October 2026) rests on two people's usage logs.
+- Anthropic has published no energy or water figures that this search found.
+
+**Update completed:** 16 December 2026

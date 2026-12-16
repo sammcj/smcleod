@@ -1009,6 +1009,10 @@
     .highlight-box strong {
       color: var(--accent-purple);
     }
+
+    .highlight-box a {
+      color: inherit;
+    }
   </style>
 </head>
 <body>
@@ -1055,7 +1059,7 @@
   <!-- Hero Section -->
   <section class="hero">
     <p class="hero-provenance">
-      Data compiled from the IEA, LBNL, EPA, USGS, USDA, ASCE, GCSAA/USGA, OpenAI, Google, Mistral, Epoch AI, Hugging Face, ML.Energy, Pew Research, PJM, Harvard/UCLA, Cornell, MIT Technology Review, and other sources (2024-2026). Last updated 2 September 2026.
+      Data compiled from the IEA, LBNL, EPA, USGS, USDA, ASCE, GCSAA/USGA, OpenAI, Google, Mistral, Epoch AI, Hugging Face, ML.Energy, Pew Research, PJM, AEMO, Harvard/UCLA, Cornell, MIT Technology Review, and other sources (2024-2026). Last updated 16 December 2026.
     </p>
     <div class="hero-badge">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1107,9 +1111,9 @@
   <!-- Big Number - Golf vs AI -->
   <section class="big-number-section animate-on-scroll">
     <div class="container">
-      <div class="big-number">3-6x</div>
+      <div class="big-number">~2.3x</div>
       <p class="big-number-label">
-        US golf courses alone use <strong>3-6 times more water</strong> than every AI data centre on Earth combined - even counting the water behind their electricity.
+        US golf courses alone use <strong>about 2.3 times as much water</strong> as every data centre on Earth, AI or not - even counting the water for their electricity, chips and fuel supply.
       </p>
     </div>
   </section>
@@ -1121,7 +1125,7 @@
         <span class="section-label">Methodology Matters</span>
         <h2 class="section-title">Why the Water Numbers Disagree</h2>
         <p class="section-subtitle">
-          A fifteenth of a teaspoon per query and a trillion litres a year can both be honest - they draw the measurement boundary in different places.
+          A fifth of a teaspoon per query and a trillion litres a year can both be honest. One is on-site water for a single query. The other is all water for every AI data centre, projected to 2028.
         </p>
       </div>
 
@@ -1133,9 +1137,9 @@
             </svg>
           </div>
           <h3 class="card-title">The Small Number</h3>
-          <div class="card-value text-gradient-green">0.32 mL</div>
-          <p class="card-unit">per query (OpenAI)</p>
-          <p class="card-insight">Counts on-site cooling only, per query, today. Excludes the water behind electricity generation and chip fabrication; no methodology published.</p>
+          <div class="card-value text-gradient-green">0.97 mL</div>
+          <p class="card-unit">per average query (OpenAI)</p>
+          <p class="card-insight">On-site cooling only, July 2026. The median is 0.002 mL, as some sites evaporate almost no water. Generating the electricity uses another 5.7-11 mL per average query (US sites), depending on how hydropower is counted. Chip fabrication is excluded.</p>
         </div>
 
         <div class="comparison-card" style="--card-accent: var(--gradient-warm)">
@@ -1148,7 +1152,7 @@
           <h3 class="card-title">The Big Number</h3>
           <div class="card-value" style="color: var(--accent-orange)">~1,068B L</div>
           <p class="card-unit">per year by 2028 (Morgan Stanley)</p>
-          <p class="card-insight">Adds power-generation and chip-fabrication water across all AI data centres, projected to 2028 (~11x 2024; range 637-1,485B). Same industry, different boundary. A peer-reviewed US-only estimate lands in the same range: Cornell's You et al. (Nature Sustainability, 2025) project 731-1,125B L/yr for US AI servers by 2030 on a cooling + power-generation boundary, the upper bound roughly New York City's annual drinking water supply.</p>
+          <p class="card-insight">Adds power-generation and chip-fabrication water across all AI data centres, projected to 2028 (~11x 2024; range 637-1,485B). A peer-reviewed US-only estimate lands in the same range: Cornell's You et al. (Nature Sustainability, 2025) project 731-1,125B L/yr for US AI servers by 2030 on a cooling + power-generation boundary, the upper bound roughly New York City's annual drinking water supply.</p>
         </div>
 
         <div class="comparison-card" style="--card-accent: var(--gradient-blue)">
@@ -1168,11 +1172,23 @@
       </div>
 
       <div class="highlight-box animate-on-scroll">
+          <strong>Most of the water is off-site:</strong> The <a href="https://www.iea.org/reports/world-energy-outlook-2026" target="_blank" rel="noopener">IEA</a> puts all data centres worldwide at 885 billion L in 2025, counting electricity, chip-making and fuel supply. Only 240 billion L of that was used on site. <a href="https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf" target="_blank" rel="noopener">Meta</a> used 3.0 billion L directly in 2025. Its purchased electricity used another 98.8 billion L, before counting its clean-energy contracts.
+      </div>
+
+      <div class="highlight-box animate-on-scroll">
+          <strong>Hydropower swings the total:</strong> <a href="https://arxiv.org/abs/2612.11647" target="_blank" rel="noopener">A UC Riverside preprint</a> puts the water behind electricity for 1,451 US data centres at 86 billion L in 2024. Using LBNL's method, which counts evaporation from hydropower reservoirs, the same sites come to ~580 billion L. <a href="https://arxiv.org/abs/2610.04735" target="_blank" rel="noopener">A preprint review of 31 studies</a> found that hydropower and other assumptions together can move one US estimate ~24-fold.
+      </div>
+
+      <div class="highlight-box animate-on-scroll">
         <strong>Water is local:</strong> ~2/3 of new US data centres since 2022 sit in high water-stress areas (Bloomberg/S&P Global), and a June 2026 Guardian analysis found the same pattern in what's planned: 517 of 809 upcoming US facilities are on land that spent the past year in drought, drawn there by cheap land, tax breaks and less equipment corrosion. A large site can use up to 5 million gallons a day - the water use of a town of 50,000 people. The same facility can be benign in a wet region and a real problem in a dry one; where water is drawn matters more than how much. Siting swings the total: the Cornell study finds the best versus worst distribution of US AI servers across states moves the 2030 water footprint by -52% to +354%. Texas is the live case: data centres drew ~0.75% of the state's water withdrawals in 2025 (including power generation) and could reach 3-9% by 2030-2040 depending on buildout (UT Austin Bureau of Economic Geology). Those are withdrawals, not consumption.
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>Design choices matter, disclosure lags:</strong> OpenAI says its data centres have largely moved off evaporative cooling (Feb 2026), and Project Rainier - the 2.2 GW AWS campus in Indiana that trains Claude - is air-cooled for ~98% of the year (PUE ~1.15), though AWS won't quantify its operational water use. Microsoft's new designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026; fleet WUE 0.30 L/kWh in FY2024, down from 0.49 in 2021), and Google aims to replenish 120% of the freshwater its data centres consume by 2030. Facility-level water data remains largely undisclosed across the industry. And boundaries still rule the numbers: Mistral's 45 mL per reply versus Google's 0.26 mL is a 170x gap of methodology (Mistral counts electricity-generation water), not thirst.
+        <strong>Design choices matter, disclosure lags:</strong> Project Rainier - the 2.2 GW AWS campus in Indiana that trains Claude - is air-cooled for ~98% of the year (PUE ~1.15), though AWS won't quantify its operational water use. Microsoft's new designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026; its owned data centres averaged 0.27 L/kWh in FY2025, 25% below 2022), and Google aims to replenish 120% of the freshwater its data centres consume by 2030. Google, Meta and Microsoft publish water use by site or city, but that covers a small fraction of data centres. Mistral's 45 mL per reply is a full lifecycle estimate and Google's 0.26 mL is on-site cooling only, so the two aren't comparable.
+      </div>
+
+      <div class="highlight-box animate-on-scroll">
+        <strong>OpenAI's cooling mix:</strong> Sam Altman said in February 2026 that OpenAI had largely moved off evaporative cooling. <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" target="_blank" rel="noopener">OpenAI's report</a> (Dec 2026) describes a range of closed-loop and evaporative sites. Closed loops save water on site but can need more electricity, which uses water elsewhere. OpenAI has promised public water reporting, but only for future data centres it owns and operates.
       </div>
     </div>
   </section>
@@ -1218,9 +1234,9 @@
             </svg>
           </div>
           <h3 class="card-title">Daily ChatGPT Use</h3>
-          <div class="card-value text-gradient">~1 Wh</div>
-          <p class="card-unit">2-3 queries (typical user)</p>
-          <p class="card-insight">Average prompts per day for weekly active users. Source: OpenAI usage data (2026).</p>
+          <div class="card-value text-gradient">~10 Wh</div>
+          <p class="card-unit">3-4 queries (average weekly user)</p>
+          <p class="card-insight">At OpenAI's average of 2.9 Wh per query, which heavy jobs pull up. At the 0.33 Wh median, the same queries use ~1 Wh.</p>
         </div>
 
         <div class="comparison-card" style="--card-accent: var(--gradient-green)">
@@ -1231,14 +1247,14 @@
             </svg>
           </div>
           <h3 class="card-title">Daily Usage Ratio</h3>
-          <div class="card-value text-gradient-green">~550x</div>
+          <div class="card-value text-gradient-green">~50x</div>
           <p class="card-unit">TV/streaming vs ChatGPT</p>
-          <p class="card-insight">For typical daily usage patterns, TV/streaming uses ~550x more energy than ChatGPT.</p>
+          <p class="card-insight">TV/streaming uses ~50x as much energy as ChatGPT at OpenAI's average query, or ~440x at its median.</p>
         </div>
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>Methodology:</strong> TV/streaming hours from eMarketer/Nielsen (2025). ChatGPT queries from OpenAI data: 2.5B+ daily prompts / 900M weekly active users ≈ 2.8 queries/day. Energy: streaming at 77 Wh/hour (~72% of which is your TV, not the data centre), ChatGPT at 0.34 Wh/query. Even heavy users (22 queries/day ≈ 7.5 Wh) use ~70x less energy than average daily TV/streaming; reasoning-heavy use runs ~25-30x higher per query.
+        <strong>Methodology:</strong> TV/streaming hours from eMarketer/Nielsen (2025). ChatGPT queries from OpenAI data: 2.5B+ daily prompts (July 2025, the latest confirmed) / 700M weekly active users (Aug 2025) ≈ 3.6 queries/day. Energy: streaming at 77 Wh/hour (~72% of which is your TV, not the data centre), ChatGPT at 2.9 Wh per average query (July 2026). 22 average queries a day (≈ 64 Wh) use ~8x less energy than average daily TV/streaming; long Codex jobs could use far more. The 2.9 Wh average includes Codex, so it likely overstates chat-only use.
       </div>
     </div>
   </section>
@@ -1248,7 +1264,7 @@
     <div class="container">
       <div class="big-number green">0.24 Wh</div>
       <p class="big-number-label">
-        A single Google Gemini query uses <strong>0.24 watt-hours</strong> - equivalent to microwaving for 1 second, or running your fridge for 6 seconds. Still the latest official disclosure as of mid-2026.
+        A single Google Gemini query uses <strong>0.24 watt-hours</strong> - equivalent to microwaving for 1 second, or running your fridge for 6 seconds. That's the median; OpenAI's is close, at 0.33 Wh.
       </p>
     </div>
   </section>
@@ -1267,8 +1283,8 @@
       <div class="video-text-compare animate-on-scroll">
         <div class="compare-item">
           <div class="compare-icon">💬</div>
-          <div class="compare-label">Text Query</div>
-          <div class="compare-value text-gradient-green">0.34 Wh</div>
+          <div class="compare-label">Typical ChatGPT Query</div>
+          <div class="compare-value text-gradient-green">0.33 Wh</div>
         </div>
         <div class="compare-item">
           <div class="compare-icon">🖼️</div>
@@ -1276,7 +1292,7 @@
           <div class="compare-value" style="color: var(--accent-orange)">0.1-4 Wh</div>
         </div>
         <div class="compare-item highlight">
-          <div class="compare-multiplier">~2,900x</div>
+          <div class="compare-multiplier">~3,000x</div>
           <div class="compare-icon">🎬</div>
           <div class="compare-label">10-sec Video (Sora 2, estimate)</div>
           <div class="compare-value" style="color: var(--accent-red)">~1,000 Wh</div>
@@ -1284,7 +1300,7 @@
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>Note:</strong> Discussions of AI energy consumption often conflate different use cases. One 10-second AI video is estimated at ~2,900x the energy of a text query - though no official figure exists for closed video models, and measured open video models span 0.14-109 Wh per clip (an 800x range).
+        <strong>Note:</strong> Discussions of AI energy consumption often conflate different use cases. One 10-second AI video is estimated at ~3,000x the energy of a typical ChatGPT query - though no official figure exists for closed video models, and measured open video models span 0.14-109 Wh per clip (an 800x range).
       </div>
     </div>
   </section>
@@ -1304,7 +1320,7 @@
         <div class="compare-item">
           <div class="compare-icon">💬</div>
           <div class="compare-label">Standard Query</div>
-          <div class="compare-value text-gradient-green">0.24-0.34 Wh</div>
+          <div class="compare-value text-gradient-green">0.24-0.33 Wh</div>
         </div>
         <div class="compare-item">
           <div class="compare-icon">🧠</div>
@@ -1324,7 +1340,11 @@
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>Why no frontier model comparison?</strong> Only Google (Gemini: 0.24 Wh per median prompt) and Mistral (Large 2: 1.14 g CO₂e per reply) publish audited per-model figures. OpenAI offers only an unaudited CEO figure with no methodology, and Anthropic, xAI and Meta disclose nothing per-query as of mid-2026 - so a GPT-5 vs Claude vs Gemini energy table would be guesswork. Anthropic declined environmental disclosure in Stanford's transparency index (Dec 2025) and has no sustainability report, though it joined the Frontier carbon-removal coalition in June 2026 and is hiring emissions-reporting staff. The measured data above comes from open models (Hugging Face AI Energy Score v2, ML.Energy v3).
+        <strong>A few heavy jobs dominate:</strong> OpenAI's average ChatGPT or Codex query uses 2.9 Wh, ~9x the 0.33 Wh median and above even the 90th percentile (2.7 Wh). By our calculation, the top 10% of queries use more than half of the electricity and the lighter half use about 6% at most. Long agentic jobs, such as extended Codex runs, drive the gap. Separately, Microsoft researchers model <a href="https://www.microsoft.com/en-us/research/publication/energy-use-of-ai-inference-efficiency-pathways-and-test-time-scaling/" target="_blank" rel="noopener">0.31 Wh</a> for a typical query and <a href="https://arxiv.org/abs/2509.20241" target="_blank" rel="noopener">3.91 Wh</a> for one about 15x longer. Source: <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" target="_blank" rel="noopener">OpenAI's report</a> (July 2026 data).
+      </div>
+
+      <div class="highlight-box animate-on-scroll">
+        <strong>Why no frontier model comparison?</strong> Google (Gemini: 0.24 Wh per median prompt), OpenAI (ChatGPT and Codex: 0.33 Wh median, 2.9 Wh average) and Mistral (Large 2: 1.14 g CO₂e per reply) publish per-query figures, but they measure different things. Google's and OpenAI's are self-reported, not independently verified and not broken down by model. OpenAI's covers just over a quarter of its inference capacity and excludes API traffic. Anthropic, xAI and Meta disclose nothing per-query as of mid-2026, so a GPT vs Claude vs Gemini energy table would be guesswork. Anthropic declined environmental disclosure in Stanford's transparency index (Dec 2025) and has no sustainability report, though it joined the Frontier carbon-removal coalition in June 2026 and is hiring emissions-reporting staff. The measured data above comes from open models (Hugging Face AI Energy Score v2, ML.Energy v3).
       </div>
     </div>
   </section>
@@ -1360,7 +1380,7 @@
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>Technical factors:</strong> Newer accelerators (NVIDIA markets Blackwell as 10-50x more efficient than Hopper; independent teardown puts the real per-watt silicon gain at ~47%), mixture-of-experts architectures, and serving optimisations drive the gains. Caveats: Google's 33x figure is self-reported, and 8 of 14 comparable models measured in Dec 2025 used equal or more energy than their early-2025 predecessors - newer isn't automatically greener.
+        <strong>Technical factors:</strong> Newer accelerators (NVIDIA markets Blackwell as 10-50x more efficient than Hopper; independent teardown puts the real per-watt silicon gain at ~47%), mixture-of-experts architectures, and serving optimisations drive the gains. OpenAI reports average energy per query fell 27% from March to July 2026, mostly through software and despite more tokens per query. On-site water fell 49%, though seasonal cooling or traffic routing may explain part of that. Caveats: Google's and OpenAI's figures are self-reported, and 8 of 14 comparable models measured in Dec 2025 used equal or more energy than their early-2025 predecessors - newer isn't automatically greener.
       </div>
 
       <div class="comparison-grid animate-on-scroll">
@@ -1386,7 +1406,7 @@
           <h3 class="card-title">Emissions Reduction</h3>
           <div class="card-value text-gradient-blue">44x</div>
           <p class="card-unit">lower CO₂ per query</p>
-          <p class="card-insight">From 1.32g to 0.03g CO₂e per query. Energy efficiency combined with cleaner energy sourcing.</p>
+          <p class="card-insight">From 1.32g to 0.03g CO₂e per query, through efficiency and clean-energy purchases (Google's figure is net of those purchases).</p>
         </div>
 
         <div class="comparison-card" style="--card-accent: var(--gradient-purple)">
@@ -1474,9 +1494,9 @@
             </svg>
           </div>
           <h3 class="card-title">US Data Centre Energy</h3>
-          <div class="card-value" style="color: var(--accent-red)">4.4%</div>
-          <p class="card-unit">of US electricity (2023, latest full data)</p>
-          <p class="card-insight">Up from 1.9% in 2018; projected 6.7-12% by 2028. Source: LBNL/DOE. Globally: 485 TWh in 2025, +17% YoY, with AI-focused facilities up ~50% (IEA).</p>
+          <div class="card-value" style="color: var(--accent-red)">4.7%</div>
+          <p class="card-unit">of US electricity (2024)</p>
+          <p class="card-insight">Up from 1.9% in 2018. LBNL's central forecast is 11.8% by 2030 (range 9.5-15.3%). Globally: 485 TWh in 2025, up 17%, with AI-focused facilities up ~50%. The IEA projects about 1,000 TWh by 2030 under stated policies.</p>
         </div>
 
         <div class="comparison-card">
@@ -1510,7 +1530,15 @@
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>Location factor:</strong> Carbon intensity varies significantly by grid location. Quebec (32 g CO₂e/kWh) vs Central US coal regions (1,000 g CO₂e/kWh) represents a 16x difference. Source: Harvard/UCLA Study.
+        <strong>Location factor:</strong> Carbon intensity varies significantly by grid location. Quebec (32 g CO₂e/kWh) vs Central US coal regions (1,000 g CO₂e/kWh) represents a ~31x difference. Source: Harvard/UCLA Study.
+      </div>
+
+      <div class="highlight-box animate-on-scroll">
+          <strong>Australia:</strong> Data centres on the National Electricity Market, which excludes WA and the NT, used an estimated 5 TWh in 2025-26, ~3% of its consumption. <a href="https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-electricity-statement-of-opportunities.pdf?rev=4f2e73fbd906456288198fdbc24b335a&amp;sc_lang=en" target="_blank" rel="noopener">AEMO</a> forecasts about 34 TWh, or 13%, by 2035-36 under its Step Change scenario.
+      </div>
+
+      <div class="highlight-box animate-on-scroll">
+        <strong>Accounting factor:</strong> Per-query emissions aren't comparable across companies. OpenAI's 0.15 g CO₂e median (1.5 g average, US sites) uses the local grid's emissions. Google's 0.03 g median is net of its clean-energy purchases and includes ~0.01 g for hardware manufacture, which OpenAI leaves out. At the Google sites OpenAI uses, counting clean-energy purchases lowers emissions by 89%.
       </div>
     </div>
   </section>
@@ -1520,9 +1548,9 @@
     <div class="container">
       <div class="section-header animate-on-scroll">
         <span class="section-label">The 2026 Story</span>
-        <h2 class="section-title">Electricity Prices, Not Water</h2>
+        <h2 class="section-title">Electricity Prices</h2>
         <p class="section-subtitle">
-          The best-evidenced cost of the AI buildout to ordinary people in 2026 is arriving on power bills, not in water supplies.
+          In America's largest grid market, data centre demand is already showing up on household power bills.
         </p>
       </div>
 
@@ -1569,7 +1597,7 @@
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>Kept in proportion:</strong> Data centres are ~8% of projected global electricity demand growth to 2030 - less than EVs or air conditioning (Carbon Brief). And the buildout may not materialise as promised: Microsoft froze ~1.5 GW of self-build capacity, Satya Nadella conceded "there will be an overbuild", and the Bank for International Settlements lists an AI capex bust among its top systemic risks (2026).
+        <strong>Kept in proportion:</strong> Data centres are ~8% of projected global electricity demand growth to 2030 - less than EVs or air conditioning (Carbon Brief). And the buildout may not materialise as promised: Microsoft froze ~1.5 GW of self-build capacity, Satya Nadella conceded "there will be an overbuild", and the Bank for International Settlements lists an AI capex bust among its top systemic risks (2026). The IEA (Nov 2026) finds no clear general link yet between data centre growth and electricity prices, though bills can rise where all customers share the cost of grid upgrades.
       </div>
     </div>
   </section>
@@ -1633,13 +1661,13 @@
           </div>
           <h3 class="card-title">Daily Inference Volume</h3>
           <div class="card-value text-gradient">2.5B+</div>
-          <p class="card-unit">queries per day</p>
-          <p class="card-insight">Over a deployed model's lifetime, inference dominates: 60-90% of total footprint depending on boundary. Amortised across 900M+ weekly users.</p>
+          <p class="card-unit">queries per day (July 2025, latest confirmed)</p>
+          <p class="card-insight">Over a deployed model's lifetime, inference is estimated at 60-90% of total footprint depending on boundary. Amortised across 1.2B weekly users (Sep 2026).</p>
         </div>
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>Frontier training in 2025-2026:</strong> The largest credibly-estimated run is Grok 4 at ~310 GWh (Epoch AI, ~6x GPT-4) - yet GPT-5 used <em>less</em> training compute than GPT-4.5, as OpenAI scaled post-training on a smaller base model. Frontier training is not monotonically growing. Beware GW-scale headlines (Stargate, Colossus 2): those are build-out capacity targets, not measured consumption. Below the frontier, disclosure improves - and newer doesn't mean hungrier: Meta's GPU-hour disclosures put Llama 4 Maverick (2025) at ~1.7 GWh, an eighth of Llama 3.1 405B a year earlier; DeepSeek's technical report implies ~2 GWh for V3; and the only fully <em>measured</em> runs are small open models (BLOOM at 0.43 GWh; AI2's OLMo 3 series at ~1.9 GWh including facility overhead). Google has published no Gemini training figure and Anthropic none for Claude.
+        <strong>Frontier training in 2025-2026:</strong> The largest credibly-estimated run is Grok 4 at ~310 GWh (Epoch AI, ~6x GPT-4) - yet GPT-5 used <em>less</em> training compute than GPT-4.5, as OpenAI scaled post-training on a smaller base model. Frontier training is not monotonically growing. Beware GW-scale headlines (Stargate, Colossus 2): those are build-out capacity targets, not measured consumption. Below the frontier, disclosure improves - and newer doesn't mean hungrier: Meta's GPU-hour disclosures put Llama 4 Maverick (2025) at ~1.7 GWh, an eighth of Llama 3.1 405B a year earlier; DeepSeek's technical report implies ~2 GWh for V3; and the only fully <em>measured</em> runs with published totals are small open models (BLOOM at 0.43 GWh; AI2's OLMo 3 series at ~1.9 GWh including facility overhead). Google has published no Gemini training figure and Anthropic none for Claude. OpenAI gives only a per-query share for one recent flagship (2.43 Wh by October 2026), and advises against adding it to inference figures while the model is still in service.
       </div>
     </div>
   </section>
@@ -1660,10 +1688,11 @@
         <div class="chart-wrapper">
           <canvas id="usersChart"></canvas>
         </div>
+        <div class="bar-sublabel" style="margin-top: 16px;">The September 2026 bar is OpenAI's "collective" weekly user count, which may include its other products.</div>
       </div>
 
       <div class="highlight-box animate-on-scroll">
-        <strong>US adoption (Pew Research, Feb 2026, n=5,119):</strong> 49% of US adults have used AI chatbots (up from 33% in 2024 and 23% in 2023); 24% use them daily. Platform reach: ChatGPT 44%, Gemini 24%, Copilot 17%, Meta AI 14%, Grok 8%, Claude 6%. ChatGPT also passed ~1 billion <em>monthly</em> actives in June 2026 (a different metric to the weekly figures charted above).
+        <strong>US adoption (Pew Research, Feb 2026, n=5,119):</strong> 49% of US adults have used AI chatbots (up from 33% in 2024 and 23% in 2023); 24% use them daily. Platform reach: ChatGPT 44%, Gemini 24%, Copilot 17%, Meta AI 14%, Grok 8%, Claude 6%.
       </div>
     </div>
   </section>
@@ -1672,7 +1701,7 @@
   <footer>
     <div class="container">
       <p class="footer-text">
-        Data compiled from the IEA, LBNL, EPA, USGS, USDA, ASCE, GCSAA/USGA, OpenAI, Google, Mistral, Epoch AI, Hugging Face, ML.Energy, Pew Research, PJM, Harvard/UCLA, Cornell, MIT Technology Review, and other sources (2024-2026). Last updated 2 September 2026.
+        Data compiled from the IEA, LBNL, EPA, USGS, USDA, ASCE, GCSAA/USGA, OpenAI, Google, Mistral, Epoch AI, Hugging Face, ML.Energy, Pew Research, PJM, AEMO, Harvard/UCLA, Cornell, MIT Technology Review, and other sources (2024-2026). Last updated 16 December 2026.
       </p>
       <p class="footer-sources">
         Full research and sources in <a href="research.md">research.md</a> |
@@ -1689,13 +1718,13 @@
   "metadata": {
     "title": "AI Consumption in Context",
     "subtitle": "AI energy and water use compared with everyday activities, with measurement boundaries labelled",
-    "lastUpdated": "2026-09-02",
-    "sources": "IEA, LBNL, EPA, USGS, USDA, ASCE, GCSAA/USGA, NGF, OpenAI, Google, Mistral, Epoch AI, Meta, DeepSeek, AI2, Hugging Face AI Energy Score, ML.Energy, Pew Research Center, PJM/Monitoring Analytics, Morgan Stanley, Cornell (Nature Sustainability), UT Austin Bureau of Economic Geology, Microsoft, The Guardian/Cleanview, MIT Technology Review, Harvard/UCLA Study"
+    "lastUpdated": "2026-12-16",
+    "sources": "IEA, LBNL, EPA, USGS, USDA, ASCE, GCSAA/USGA, NGF, OpenAI, Google, Mistral, Epoch AI, Meta, DeepSeek, AI2, Hugging Face AI Energy Score, ML.Energy, Pew Research Center, PJM/Monitoring Analytics, Morgan Stanley, Cornell (Nature Sustainability), UT Austin Bureau of Economic Geology, Microsoft, AEMO, UC Riverside, UC Santa Barbara, The Guardian/Cleanview, MIT Technology Review, Harvard/UCLA Study"
   },
   "waterConsumption": {
     "unit": "litres/year",
     "unitDisplay": "litres per year",
-    "scaleNote": "Bar lengths are drawn to scale (linear). The bottom four bars are shown at the minimum visible width - at true scale each would be thinner than a pixel, and ChatGPT's cooling-water bar would be less than 1/400,000th of the top bar.",
+    "scaleNote": "Bar lengths are drawn to scale (linear). The bottom five bars are shown at the minimum visible width - at true scale each would be thinner than a pixel, and ChatGPT's cooling-water bar would be about 1/140,000th of the top bar.",
     "items": [
       {
         "id": "global_network_losses",
@@ -1763,9 +1792,22 @@
         "notes": "Down 31% since 2005; 29.1 million on-course golfers"
       },
       {
+        "id": "all_datacentres_global",
+        "label": "All <u>Global</u> Data Centres",
+        "sublabel": "AI or not; incl. electricity, chip-making and fuel supply water, 2025",
+        "value": 885000000000,
+        "displayValue": "885 billion",
+        "color": "#e879f9",
+        "icon": "datacenter",
+        "source": "IEA World Energy Outlook 2026, Box 1.10",
+        "sourceUrl": "https://www.iea.org/reports/world-energy-outlook-2026",
+        "year": 2025,
+        "notes": "Consumption. 240 billion L on site, nearly 40% for electricity, the rest chip manufacturing and primary energy supply"
+      },
+      {
         "id": "ai_global_all",
         "label": "All <u>Global</u> AI Data Centres",
-        "sublabel": "Incl. water behind their electricity (Scope 1+2)",
+        "sublabel": "Incl. water behind their electricity (Scope 1+2); top of range exceeds the IEA's ~590 billion for all data centres on this boundary",
         "value": 540000000000,
         "displayValue": "312-765 billion",
         "color": "#a855f7",
@@ -1773,7 +1815,7 @@
         "source": "de Vries (VU Amsterdam) / UC Riverside via IEEE Spectrum",
         "sourceUrl": "https://spectrum.ieee.org/ai-water-usage",
         "year": 2025,
-        "notes": "Wide uncertainty band; counts on-site cooling plus water consumed generating the electricity. Morgan Stanley projects ~1,068 billion L/yr by 2028 on this boundary"
+        "notes": "Wide uncertainty band; counts on-site cooling plus water consumed generating the electricity. Morgan Stanley projects ~1,068 billion L/yr by 2028 on a wider boundary that adds chip-fab water"
       },
       {
         "id": "us_datacenters_onsite",
@@ -1786,73 +1828,90 @@
         "source": "LBNL 2024 US Data Center Energy Usage Report",
         "sourceUrl": "https://escholarship.org/uc/item/32d6m0d1",
         "year": 2023,
-        "notes": "Under 1% of US water consumption. Same on-site boundary as the ChatGPT bar; excludes the water behind electricity generation"
+        "notes": "Under 1% of US water consumption. Same on-site boundary as the ChatGPT cooling bar. LBNL puts the water behind their electricity at nearly 800 billion L on top"
       },
       {
         "id": "google_datacenters",
         "label": "Google Data Centres + Offices (<u>Global</u>)",
-        "sublabel": "All Google operations, consumption",
-        "value": 30660000000,
-        "displayValue": "30.7 billion",
+        "sublabel": "All Google operations, consumption, 2025",
+        "value": 41140000000,
+        "displayValue": "41.1 billion",
         "color": "#4285f4",
         "icon": "datacenter",
         "source": "Google Environmental Report",
         "sourceUrl": "https://sustainability.google/google-2026-environmental-report/",
-        "year": 2024,
-        "notes": "8.1 billion gallons consumed in 2024; ~9.9 billion gallons in 2025 (derived from Google's replenishment disclosure)"
+        "year": 2025,
+        "notes": "10.9 billion gallons consumed in 2025, up 34% on 2024. Data centres alone were 10.5 billion gallons"
       },
       {
         "id": "microsoft_datacenters",
         "label": "Microsoft (<u>Global</u>, Consumption)",
-        "sublabel": "FY2024; withdrawal was 10.7 billion L",
-        "value": 5810000000,
-        "displayValue": "5.81 billion",
+        "sublabel": "Whole company, FY2025; withdrawal was 13.3 billion L",
+        "value": 8170000000,
+        "displayValue": "8.17 billion",
         "color": "#0ea5e9",
         "icon": "datacenter",
-        "source": "Microsoft Environmental Data Fact Sheet 2025",
-        "sourceUrl": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2025-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
-        "year": 2024,
-        "notes": "Consumption (evaporated), not withdrawal - the two are often conflated in coverage"
+        "source": "Microsoft Environmental Data Fact Sheet 2026",
+        "sourceUrl": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+        "year": 2025,
+        "notes": "Consumption, not withdrawal - the two are often conflated in coverage. Microsoft has since restated FY2024 from 5.81 to 6.69 billion L, so compare FY2025 with the restated figure"
+      },
+      {
+        "id": "chatgpt_grid_water",
+        "label": "ChatGPT Electricity Water (<u>Global</u>, Annual)",
+        "sublabel": "Rough estimate: OpenAI's US-site rate applied to global queries; range depends on how hydro is counted",
+        "value": 7600000000,
+        "displayValue": "5-10 billion",
+        "color": "#a78bfa",
+        "icon": "ai",
+        "source": "Derived from OpenAI, Inference Water and Energy Use (Dec 2026)",
+        "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "year": 2026,
+        "notes": "5.7-11 mL per average query (US sites, July 2026) x 2.5B queries/day (July 2025) x 365. Applies a US rate to global volume, so treat it as an order of magnitude"
       },
       {
         "id": "chatgpt_annual",
         "label": "ChatGPT Cooling Water (<u>Global</u>, Annual)",
         "sublabel": "On-site cooling only, all queries",
-        "value": 292000000,
-        "displayValue": "292 million",
+        "value": 885000000,
+        "displayValue": "~0.9 billion",
         "color": "#8b5cf6",
         "icon": "ai",
-        "source": "OpenAI (Sam Altman, reaffirmed Feb 2026)",
-        "sourceUrl": "https://www.datacenterdynamics.com/en/news/sam-altman-chatgpt-queries-consume-034-watt-hours-of-electricity-and-0000085-gallons-of-water/",
+        "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
+        "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
         "year": 2026,
-        "notes": "0.32 mL/query x 2.5B+ queries/day x 365. Excludes power-generation and chip-fab water; no methodology published. Corrects an arithmetic error in earlier versions of this page (111.2B)"
+        "notes": "0.97 mL per average query (July 2026) x 2.5B queries/day (July 2025, the latest confirmed volume) x 365. Excludes electricity and chip-fab water. The average includes Codex, so this likely overstates ChatGPT alone"
       }
     ],
     "perQuery": {
       "chatgpt": {
-        "value": 0.32,
+        "value": 0.97,
+        "median": 0.002,
+        "p90": 1.0,
+        "electricityWaterAverage": "5.7-11",
+        "electricityWaterMedian": "0.55-0.91",
         "unit": "mL",
-        "source": "OpenAI (Sam Altman, Jun 2025; reaffirmed Feb 2026)",
-        "notes": "On-site cooling only; no methodology published"
+        "source": "OpenAI, Inference Water and Energy Use (Dec 2026, July 2026 data)",
+        "notes": "Average query, on-site cooling only. Electricity water is listed separately, for US sites; the low end assigns no water to hydropower"
       },
       "gemini": {
         "value": 0.26,
         "unit": "mL",
-        "source": "Google (August 2025, still latest official disclosure)",
+        "source": "Google (August 2025, its latest disclosure as of mid-2026)",
         "notes": "About 5 drops of water; median text prompt, full-stack methodology"
       },
       "mistral": {
         "value": 45,
         "unit": "mL",
         "source": "Mistral Large 2 lifecycle analysis (July 2025)",
-        "notes": "Looks 170x higher than Google's figure because Mistral also counts water consumed generating the electricity (Scope 2) - the gap is methodology, not thirst"
+        "notes": "Not comparable with Google's figure: Mistral's is a full lifecycle estimate (electricity, hardware manufacture, construction), Google's is on-site cooling only"
       },
-      "comparison": "A single dripping tap wastes 11,000+ litres/year - equivalent to 35 million ChatGPT queries"
+      "comparison": "A single dripping tap wastes 11,000+ litres/year - equivalent to ~11 million average ChatGPT queries (on-site cooling)"
     }
   },
   "energyConsumption": {
     "unit": "kWh",
-    "scaleNote": "Bar lengths are drawn to scale (linear). Even so, the sub-1 Wh query bars are only a few pixels wide - at true scale a ChatGPT query is about 1/350th of an hour of big-screen TV. AI video generation is left off this chart because it would flatten everything else: a 10-second Sora 2 clip is an estimated ~1,000 Wh (1 kWh), roughly 2,900x a text query - see 'Energy Varies by AI Task Type' below.",
+    "scaleNote": "Bar lengths are drawn to scale (linear). Even so, the sub-1 Wh query bars are only a few pixels wide - at true scale a typical ChatGPT query is about 1/360th of an hour of big-screen TV. AI video generation is left off this chart because it would flatten everything else: a 10-second Sora 2 clip is an estimated ~1,000 Wh (1 kWh), roughly 3,000x a typical ChatGPT query - see 'Energy Varies by AI Task Type' below.",
     "items": [
       {
         "id": "gemini_query",
@@ -1863,18 +1922,29 @@
         "source": "Google (Official)",
         "sourceUrl": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
         "year": 2025,
-        "notes": "Median text prompt, full-stack methodology; still the latest official disclosure as of mid-2026"
+        "notes": "Median text prompt, full-stack methodology; Google's latest disclosure as of mid-2026"
       },
       {
         "id": "chatgpt_query",
-        "label": "ChatGPT Query (average)",
-        "value": 0.00034,
-        "displayValue": "0.34 Wh",
+        "label": "ChatGPT Query (median)",
+        "value": 0.00033,
+        "displayValue": "0.33 Wh",
         "color": "#8b5cf6",
-        "source": "OpenAI (Sam Altman, reaffirmed Feb 2026)",
-        "sourceUrl": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
+        "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
+        "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
         "year": 2026,
-        "notes": "No methodology published; independently corroborated by Epoch AI's ~0.3 Wh estimate for GPT-4o"
+        "notes": "ChatGPT and Codex, July 2026; half of queries use less. Close to Microsoft's modelled median (0.31 Wh) and Epoch AI's GPT-4o estimate (~0.3 Wh)"
+      },
+      {
+        "id": "chatgpt_query_average",
+        "label": "ChatGPT Query (average)",
+        "value": 0.0029,
+        "displayValue": "2.9 Wh",
+        "color": "#a78bfa",
+        "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
+        "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "year": 2026,
+        "notes": "~9x the median, because a small share of long agentic jobs uses far more; 90th percentile is 2.7 Wh"
       },
       {
         "id": "gemini_query_2024",
@@ -1904,7 +1974,7 @@
         "source": "Epoch AI (o3-style estimate)",
         "sourceUrl": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
         "year": 2025,
-        "notes": "Epoch AI point estimate (~11x a standard query); measured open-model averages run higher at 25-30x (HF AI Energy Score v2, ML.Energy v3)"
+        "notes": "Epoch AI point estimate (~12x a typical query); measured open-model averages run higher at 25-30x (HF AI Energy Score v2, ML.Energy v3)"
       },
       {
         "id": "image_generation",
@@ -1943,23 +2013,23 @@
     "comparisons": [
       {
         "description": "1 hour of 165 cm TV watching",
-        "equivalentQueries": 279,
-        "calculation": "95 Wh ÷ 0.34 Wh = 279 queries"
+        "equivalentQueries": 288,
+        "calculation": "95 Wh ÷ 0.33 Wh = 288 median queries"
       },
       {
         "description": "1 hour of 191 cm OLED TV",
-        "equivalentQueries": 544,
-        "calculation": "185 Wh ÷ 0.34 Wh = 544 queries"
+        "equivalentQueries": 561,
+        "calculation": "185 Wh ÷ 0.33 Wh = 561 median queries"
       },
       {
         "description": "1 hour of Netflix streaming",
-        "equivalentQueries": 227,
-        "calculation": "77 Wh ÷ 0.34 Wh = 227 queries"
+        "equivalentQueries": 233,
+        "calculation": "77 Wh ÷ 0.33 Wh = 233 median queries"
       },
       {
         "description": "One 10-second AI video generation",
-        "equivalentQueries": 2941,
-        "calculation": "1,000 Wh ÷ 0.34 Wh = ~2,900 queries"
+        "equivalentQueries": 3030,
+        "calculation": "1,000 Wh ÷ 0.33 Wh = ~3,000 median queries"
       }
     ],
     "householdEquivalents": {
@@ -1997,8 +2067,26 @@
         "date": "2025"
       }
     ],
-    "disclosureGap": "Only Google (Gemini: 0.24 Wh, 0.26 mL, 0.03 g CO2e per median prompt) and Mistral (Large 2: 1.14 g CO2e, 45 mL per 400-token reply, Scope 2 included) publish audited per-model figures. OpenAI offers an aggregate CEO figure with no methodology; Anthropic, xAI and Meta publish nothing per-query as of mid-2026. Anthropic declined environmental disclosure in Stanford's Dec 2025 transparency index and has no sustainability report, though it joined the Frontier carbon-removal coalition (Jun 2026) and is hiring emissions-reporting staff.",
+    "disclosureGap": "Google (Gemini: 0.24 Wh, 0.26 mL, 0.03 g CO2e per median prompt), OpenAI (ChatGPT and Codex: 0.33 Wh median, 2.9 Wh average, Dec 2026) and Mistral (Large 2 lifecycle: 1.14 g CO2e, 45 mL per 400-token reply) publish per-query figures with a methodology. Google's and OpenAI's are self-reported, not independently verified and not broken down by model. Anthropic, xAI and Meta publish nothing per-query as of mid-2026. Anthropic declined environmental disclosure in Stanford's Dec 2025 transparency index and has no sustainability report, though it joined the Frontier carbon-removal coalition (Jun 2026) and is hiring emissions-reporting staff.",
     "newerNotGreener": "Newer models are not automatically more efficient: 8 of 14 comparable models used equal or more energy than their early-2025 predecessors (HF AI Energy Score v2). MoE architectures help - active-parameter count drives energy, with a measured 3.6x lower energy/token vs a similar-size dense model.",
+    "longQueryModel": {
+      "typicalWh": 0.31,
+      "longReasoningWh": 3.91,
+      "notes": "Modelled, not metered. Median for models above 200B parameters on H100 servers; long queries run ~15x the tokens",
+      "source": "Oviedo et al., Microsoft, Joule (Apr 2026)",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/publication/energy-use-of-ai-inference-efficiency-pathways-and-test-time-scaling/",
+      "longQueryUrl": "https://arxiv.org/abs/2509.20241"
+    },
+    "heavyTail": {
+      "median": 0.33,
+      "p90": 2.7,
+      "average": 2.9,
+      "unit": "Wh",
+      "finding": "The top 10% of ChatGPT and Codex queries use more than half of the electricity; the lighter half use about 6% at most",
+      "calculation": "Lighter half: at most 0.5 x 0.33 = 0.165 Wh of the 2.9 Wh average. 50th-90th percentile: at most 0.4 x 2.7 = 1.08 Wh. That leaves at least 1.65 Wh (57%) for the top 10%",
+      "source": "Derived from OpenAI, Inference Water and Energy Use (Dec 2026, July 2026 data)",
+      "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+    },
     "tokenEfficiency": {
       "fixedCapability": "Reaching the same ~27% accuracy on FrontierMath took ~43 million output tokens with o4-mini (high effort, April 2025) and ~5 million with GPT-5.2 (low effort, December 2025) - about 9x fewer tokens, roughly 3x cheaper once per-token prices are counted, in eight months. Epoch AI puts the trend at roughly 5-10x cost reduction per year to reach a fixed capability level.",
       "fixedCapabilitySource": "Epoch AI, Gradient Updates: How persistent is the inference cost burden?",
@@ -2008,12 +2096,12 @@
   },
   "boundaries": {
     "title": "Why the Water Numbers Disagree",
-    "explainer": "Resource figures depend on where the measurement boundary sits. Small numbers count only on-site cooling at query time; large numbers add the water consumed generating the electricity (Scope 2), chip fabrication (Scope 3), and projections of growth. Both can be arithmetically honest.",
+    "explainer": "Resource figures depend on where the measurement boundary sits. Small numbers count only on-site cooling at query time; large numbers add the water consumed generating the electricity (Scope 2), chip fabrication (Scope 3), every AI data centre rather than one query, and projections of growth. Both can be arithmetically honest.",
     "bookends": {
       "small": {
-        "figure": "0.32 mL per query",
-        "source": "OpenAI (Sam Altman)",
-        "boundary": "On-site cooling only, per query, today"
+        "figure": "0.97 mL per average query (median 0.002 mL)",
+        "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
+        "boundary": "On-site cooling only, July 2026. Electricity water is a further 5.7-11 mL per average query (US sites)"
       },
       "large": {
         "figure": "~1,068 billion litres/year by 2028",
@@ -2025,6 +2113,30 @@
         "source": "You et al., Cornell, Nature Sustainability (2025)",
         "sourceUrl": "https://www.nature.com/articles/s41893-025-01681-y",
         "boundary": "US AI servers, on-site cooling + power-generation water (Scope 1+2, no chip fab), depending on buildout scale. Upper bound is roughly New York City's annual drinking water supply"
+      }
+    },
+    "byBoundary": {
+      "global": {
+        "total": "885 billion litres (2025)",
+        "onSite": "240 billion litres",
+        "boundary": "All data centres worldwide, consumption. Nearly 40% is electricity generation, about a quarter is cooling, the rest is chip manufacturing and primary energy supply",
+        "source": "IEA World Energy Outlook 2026, Box 1.10",
+        "sourceUrl": "https://www.iea.org/reports/world-energy-outlook-2026"
+      },
+      "meta": {
+        "onSite": "2.99 billion litres (2025)",
+        "electricity": "98.8 billion litres (2025)",
+        "ratio": 33,
+        "boundary": "Consumption, whole company. Electricity water is for all purchased electricity; counting clean-energy contracts, Meta puts it at 13.2 billion litres",
+        "source": "Meta 2026 Sustainability Report",
+        "sourceUrl": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf"
+      },
+      "hydropower": {
+        "included": "~580 billion litres for the same sites, using LBNL's 4.35 L/kWh average (153.0B gal)",
+        "excluded": "86 billion litres of electricity water for 1,451 US data centres, 2024 (UC Riverside preprint, not peer reviewed)",
+        "excludedUrl": "https://arxiv.org/abs/2612.11647",
+        "methodSpread": "Hydropower and other assumptions used in US studies can together move one estimate ~24-fold (Masanet, UC Santa Barbara, preprint review of 31 studies, Oct 2026)",
+        "methodSpreadUrl": "https://arxiv.org/abs/2610.04735"
       }
     },
     "withdrawalVsConsumption": "US thermoelectric power plants account for 41% of total water withdrawals (34% of freshwater withdrawals, USGS) - but only ~3-4% of that is consumed (evaporated); the rest returns to the source. Counting withdrawals as 'use' inflates any electricity-linked water figure ~25x.",
@@ -2039,15 +2151,15 @@
       "texasSource": "UT Austin Bureau of Economic Geology, Water Requirements for Data Centers white paper (2025)",
       "texasSourceUrl": "https://compass.beg.utexas.edu/files/publications/Water_Requirements_for_DC_White_Paper.pdf",
       "note": "Water is local: the same facility can be benign in a wet region and a real problem in a dry one. Quantity matters less than where it is drawn.",
-      "operatorResponse": "Sam Altman said in Feb 2026 that OpenAI's data centres have largely moved off evaporative cooling (CNBC); Project Rainier, the 2.2 GW AWS campus that trains Claude, is air-cooled ~98% of the year at an estimated PUE ~1.15, though AWS won't quantify operational water (MeasuredAI, from permits and utility filings); all new Microsoft designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026; fleet WUE 0.30 L/kWh in FY2024 vs 0.49 in 2021); Google aims to replenish 120% of the freshwater its data centres consume by 2030; facility-level water data remains largely undisclosed (AGU Advances, 2026)"
+      "operatorResponse": "Sam Altman said in Feb 2026 that OpenAI's data centres had largely moved off evaporative cooling (CNBC), and OpenAI's Dec 2026 report describes a range of closed-loop and evaporative sites; it will publish water use only for future data centres it owns and operates; Project Rainier, the 2.2 GW AWS campus that trains Claude, is air-cooled ~98% of the year at an estimated PUE ~1.15, though AWS won't quantify operational water (MeasuredAI, from permits and utility filings); all new Microsoft designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026; owned data centres averaged 0.27 L/kWh in FY2025, 25% below 2022); Google aims to replenish 120% of the freshwater its data centres consume by 2030; Google, Meta and Microsoft publish water use by site or city, but that covers a small fraction of data centres"
     }
   },
   "videoVsText": {
     "title": "Video Generation: The Real Energy Consumer",
     "comparison": {
       "textQuery": {
-        "label": "Text Query (Gemini/ChatGPT)",
-        "energy": 0.34,
+        "label": "Typical ChatGPT Query (median)",
+        "energy": 0.33,
         "unit": "Wh"
       },
       "imageGeneration": {
@@ -2062,7 +2174,7 @@
         "unit": "Wh"
       }
     },
-    "ratio": "~2,900x more energy for a 10-second video vs a text query",
+    "ratio": "~3,000x more energy for a 10-second video vs a typical ChatGPT query",
     "insight": "Concerns about AI energy should distinguish between text (minimal), reasoning modes (25-30x text), and video generation (thousands of times text)"
   },
   "efficiencyImprovements": {
@@ -2084,6 +2196,15 @@
       },
       "source": "Google (self-reported, no independent verification as of mid-2026)",
       "sourceUrl": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"
+    },
+    "openai": {
+      "scope": "ChatGPT and Codex",
+      "period": "March - July 2026",
+      "averageEnergyReductionPercent": 27,
+      "averageOnsiteWaterReductionPercent": 49,
+      "notes": "Energy fell mostly through software gains, despite more tokens per query. Part of the water drop could be seasonal cooling or traffic routing",
+      "source": "OpenAI (self-reported, not independently verified)",
+      "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
     },
     "costPerToken": {
       "finding": "LLM inference price per token fell ~50x/year (median across benchmarks; ~200x/year after Jan 2024), expected to decelerate to 3-5x/year through 2027",
@@ -2108,20 +2229,20 @@
   "dataCentreIndustry": {
     "title": "The Bigger Picture: Data Centre Industry",
     "usEnergyShare": {
-      "current": 4.4,
+      "current": 4.7,
       "previous": 1.9,
       "previousYear": 2018,
-      "currentYear": 2023,
-      "unit": "% of US electricity (2023, latest full-economy data)",
-      "source": "LBNL 2024 US Data Center Energy Usage Report",
-      "sourceUrl": "https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf"
+      "currentYear": 2024,
+      "unit": "% of US electricity (2024, 192 TWh)",
+      "source": "LBNL US Data Center Energy Usage Report: 2025 Update (Jun 2026); 2018 share from its 2024 report",
+      "sourceUrl": "https://escholarship.org/uc/item/33m6w3x0"
     },
     "global2025": {
       "actual": 485,
       "unit": "TWh",
       "growth": "+17% year on year; AI-focused data centres +50%",
-      "source": "IEA Electricity 2026 (Dec 2025)",
-      "sourceUrl": "https://www.iea.org/reports/electricity-2026"
+      "source": "IEA Key Questions on Energy and AI (Apr 2026)",
+      "sourceUrl": "https://www.iea.org/reports/key-questions-on-energy-and-ai"
     },
     "usEmissions": {
       "value": 105,
@@ -2142,31 +2263,46 @@
     "regionalVariation": {
       "bestCase": { "location": "Quebec, Canada", "intensity": 32 },
       "worstCase": { "location": "Central US (coal regions)", "intensity": 1000 },
-      "variationFactor": "16x difference between best and worst locations",
+      "variationFactor": "~31x difference between best and worst locations",
       "unit": "g CO₂e/kWh"
+    },
+    "perQueryEmissions": {
+      "openai": { "median": 0.15, "average": 1.5, "basis": "Location-based (local grid), US sites" },
+      "google": { "median": 0.03, "basis": "Market-based (net of clean-energy purchases); includes ~0.01 g for hardware manufacture, which OpenAI excludes" },
+      "unit": "g CO₂e",
+      "notes": "Not comparable. At the Google sites OpenAI uses, market-based emissions are 89% below location-based",
+      "source": "OpenAI (Dec 2026); Elsworth et al., Google (Aug 2025)"
+    },
+    "australia": {
+      "current": "~5 TWh in 2025-26, 2.8% of National Electricity Market consumption",
+      "projected": "~34 TWh in 2035-36, 13%",
+      "scenario": "AEMO Step Change; its high-growth sensitivity reaches ~52 TWh",
+      "source": "AEMO 2026 Electricity Statement of Opportunities",
+      "sourceUrl": "https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-electricity-statement-of-opportunities.pdf?rev=4f2e73fbd906456288198fdbc24b335a&sc_lang=en"
     },
     "electricityPrices": {
       "title": "The 2026 story: electricity prices",
       "pjmRecord": "$333.44/MW-day record capacity price (2027/28 auction, third consecutive record); $16.4B total market cost",
       "attribution": "PJM's market monitor attributes 63% of the 2025/26 auction price increase ($9.3B recovered from customers) to data centres",
       "billImpact": "Residential bills in PJM states rising 1.5-5% from June 2026 (~$16-18/month in the worst-hit areas); NRDC projects up to $163B in PJM bill increases through 2033 (model-dependent scenario)",
+      "ieaFinding": "No clear general relationship yet between data centre growth and electricity prices; bills can rise where network or generation costs are recovered from all users (World Energy Outlook 2026)",
       "sources": "PJM, Monitoring Analytics, Canary Media, IEEFA (Dec 2025 - 2026)"
     },
     "projections": {
       "iea2030": {
-        "globalDemand": 950,
+        "globalDemand": 1000,
         "unit": "TWh",
         "percentOfGlobalElectricity": "~3%",
-        "source": "IEA Electricity 2026; central case unchanged, higher scenarios now judged less likely due to supply-chain bottlenecks"
+        "source": "IEA World Energy Outlook 2026, Stated Policies Scenario (Nov 2026). Up from 950 TWh in its April 2026 report"
       },
       "iea2035": {
-        "globalDemand": 1200,
+        "globalDemand": 1500,
         "unit": "TWh",
-        "source": "IEA Electricity 2026 (Base Case)"
+        "source": "IEA World Energy Outlook 2026, Stated Policies Scenario (Nov 2026). Up from ~1,200 TWh in its April 2025 base case"
       },
-      "lawrenceBerkeley2028": {
-        "usShare": "6.7-12% of US electricity",
-        "source": "Lawrence Berkeley National Laboratory / DOE"
+      "lawrenceBerkeley2030": {
+        "usShare": "11.8% of US electricity (649 TWh), range 9.5-15.3%",
+        "source": "LBNL US Data Center Energy Usage Report: 2025 Update (Jun 2026)"
       },
       "fossilFuelShare": {
         "value": 60,
@@ -2348,8 +2484,16 @@
       }
     ],
     "trend": "Frontier training runs now draw >100 MW; training power demand grows ~2.2x/year while hardware efficiency improves ~40%/year (Epoch AI). GW-scale announcements (Stargate, Colossus 2) are build-out CAPACITY targets, not measured consumption.",
-    "context": "Training is a one-time cost amortised across all users. Over a deployed model's lifetime, INFERENCE dominates: estimates range 60-90% of total footprint depending on boundary.",
-    "chartNote": "Model vintages are forced by disclosure, not choice: after 2024 the frontier went dark. Grok 4 is the newest frontier-scale estimate anywhere; no credible training-energy figure exists for GPT-4.5, GPT-5, Gemini 2 or 3, or any Claude model. Figures also mix measurement boundaries: Grok 4 and Gemini 1.0 Ultra are Epoch AI facility-level estimates, while the Llama and DeepSeek figures are GPU-only, derived from developer-disclosed GPU-hours (facility energy runs roughly 1.3-2x higher)."
+    "context": "Training is a one-time cost amortised across all users. Over a deployed model's lifetime, inference is estimated at 60-90% of total footprint depending on boundary.",
+    "openaiPretraining": {
+      "value": 2.43,
+      "unit": "Wh per query served",
+      "asOf": "2026-10-07",
+      "notes": "One unnamed recent flagship, metered. Falling 34% month over month as usage grows. Pretraining only, trained in a closed-loop data centre. OpenAI recommends against adding it to inference figures because the model is still in service",
+      "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
+      "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+    },
+    "chartNote": "Model vintages are forced by disclosure, not choice: after 2024 the frontier went dark. Grok 4 is the newest frontier-scale estimate anywhere; no credible training-energy total exists for GPT-4.5, GPT-5, Gemini 2 or 3, or any Claude model. OpenAI metered one recent flagship's pretraining but published only a per-query share. Figures also mix measurement boundaries: Grok 4 and Gemini 1.0 Ultra are Epoch AI facility-level estimates, while the Llama and DeepSeek figures are GPU-only, derived from developer-disclosed GPU-hours (facility energy runs roughly 1.3-2x higher)."
   },
   "chatgptStats": {
     "dailyQueries": {
@@ -2359,10 +2503,10 @@
       "year": 2025
     },
     "annualEnergy": {
-      "value": 310,
+      "value": 2650,
       "unit": "GWh",
-      "equivalent": "Powering ~30,000 US homes annually",
-      "source": "Derived: 0.34 Wh x 2.5B/day x 365; MIT Technology Review independently estimated ~300 GWh"
+      "equivalent": "Powering ~250,000 US homes annually",
+      "source": "Derived: 2.9 Wh average (July 2026, includes Codex) x 2.5B/day (July 2025) x 365. Replaces 310 GWh, which multiplied volume by a figure that matches OpenAI's median"
     }
   },
   "chatgptUsers": {
@@ -2371,7 +2515,8 @@
         { "date": "2024-12", "users": 300000000, "display": "300 million" },
         { "date": "2025-08", "users": 700000000, "display": "700 million" },
         { "date": "2025-10", "users": 800000000, "display": "800 million" },
-        { "date": "2026-Q1", "users": 900000000, "display": "900+ million" }
+        { "date": "2026-Q1", "users": 900000000, "display": "900+ million" },
+        { "date": "2026-09", "users": 1200000000, "display": "1.2 billion" }
       ],
       "monthlyActive": {
         "value": 1000000000,
@@ -2379,8 +2524,8 @@
         "date": "2026-06",
         "source": "Reuters / Sensor Tower estimate (MAU, a different metric to WAU)"
       },
-      "source": "OpenAI / TechCrunch",
-      "sourceUrl": "https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users/"
+      "source": "OpenAI DevDay recap (Sep 2026); earlier points via TechCrunch",
+      "sourceUrl": "https://openai.com/index/devday-2026-recap/"
     },
     "usa": {
       "trafficShare": "~17-19% of global usage (US); ~19.8% for North America (OpenAI)",
@@ -2402,27 +2547,33 @@
     "dailyUsage": [
       {
         "queries": 10,
-        "energyWh": 3.4,
-        "percentOfDailyUse": 0.012,
+        "energyWh": 3.3,
+        "energyWhAtAverage": 29,
+        "percentOfDailyUse": 0.011,
+        "percentAtAverage": 0.1,
         "context": "Less than running a fridge for 2 minutes"
       },
       {
         "queries": 50,
-        "energyWh": 17,
+        "energyWh": 16.5,
+        "energyWhAtAverage": 145,
         "percentOfDailyUse": 0.06,
-        "context": "About 10 seconds of microwave use"
+        "percentAtAverage": 0.5,
+        "context": "About 1 minute of microwave use"
       },
       {
         "queries": 100,
-        "energyWh": 34,
-        "percentOfDailyUse": 0.12,
+        "energyWh": 33,
+        "energyWhAtAverage": 290,
+        "percentOfDailyUse": 0.11,
+        "percentAtAverage": 1.0,
         "context": "About 20 minutes of TV watching"
       }
     ],
     "usHouseholdDaily": 28800,
     "unit": "Wh",
     "source": "Derived from EIA average household consumption (~10,500 kWh/yr)",
-    "note": "Even 100 standard queries/day is ~0.12% of typical household electricity. Corrects the 0.3% previously shown. Reasoning-heavy use runs higher (~25-30x per query)"
+    "note": "100 queries/day is ~0.11% of typical household electricity at OpenAI's median (0.33 Wh), or ~1% at its average (2.9 Wh)"
   },
   "dailyHabitsComparison": {
     "title": "Typical Daily Usage Patterns",
@@ -2450,49 +2601,52 @@
     },
     "chatgpt": {
       "queriesPerDay": {
-        "typicalWeeklyUser": 2.8,
+        "typicalWeeklyUser": 3.6,
         "dailyActiveUser": 22,
-        "range": "2-3"
+        "range": "3-4"
       },
-      "energyPerQuery": 0.34,
+      "energyPerQuery": 2.9,
+      "medianEnergyPerQuery": 0.33,
       "dailyEnergyWh": {
-        "typicalUser": 0.95,
-        "dailyActiveUser": 7.5
+        "averageUser": 10.4,
+        "averageUserAtMedianQuery": 1.2,
+        "dailyActiveUser": 64
       },
       "sources": ["OpenAI usage data"],
       "year": 2026,
-      "methodology": "2.5B+ daily prompts / 900M weekly active users ≈ 2.8 prompts/day"
+      "methodology": "2.5B+ daily prompts (July 2025) / 700M weekly active users (Aug 2025) ≈ 3.6 prompts/day"
     },
     "comparison": {
-      "ratioTypicalUser": 550,
-      "ratioDailyActiveUser": 70,
-      "description": "TV/streaming uses ~550x more energy daily than typical ChatGPT usage"
+      "ratioAverageUser": 50,
+      "ratioAtMedianQuery": 440,
+      "ratioDailyActiveUser": 8,
+      "description": "TV/streaming uses ~50x as much energy daily as average ChatGPT usage"
     }
   },
   "perspectives": [
     {
       "title": "Household Leaks",
       "fact": "A single dripping tap wastes 11,000+ litres per year",
-      "comparison": "Equivalent to 35 million ChatGPT queries",
+      "comparison": "Equivalent to the on-site cooling water of ~11 million average ChatGPT queries",
       "context": "EPA estimates 10% of US homes have leaks wasting 340+ litres daily"
     },
     {
       "title": "Daily Media Consumption",
       "fact": "Average American watches 6 hours 45 minutes of TV/streaming per day",
-      "comparison": "Uses 520 Wh daily vs ~1 Wh for typical AI use (2-3 queries)",
+      "comparison": "Uses 520 Wh daily vs ~10 Wh for average ChatGPT use (3-4 queries)",
       "context": "Sources: eMarketer, Nielsen (2025)"
     },
     {
       "title": "Streaming Energy",
       "fact": "1 hour of Netflix streaming uses 77 Wh",
-      "comparison": "Equivalent to 227 ChatGPT queries - and ~72% of it is your TV, not the data centre",
+      "comparison": "Equivalent to ~230 typical ChatGPT queries or ~27 average ones - and ~72% of it is your TV, not the data centre",
       "context": "Video streaming accounts for ~60% of global internet traffic"
     },
     {
       "title": "Golf Course Water Use",
       "fact": "US golf courses use 2.01 trillion litres of water per year",
-      "comparison": "Roughly 3-6x ALL global AI data centres combined - including the water behind their electricity",
-      "context": "~16,000 courses serving 29.1 million golfers vs 900+ million ChatGPT users"
+      "comparison": "Roughly 2.3x every data centre on Earth, AI or not - including water for their electricity, chips and fuel supply (IEA)",
+      "context": "~16,000 courses serving 29.1 million golfers vs 1.2 billion weekly ChatGPT users"
     },
     {
       "title": "Corn and Ethanol",
@@ -2503,14 +2657,14 @@
     {
       "title": "Same Industry, 170x Apart",
       "fact": "Mistral discloses 45 mL of water per reply; Google discloses 0.26 mL per prompt",
-      "comparison": "The 170x gap is methodology, not thirst",
-      "context": "Mistral counts water consumed generating the electricity (Scope 2); Google counts on-site cooling. Never compare figures without checking the boundary"
+      "comparison": "The two figures count different things",
+      "context": "Mistral's is a lifecycle estimate covering electricity, hardware manufacture and construction; Google's is on-site cooling only. Adding electricity water at OpenAI's US rate would lift Google's figure only ~3-5x"
     },
     {
       "title": "Water is Local",
       "fact": "~2/3 of new US data centres since 2022 are in high water-stress areas",
       "comparison": "The same facility can be benign in a wet region and a problem in a dry one",
-      "context": "Bloomberg / S&P Global; a Jun 2026 Guardian analysis found 517 of 809 planned US facilities on drought-hit land. Facility-level water data remains largely undisclosed"
+      "context": "Bloomberg / S&P Global; a Jun 2026 Guardian analysis found 517 of 809 planned US facilities on drought-hit land. Few data centres publish site-level water use"
     },
     {
       "title": "Reasoning Costs Tokens",
@@ -2539,23 +2693,23 @@
   ],
   "keyInsights": [
     {
-      "stat": "3-6x",
-      "description": "More water used by US golf courses than ALL global AI data centres",
+      "stat": "~2.3x",
+      "description": "US golf course water use compared with every data centre on Earth, AI or not",
       "tone": "good"
     },
     {
-      "stat": "~11,700x",
+      "stat": "~3,800x",
       "description": "More water lost to US household leaks (dripping taps, toilets) than ChatGPT's global cooling water",
       "tone": "good"
     },
     {
-      "stat": "~35x",
-      "description": "More energy for 1 hour of big-screen TV than a 10-prompt ChatGPT conversation",
+      "stat": "~36x",
+      "description": "More energy for 1 hour of big-screen TV than 10 typical (median) ChatGPT prompts",
       "tone": "good"
     },
     {
-      "stat": "~2,900x",
-      "description": "More energy for a 10-second AI video than a text query (estimate) - the real outlier",
+      "stat": "~3,000x",
+      "description": "More energy for a 10-second AI video than a typical ChatGPT query (estimate) - the real outlier",
       "tone": "caution"
     },
     {
@@ -2573,22 +2727,22 @@
     {
       "myth": "AI is destroying the climate",
       "reality": "US data centres are 2.18% of national emissions (2023 data) - comparable to aviation. The concern is the trajectory: global data centre electricity grew 17% in 2025, with AI-focused facilities up ~50%.",
-      "source": "Harvard/UCLA Study; IEA Electricity 2026"
+      "source": "Harvard/UCLA Study; IEA Key Questions on Energy and AI"
     },
     {
       "myth": "Every AI query wastes massive resources",
-      "reality": "A typical text query uses 0.24-0.34 Wh and ~5 drops of water - like microwaving for 1 second. Reasoning modes (25-30x) and video generation (~2,900x) are the real outliers.",
+      "reality": "A typical query uses 0.24-0.33 Wh, like microwaving for 1 second, and at most ~5 drops of on-site water. Heavy use is different: OpenAI's average is 2.9 Wh, ~9x its median, because of long agentic jobs. Reasoning modes (25-30x) and video generation (~3,000x) are the other outliers.",
       "source": "Google, OpenAI, HF AI Energy Score"
     },
     {
       "myth": "Each query uses a bottle of water",
-      "reality": "Official on-site figures are 0.26-0.32 mL - about 5 drops. The viral ~500 mL figure counted the water behind electricity generation for older models. Boundary, not dishonesty, explains the 1,000x gap.",
+      "reality": "On-site, Google reports 0.26 mL (median) and OpenAI 0.97 mL (average). The water behind the electricity adds 6-11 mL to OpenAI's average query (US sites). Even counting that, the viral ~500 mL figure is at least 40x higher: it was an estimate for an older model writing a 100-word email.",
       "source": "Google, OpenAI, UC Riverside"
     },
     {
       "myth": "AI efficiency isn't improving",
-      "reality": "Inference cost per token fell ~50x/year (Epoch AI) and Google reports a 33x per-query gain. But reasoning models spend ~10x more tokens, so energy per query can still rise.",
-      "source": "Epoch AI, Google, ML.Energy"
+      "reality": "Inference cost per token fell ~50x/year (Epoch AI) and Google reports a 33x per-query gain. OpenAI's average energy per query fell 27% from March to July 2026. But reasoning models spend ~10x more tokens, so energy per query can still rise.",
+      "source": "Epoch AI, Google, OpenAI, ML.Energy"
     },
     {
       "myth": "Data centres run on clean energy",
@@ -2597,12 +2751,12 @@
     },
     {
       "myth": "Training is the main energy cost",
-      "reality": "Over a model's lifetime, inference dominates (60-90% of footprint). And frontier training isn't monotonically growing: GPT-5 used less training compute than GPT-4.5.",
-      "source": "Epoch AI, UNU-INWEH"
+      "reality": "Over a model's lifetime, inference is estimated at 60-90% of the footprint. Early in a model's life training weighs more: one OpenAI flagship's pretraining worked out at 2.43 Wh per query served by October 2026, falling 34% a month. Frontier training isn't monotonically growing either: GPT-5 used less training compute than GPT-4.5.",
+      "source": "Epoch AI, UNU-INWEH, OpenAI"
     },
     {
       "myth": "The water numbers must be lies - they differ by 1,000x",
-      "reality": "Altman's 0.32 mL counts on-site cooling per query; Morgan Stanley's ~1 trillion litres by 2028 adds power-generation and chip-fab water, projected forward. Both can be arithmetically honest. Always ask where the boundary sits.",
+      "reality": "OpenAI's 0.97 mL is on-site cooling for one average query. Morgan Stanley's ~1 trillion litres covers every AI data centre in 2028, including power-generation and chip-fab water. Both can be arithmetically honest. Check the boundary, the scope and the year.",
       "source": "OpenAI, Morgan Stanley, USGS"
     }
   ],
@@ -2744,7 +2898,7 @@
           <h3 class="card-title">${golfItem.label}</h3>
           <div class="card-value" style="color: ${golfItem.color}">${golfItem.displayValue}</div>
           <p class="card-unit">litres per year</p>
-          <p class="card-insight">${golfItem.notes}. Roughly 3-6x the water footprint of all global AI data centres.</p>
+          <p class="card-insight">${golfItem.notes}. Roughly 2.3x the water footprint of all the world's data centres, AI or not.</p>
         </div>
 
         <div class="comparison-card" style="--card-accent: linear-gradient(135deg, ${cornItem.color} 0%, #ca8a04 100%)">
@@ -2962,13 +3116,15 @@
               'rgba(139, 92, 246, 0.8)',
               'rgba(99, 102, 241, 0.8)',
               'rgba(59, 130, 246, 0.8)',
-              'rgba(6, 182, 212, 0.8)'
+              'rgba(6, 182, 212, 0.8)',
+              'rgba(34, 197, 94, 0.8)'
             ],
             borderColor: [
               '#8b5cf6',
               '#6366f1',
               '#3b82f6',
-              '#06b6d4'
+              '#06b6d4',
+              '#22c55e'
             ],
             borderWidth: 2,
             borderRadius: 8
