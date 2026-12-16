@@ -5,62 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Energy and Water Consumption: Data in Context</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Set before first paint so the page doesn't flash the wrong theme
+    document.documentElement.dataset.theme = localStorage.getItem('theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <style>
     :root {
-      --bg-primary: #0a0a0f;
-      --bg-secondary: #12121a;
-      --bg-card: #1a1a24;
-      --bg-card-hover: #22222e;
-      --text-primary: #f5f5f7;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-      --accent-purple: #8b5cf6;
-      --accent-blue: #3b82f6;
-      --accent-cyan: #06b6d4;
-      --accent-green: #22c55e;
-      --accent-orange: #f97316;
-      --accent-red: #ef4444;
-      --accent-pink: #ec4899;
-      --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
-      --gradient-blue: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
-      --gradient-warm: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
-      --gradient-green: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --glow-purple: 0 0 60px rgba(139, 92, 246, 0.3);
-      --glow-blue: 0 0 60px rgba(59, 130, 246, 0.3);
-      --glow-green: 0 0 60px rgba(34, 197, 94, 0.3);
+      color-scheme: light;
+      --bg: #ffffff;
+      --ink: #16191d;
+      --ink-2: #555c66;
+      --rule: #d8dce1;
+      --rule-strong: #16191d;
+      --track: #f0f2f4;
+      --ai: #1b62b5;
+      --ai-soft: #a8c6ea;
+      --other: #8d95a0;
+      --good: #0f7a52;
+      --caution: #b23c0a;
+      --nav-height: 53px;
     }
 
-    [data-theme="light"] {
-      --bg-primary: #ffffff;
-      --bg-secondary: #f9fafb;
-      --bg-card: #f3f4f6;
-      --bg-card-hover: #e5e7eb;
-      --text-primary: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #9ca3af;
-      --border-subtle: rgba(0, 0, 0, 0.08);
-      --glow-purple: 0 0 30px rgba(139, 92, 246, 0.15);
-      --glow-blue: 0 0 30px rgba(59, 130, 246, 0.15);
-      --glow-green: 0 0 30px rgba(34, 197, 94, 0.15);
-    }
-
-    [data-theme="light"] .bg-grid {
-      background-image:
-        linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
-    }
-
-    [data-theme="light"] .bg-gradient-orb {
-      opacity: 0.05;
-    }
-
-    [data-theme="light"] .nav {
-      background: rgba(255, 255, 255, 0.9);
-      border-bottom: 1px solid var(--border-subtle);
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #17191c;
+      --ink: #e8eaed;
+      --ink-2: #a3aab4;
+      --rule: #33383e;
+      --rule-strong: #6d7580;
+      --track: #23272b;
+      --ai: #62a2ec;
+      --ai-soft: #34506f;
+      --other: #666d77;
+      --good: #26a69a;
+      --caution: #de6f3a;
     }
 
     * {
@@ -69,1049 +48,877 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
     }
 
-    .bg-grid {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image:
-        linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
+    /* Avoids a stray last word on its own line */
+    p {
+      text-wrap: pretty;
     }
 
-    .bg-gradient-orb {
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.15;
-      pointer-events: none;
-      z-index: 0;
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
     }
 
-    .orb-1 {
-      top: -200px;
-      right: -200px;
-      background: var(--accent-purple);
-      animation: float 20s ease-in-out infinite;
+    a {
+      color: inherit;
+      text-decoration-color: var(--ink-2);
+      text-underline-offset: 2px;
     }
 
-    .orb-2 {
-      bottom: -200px;
-      left: -200px;
-      background: var(--accent-blue);
-      animation: float 25s ease-in-out infinite reverse;
+    a:hover {
+      color: var(--ai);
+      text-decoration-color: currentColor;
     }
 
-    .orb-3 {
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: var(--accent-green);
-      opacity: 0.08;
-      animation: float 30s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(50px, 50px); }
+    :focus-visible {
+      outline: 2px solid var(--ai);
+      outline-offset: 2px;
     }
 
     .container {
-      max-width: 1400px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
-      position: relative;
-      z-index: 1;
     }
 
     /* Navigation */
     .nav {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 16px 24px;
-      background: rgba(10, 10, 15, 0.8);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 1;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
     }
 
     .nav-content {
-      max-width: 1400px;
-      margin: 0 auto;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 16px;
+      height: calc(var(--nav-height) - 1px);
     }
 
     .nav-logo {
-      font-weight: 700;
-      font-size: 1.1rem;
+      font-weight: 600;
+      margin-right: auto;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 16px;
+      font-size: 0.875rem;
     }
 
     .nav-links a {
-      color: var(--text-secondary);
+      color: var(--ink-2);
       text-decoration: none;
-      font-size: 14px;
-      transition: color 0.2s;
     }
 
     .nav-links a:hover {
-      color: var(--text-primary);
+      color: var(--ink);
+      text-decoration: underline;
     }
 
     .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 8px 12px;
-      cursor: pointer;
       display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-secondary);
-      font-size: 14px;
-      transition: all 0.2s;
+      padding: 8px;
+      margin-right: -8px;
+      background: none;
+      border: 0;
+      color: var(--ink-2);
+      cursor: pointer;
     }
 
     .theme-toggle:hover {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      border-color: rgba(139, 92, 246, 0.3);
+      color: var(--ink);
     }
 
     .theme-toggle svg {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
     }
 
-    /* Hero Section */
+    [data-theme="light"] #darkIcon,
+    [data-theme="dark"] #lightIcon {
+      display: none;
+    }
+
+    /* Page header and key figures */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 120px 24px 80px;
-      position: relative;
-    }
-
-    .hero-provenance {
-      position: absolute;
-      top: 96px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1100px, calc(100% - 48px));
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      line-height: 1.6;
-      text-align: center;
-      animation: fadeInUp 0.8s ease-out;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background: rgba(139, 92, 246, 0.1);
-      border: 1px solid rgba(139, 92, 246, 0.2);
-      border-radius: 100px;
-      font-size: 14px;
-      color: var(--accent-purple);
-      margin-bottom: 32px;
-      animation: fadeInUp 0.8s ease-out;
+      padding: 64px 0 72px;
     }
 
     .hero-title {
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
       line-height: 1.1;
-      margin-bottom: 24px;
-      animation: fadeInUp 0.8s ease-out 0.1s both;
-    }
-
-    .hero-title .gradient-text {
-      background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 50%, #22c55e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: -0.02em;
     }
 
     .hero-subtitle {
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      color: var(--text-secondary);
-      max-width: 700px;
-      margin-bottom: 48px;
-      animation: fadeInUp 0.8s ease-out 0.2s both;
+      margin-top: 20px;
+      font-size: 1.1875rem;
+      line-height: 1.5;
+    }
+
+    .hero-provenance {
+      margin-top: 16px;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
     }
 
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 20px;
-      width: 100%;
-      max-width: 1280px;
-      animation: fadeInUp 0.8s ease-out 0.3s both;
-    }
-
-    /* Two balanced rows of three before dropping to the mobile 2-col layout */
-    @media (max-width: 1180px) {
-      .hero-stats {
-        grid-template-columns: repeat(3, 1fr);
-        max-width: 700px;
-      }
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 48px;
     }
 
     .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 24px 16px;
-      text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .stat-card:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-4px);
-      box-shadow: var(--glow-purple);
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
     }
 
     .stat-number {
-      font-size: 2rem;
-      font-weight: 700;
-      background: var(--gradient-purple);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
-    /* Tone colours: green = AI consumption smaller/improving, orange = genuine cost */
-    .stat-number.tone-good {
-      background: var(--gradient-green);
-      -webkit-background-clip: text;
-      background-clip: text;
+    /* Good: AI's impact is low or improving. Caution: high or worsening.
+       Set on a card, it colours that card's figure and scale bar. */
+    .tone-good {
+      --tone: var(--good);
     }
 
-    .stat-number.tone-caution {
-      background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
+    .tone-caution {
+      --tone: var(--caution);
+    }
+
+    .stat-number,
+    .big-number,
+    .card-value,
+    .compare-value,
+    .efficiency-value,
+    .efficiency-arrow span,
+    .perspective-comparison {
+      color: var(--tone, inherit);
+    }
+
+    /* Figure drawn to scale: --v out of --max */
+    .scale {
+      height: 6px;
+      margin: 6px 0;
+      background: var(--track);
+    }
+
+    .scale::before {
+      content: '';
+      display: block;
+      width: calc(var(--v) / var(--max) * 100%);
+      min-width: 3px;
+      height: 100%;
+      background: var(--tone, var(--other));
     }
 
     .stat-label {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 8px;
+      margin-top: 6px;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
     }
 
-    .scroll-indicator {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-      font-size: 14px;
-      animation: bounce 2s infinite;
+    /* Sections: the heading stays in view in the left column while its content scrolls */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      gap: 24px 56px;
+      padding-top: 40px;
+      padding-bottom: 72px;
     }
 
-    .scroll-indicator svg {
-      width: 24px;
-      height: 24px;
+    .section-grid::before {
+      content: '';
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--rule-strong);
     }
 
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(10px); }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Section Styling */
-    section {
-      padding: 100px 0;
+    section[id] {
+      scroll-margin-top: calc(var(--nav-height) - 24px);
     }
 
     .section-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .section-label {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent-purple);
-      margin-bottom: 16px;
+      position: sticky;
+      top: calc(var(--nav-height) + 24px);
+      align-self: start;
     }
 
     .section-title {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 700;
-      margin-bottom: 16px;
+      font-size: 1.5rem;
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .section-label {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: var(--ink-2);
     }
 
     .section-subtitle {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-      max-width: 600px;
-      margin: 0 auto;
+      margin-top: 12px;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
     }
 
-    /* Comparison Cards */
+    .section-body > * + * {
+      margin-top: 40px;
+    }
+
+    /* Figures in columns. Subgrid rows keep titles, figures, bars and text level across a row */
     .comparison-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin-top: 48px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      column-gap: 32px;
+      margin-bottom: -32px;
     }
 
     .comparison-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.4s ease;
-    }
-
-    .comparison-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--card-accent, var(--gradient-purple));
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .comparison-card:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-8px);
-      border-color: rgba(139, 92, 246, 0.3);
-    }
-
-    .comparison-card:hover::before {
-      opacity: 1;
-    }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      margin-bottom: 20px;
-      background: rgba(139, 92, 246, 0.1);
-    }
-
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .card-value {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      padding-bottom: 32px;
     }
 
     .card-unit {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
+      grid-row: 3;
+    }
+
+    .comparison-card .scale {
+      grid-row: 4;
+      margin: 8px 0 0;
     }
 
     .card-insight {
-      font-size: 14px;
-      color: var(--text-secondary);
-      padding-top: 16px;
-      border-top: 1px solid var(--border-subtle);
+      grid-row: 5;
     }
 
-    /* Chart Container */
-    .chart-container {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-      margin-top: 48px;
+    #waterComparisons {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     }
 
-    .chart-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .chart-wrapper {
-      position: relative;
-      height: 400px;
-    }
-
-    .chart-wrapper.tall {
-      height: 500px;
-    }
-
-    /* Perspective Cards */
-    .perspective-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 24px;
-    }
-
+    .comparison-card,
     .perspective-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.4s ease;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
     }
 
-    .perspective-card:hover {
-      background: var(--bg-card-hover);
-      transform: scale(1.02);
-    }
-
-    .perspective-card .quote-mark {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      font-size: 4rem;
-      font-weight: 800;
-      color: rgba(139, 92, 246, 0.1);
-      line-height: 1;
-    }
-
-    .perspective-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--accent-purple);
-      margin-bottom: 16px;
-    }
-
-    .perspective-fact {
-      font-size: 1.4rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      line-height: 1.3;
-    }
-
-    .perspective-comparison {
+    .card-title,
+    .chart-title {
       font-size: 1rem;
-      color: var(--accent-cyan);
-      margin-bottom: 16px;
+      font-weight: 600;
+      line-height: 1.35;
     }
 
-    .perspective-takeaway {
-      font-size: 14px;
-      color: var(--text-secondary);
-      padding-top: 16px;
-      border-top: 1px solid var(--border-subtle);
-      font-style: italic;
+    .card-value,
+    .compare-value,
+    .efficiency-value {
+      font-size: 1.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
     }
 
-    /* Big Number Display */
-    .big-number-section {
-      text-align: center;
-      padding: 120px 24px;
-      position: relative;
+    .card-value {
+      margin-top: 6px;
     }
 
-    .big-number {
-      font-size: clamp(4rem, 15vw, 12rem);
-      font-weight: 800;
-      line-height: 1;
-      background: var(--gradient-purple);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 24px;
+    .card-unit {
+      font-size: 0.875rem;
+      color: var(--ink-2);
     }
 
-    .big-number.green {
-      background: var(--gradient-green);
-      -webkit-background-clip: text;
-      background-clip: text;
+    .card-insight {
+      margin-top: 12px;
+      font-size: 0.9375rem;
     }
 
-    .big-number-label {
-      font-size: clamp(1.2rem, 3vw, 1.8rem);
-      color: var(--text-secondary);
-      max-width: 700px;
-      margin: 0 auto;
+    /* Notes */
+    .note {
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.9375rem;
     }
 
-    /* Horizontal Bar Chart */
+    .section-body > .note + .note {
+      margin-top: 18px;
+    }
+
+    /* Bar charts */
+    .chart-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      margin-top: 8px;
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
+    .tone-key {
+      margin-top: 32px;
+    }
+
+    .tone-key + .chart-note {
+      margin-top: 6px;
+    }
+
+    .chart-key span::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 7px;
+      background: var(--tone, var(--other));
+    }
+
+    .key-ai {
+      --tone: var(--ai);
+    }
+
+    .key-ai-soft {
+      --tone: var(--ai-soft);
+    }
+
+    .chart-unit {
+      margin-top: 2px;
+      font-size: 0.875rem;
+      color: var(--ink-2);
+    }
+
     .bar-chart-container {
-      margin-top: 48px;
+      container-type: inline-size;
+      margin-top: 24px;
     }
 
     .bar-item {
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .bar-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 8px;
+      gap: 24px;
+      margin-bottom: 6px;
     }
 
     .bar-label {
+      font-size: 0.9375rem;
       font-weight: 500;
     }
 
-    .bar-sublabel {
-      font-size: 13px;
-      color: var(--text-muted);
+    .bar-sublabel,
+    .chart-note {
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+    }
+
+    .chart-note {
+      margin-top: 16px;
     }
 
     .bar-value {
+      font-size: 0.9375rem;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       text-align: right;
+      white-space: nowrap;
     }
 
     .bar-track {
-      height: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 6px;
-      overflow: hidden;
+      height: 10px;
+      background: var(--track);
     }
 
     .bar-fill {
       height: 100%;
-      border-radius: 6px;
-      transition: width 1.5s ease-out;
-      position: relative;
+      min-width: 3px;
+      background: var(--other);
     }
 
-    .bar-fill::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      animation: shimmer 2s infinite;
+    .bar-fill.ai {
+      background: var(--ai);
     }
 
-    @keyframes shimmer {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
+    .bar-track.split {
+      display: flex;
+      background: var(--ai-soft);
     }
 
-    /* Myth Buster Cards */
-    .myth-grid {
+    .bar-fill.uncertain {
+      background: repeating-linear-gradient(135deg, var(--ai) 0 2px, var(--ai-soft) 2px 5px);
+    }
+
+    /* Rows touch so the gridlines drawn behind each one join up */
+    .dot-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 24px;
-    }
-
-    .myth-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-      transition: all 0.3s ease;
-    }
-
-    .myth-card:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-4px);
-    }
-
-    .myth-label {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent-orange);
-      background: rgba(249, 115, 22, 0.1);
-      padding: 4px 12px;
-      border-radius: 100px;
-      margin-bottom: 12px;
-    }
-
-    .myth-text {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      opacity: 0.85;
-    }
-
-    .reality-label {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent-blue);
-      background: rgba(59, 130, 246, 0.1);
-      padding: 4px 12px;
-      border-radius: 100px;
-      margin-bottom: 12px;
-    }
-
-    .reality-text {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .myth-source {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Efficiency Section */
-    .efficiency-showcase {
-      display: grid;
-      grid-template-columns: 1fr 100px 1fr;
-      gap: 24px;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr) 116px;
+      column-gap: 20px;
       align-items: center;
-      margin-top: 48px;
+    }
+
+    .dot-label {
+      padding: 8px 0;
+    }
+
+    .dot-plot,
+    .dot-axis {
+      position: relative;
+      grid-column: 2;
+      align-self: stretch;
+    }
+
+    .dot-plot {
+      background: linear-gradient(to right, var(--rule) 1px, transparent 1px) calc(50% / (var(--steps) - 1)) 0 / calc(100% / var(--steps)) 100%;
+    }
+
+    .dot-axis {
+      height: 24px;
+      font-size: 0.75rem;
+      color: var(--ink-2);
+    }
+
+    .dot-axis span {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    /* A single value is a circle. A range stretches it into a pill */
+    .dot {
+      position: absolute;
+      top: 50%;
+      width: calc(var(--span) + 12px);
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 6px;
+      background: var(--other);
+    }
+
+    .dot.ai {
+      background: var(--ai);
+    }
+
+    /* The column is narrowest just above the single-column breakpoint, so this
+       follows the chart's own width */
+    @container (max-width: 700px) {
+      .dot-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding-bottom: 8px;
+      }
+
+      .dot-plot,
+      .dot-axis {
+        grid-column: 1 / -1;
+      }
+
+      .dot-plot {
+        grid-row: 2;
+        height: 20px;
+      }
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 400px;
+      margin-top: 20px;
+    }
+
+    /* Single large figures between sections, on the same two columns */
+    .big-number-section .section-grid {
+      align-items: baseline;
+    }
+
+    .big-number {
+      font-size: 3.5rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .big-number-label {
+      font-size: 1.375rem;
+      line-height: 1.45;
+    }
+
+    .big-number-label strong {
+      font-weight: 600;
+    }
+
+    /* Task comparisons */
+    .video-text-compare {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .compare-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      align-content: flex-start;
+      gap: 6px 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .compare-label {
+      width: 100%;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .compare-item .scale {
+      width: 100%;
+      margin: 0;
+    }
+
+    .compare-multiplier {
+      font-size: 0.9375rem;
+      color: var(--ink-2);
+    }
+
+    /* Before and after */
+    .efficiency-showcase {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .efficiency-year,
+    .efficiency-unit {
+      font-size: 0.875rem;
+      color: var(--ink-2);
     }
 
     .efficiency-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-      text-align: center;
+      width: 200px;
     }
 
-    .efficiency-card.before {
-      border-color: rgba(239, 68, 68, 0.3);
-    }
-
-    .efficiency-card.after {
-      border-color: rgba(34, 197, 94, 0.3);
-    }
-
-    .efficiency-year {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .efficiency-value {
-      font-size: 3rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .efficiency-card.before .efficiency-value {
-      color: var(--accent-red);
-    }
-
-    .efficiency-card.after .efficiency-value {
-      color: var(--accent-green);
-    }
-
-    .efficiency-unit {
-      font-size: 14px;
-      color: var(--text-secondary);
+    .efficiency-card .efficiency-value {
+      font-size: 2.5rem;
     }
 
     .efficiency-arrow {
       display: flex;
-      flex-direction: column;
       align-items: center;
       gap: 8px;
+      font-size: 1.125rem;
+      font-weight: 600;
     }
 
     .efficiency-arrow svg {
-      width: 48px;
-      height: 48px;
-      color: var(--accent-green);
+      width: 28px;
+      height: 28px;
+      color: var(--ink-2);
     }
 
-    .efficiency-arrow span {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--accent-green);
-    }
-
-    /* Video vs Text comparison */
-    .video-text-compare {
+    /* Claims */
+    .myth-card {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 48px;
+      grid-template-columns: 2fr 3fr;
+      gap: 0 32px;
+      padding: 14px 0 28px;
+      border-top: 1px solid var(--rule);
     }
 
-    .compare-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 32px;
-      text-align: center;
-      position: relative;
+    .myth-label,
+    .reality-label {
+      font-size: 0.8125rem;
+      color: var(--ink-2);
     }
 
-    .compare-item.highlight {
-      border-color: var(--accent-red);
-      background: rgba(244, 63, 94, 0.05);
+    .myth-text {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.4;
     }
 
-    .compare-icon {
-      font-size: 3rem;
-      margin-bottom: 16px;
+    .reality-text {
+      font-size: 0.9375rem;
     }
 
-    .compare-label {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-    }
-
-    .compare-value {
-      font-size: 2rem;
-      font-weight: 700;
-    }
-
-    .compare-multiplier {
-      position: absolute;
-      top: -12px;
-      right: -12px;
-      background: var(--accent-red);
-      color: white;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 100px;
-    }
-
-    /* Quote Section */
-    .quote-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 48px;
-      margin-top: 48px;
-      position: relative;
-    }
-
-    .quote-mark-large {
-      position: absolute;
-      top: 24px;
-      left: 32px;
-      font-size: 6rem;
-      font-weight: 800;
-      color: rgba(139, 92, 246, 0.1);
-      line-height: 1;
-    }
-
+    /* Quote */
     .quote-text {
-      font-size: 1.5rem;
-      font-style: italic;
-      color: var(--text-primary);
-      margin-bottom: 24px;
-      padding-left: 48px;
+      font-size: 1.375rem;
+      line-height: 1.45;
     }
 
     .quote-attribution {
-      padding-left: 48px;
-      color: var(--text-secondary);
+      margin-top: 12px;
+      font-size: 0.9375rem;
+      color: var(--ink-2);
     }
 
     .quote-author {
       font-weight: 600;
-      color: var(--accent-purple);
+      color: var(--ink);
+    }
+
+    /* Further context */
+    .perspective-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+    }
+
+    .perspective-title {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--ink-2);
+    }
+
+    .perspective-fact {
+      margin-top: 4px;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .perspective-comparison {
+      margin-top: 8px;
+      font-size: 0.9375rem;
+    }
+
+    .perspective-takeaway {
+      margin-top: 8px;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 48px 0;
-      text-align: center;
-    }
-
-    .footer-text {
-      color: var(--text-muted);
-      font-size: 14px;
+      padding: 24px 0 48px;
+      border-top: 1px solid var(--rule-strong);
+      font-size: 0.8125rem;
+      color: var(--ink-2);
     }
 
     .footer-sources {
-      margin-top: 16px;
-      font-size: 13px;
-      color: var(--text-muted);
+      margin-top: 12px;
     }
 
-    .footer-sources a {
-      color: var(--accent-purple);
+    .references-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .references {
+      columns: 2;
+      column-gap: 48px;
+      margin: 16px 0 32px;
+      padding-left: 28px;
+    }
+
+    .references li {
+      break-inside: avoid;
+      padding-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .backlinks {
+      margin-right: 4px;
+    }
+
+    .cite {
+      font-size: 0.75em;
+      font-weight: 400;
+      line-height: 0;
+    }
+
+    .cite a {
+      padding: 0 2px;
+      color: var(--ai);
       text-decoration: none;
     }
 
-    .footer-sources a:hover {
+    .cite a:hover {
       text-decoration: underline;
     }
 
-    /* Utility Classes */
-    .text-gradient {
-      background: var(--gradient-purple);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .cite,
+    .references li {
+      scroll-margin-top: calc(var(--nav-height) + 24px);
     }
 
-    .text-gradient-blue {
-      background: var(--gradient-blue);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    /* Shows where a citation or back link landed */
+    .cite:target,
+    .references li:target {
+      background: color-mix(in srgb, var(--ai) 18%, transparent);
     }
 
-    .text-gradient-green {
-      background: var(--gradient-green);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    /* The section's own rule already sits above its first row */
+    @media (min-width: 961px) {
+      .section-body > .comparison-grid:first-child > *,
+      .section-body > .video-text-compare:first-child > *,
+      .myth-card:first-child,
+      .perspective-card:nth-child(-n+2) {
+        padding-top: 0;
+        border-top: 0;
+      }
     }
 
-    /* Animations on scroll */
-    .animate-on-scroll {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.5s ease-out;
+    @media (max-width: 960px) {
+      .section-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 24px;
+        padding-bottom: 56px;
+      }
+
+      .section-header {
+        position: static;
+      }
     }
 
-    .animate-on-scroll.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
+    @media (max-width: 800px) {
       .nav-links {
         display: none;
       }
+    }
 
-      .theme-toggle {
-        margin-left: auto;
+    @media (max-width: 768px) {
+      .references {
+        columns: 1;
+      }
+
+      .hero {
+        padding: 40px 0 56px;
       }
 
       .hero-stats {
         grid-template-columns: 1fr 1fr;
+        gap: 24px 20px;
       }
 
       .comparison-grid,
+      #waterComparisons,
       .perspective-grid,
-      .myth-grid {
-        grid-template-columns: 1fr;
+      .video-text-compare,
+      .myth-card {
+        grid-template-columns: minmax(0, 1fr);
       }
 
-      .chart-wrapper {
-        height: 300px;
+      .reality-label {
+        margin-top: 12px;
       }
 
       .efficiency-showcase {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 16px;
       }
 
-      .efficiency-arrow {
+      .efficiency-arrow svg {
         transform: rotate(90deg);
       }
 
-      .video-text-compare {
-        grid-template-columns: 1fr;
+      .big-number-label,
+      .quote-text {
+        font-size: 1.1875rem;
       }
-    }
 
-    /* Loading state */
-    .loading {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 200px;
-      color: var(--text-muted);
-    }
-
-    .loading::after {
-      content: '';
-      width: 24px;
-      height: 24px;
-      border: 2px solid var(--border-subtle);
-      border-top-color: var(--accent-purple);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin-left: 12px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Highlight box */
-    .highlight-box {
-      background: rgba(139, 92, 246, 0.1);
-      border: 1px solid rgba(139, 92, 246, 0.2);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-top: 24px;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
-
-    .highlight-box strong {
-      color: var(--accent-purple);
-    }
-
-    .highlight-box a {
-      color: inherit;
+      .chart-wrapper {
+        height: 340px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="bg-grid"></div>
-  <div class="bg-gradient-orb orb-1"></div>
-  <div class="bg-gradient-orb orb-2"></div>
-  <div class="bg-gradient-orb orb-3"></div>
-
   <!-- Navigation -->
   <nav class="nav">
-    <div class="nav-content">
-      <div class="nav-logo">AI Consumption Data</div>
-      <div style="display: flex; align-items: center; gap: 24px;">
-        <div class="nav-links">
-          <a href="#water">Water</a>
-          <a href="#boundaries">Boundaries</a>
-          <a href="#energy">Energy</a>
-          <a href="#efficiency">Efficiency</a>
-          <a href="#myths">Claims</a>
-          <a href="#perspectives">Context</a>
-          <a href="research.md" target="_blank" rel="noopener">Research</a>
-          <a href="data.json" target="_blank" rel="noopener">Data</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <svg id="darkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg id="lightIcon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-        </button>
+    <div class="container nav-content">
+      <div class="nav-logo">AI consumption data</div>
+      <div class="nav-links">
+        <a href="#water">Water</a>
+        <a href="#boundaries">Boundaries</a>
+        <a href="#energy">Energy</a>
+        <a href="#efficiency">Efficiency</a>
+        <a href="#myths">Claims</a>
+        <a href="#perspectives">Context</a>
+        <a href="research.md" target="_blank" rel="noopener">Research</a>
+        <a href="data.json" target="_blank" rel="noopener">Data</a>
       </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg id="darkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="lightIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
     </div>
   </nav>
 
   <!-- Hero Section -->
   <section class="hero">
-    <p class="hero-provenance">
-      Data compiled from the IEA, LBNL, EPA, USGS, USDA, ASCE, GCSAA/USGA, OpenAI, Google, Mistral, Epoch AI, Hugging Face, ML.Energy, Pew Research, PJM, AEMO, Harvard/UCLA, Cornell, MIT Technology Review, and other sources (2024-2026). Last updated 16 December 2026.
-    </p>
-    <div class="hero-badge">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-      </svg>
-      Research Data 2024-2026
-    </div>
-    <h1 class="hero-title">
-      AI <span class="gradient-text">Consumption</span> in Context
-    </h1>
-    <p class="hero-subtitle">
-      Data on AI energy and water use compared with everyday activities - with the measurement boundary labelled, because that's where most disagreement hides. Sources include the IEA, Google, OpenAI, Pew Research, EPA, USGS, and Epoch AI.
-    </p>
-    <div class="hero-stats" id="heroStats">
-      <div class="loading">Loading data</div>
-    </div>
-    <div class="scroll-indicator">
-      <span>Scroll to explore</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 5v14M5 12l7 7 7-7"/>
-      </svg>
+    <div class="container">
+      <h1 class="hero-title">AI consumption in context</h1>
+      <p class="hero-subtitle">
+        Data on AI energy and water use compared with everyday activities - with the measurement boundary labelled, because that's where most disagreement hides. Sources include the IEA, Google, OpenAI, Pew Research, EPA, USGS, and Epoch AI.
+      </p>
+      <p class="hero-provenance">Last updated 16 December 2026.</p>
+      <div class="hero-stats" id="heroStats"></div>
+      <p class="chart-key tone-key"><span class="tone-good">Low or improving impact</span><span class="tone-caution">High or worsening impact</span><span>Context only</span></p>
+      <p class="chart-note">Small bars under figures are to scale, against the largest figure beside them or 100%. The tiniest are widened to stay visible.</p>
     </div>
   </section>
 
   <!-- Water Consumption Section -->
   <section id="water">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Water Consumption</span>
-        <h2 class="section-title">Annual Water Usage Comparison</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Annual water usage comparison</h2>
         <p class="section-subtitle">
-          Annual water use across sectors, with the measurement boundary labelled on each bar.
+          Annual water use across sectors, with the measurement boundary labelled on each row.
         </p>
       </div>
 
-      <div class="chart-container animate-on-scroll">
-        <h3 class="chart-title">Annual Water Use (litres per year, drawn to scale)</h3>
-        <div class="bar-chart-container" id="waterBarChart">
-          <div class="loading">Loading chart</div>
+      <div class="section-body">
+        <div>
+          <h3 class="chart-title">US golf courses use more water than all the world's data centres</h3>
+          <p class="chart-unit">Litres per year. Each gridline is 10 times the one before it.</p>
+          <p class="chart-key"><span class="key-ai">Data centres, including AI</span><span>Everything else</span></p>
+          <div class="bar-chart-container" id="waterDotPlot"></div>
         </div>
-      </div>
 
-      <div class="comparison-grid" id="waterComparisons">
-        <div class="loading">Loading comparisons</div>
+        <div class="comparison-grid" id="waterComparisons"></div>
       </div>
     </div>
   </section>
 
   <!-- Big Number - Golf vs AI -->
-  <section class="big-number-section animate-on-scroll">
-    <div class="container">
-      <div class="big-number">~2.3x</div>
+  <section class="big-number-section">
+    <div class="container section-grid">
+      <div class="big-number tone-good">~2.3x</div>
       <p class="big-number-label">
         US golf courses alone use <strong>about 2.3 times as much water</strong> as every data centre on Earth, AI or not - even counting the water for their electricity, chips and fuel supply.
       </p>
@@ -1120,149 +927,127 @@
 
   <!-- Boundaries Section -->
   <section id="boundaries">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Methodology Matters</span>
-        <h2 class="section-title">Why the Water Numbers Disagree</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Why the water numbers disagree</h2>
         <p class="section-subtitle">
           A fifth of a teaspoon per query and a trillion litres a year can both be honest. One is on-site water for a single query. The other is all water for every AI data centre, projected to 2028.
         </p>
       </div>
 
-      <div class="comparison-grid animate-on-scroll">
-        <div class="comparison-card" style="--card-accent: var(--gradient-green)">
-          <div class="card-icon" style="background: rgba(34, 197, 94, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-            </svg>
+      <div class="section-body">
+        <div class="comparison-grid">
+          <div class="comparison-card tone-good">
+            <h3 class="card-title">The small number</h3>
+            <div class="card-value">0.97 mL</div>
+            <p class="card-unit">per average query (OpenAI)</p>
+            <p class="card-insight">On-site cooling only, July 2026. The median is 0.002 mL, as some sites evaporate almost no water. Generating the electricity uses another 5.7-11 mL per average query (US sites), depending on how hydropower is counted. Chip fabrication is excluded.</p>
           </div>
-          <h3 class="card-title">The Small Number</h3>
-          <div class="card-value text-gradient-green">0.97 mL</div>
-          <p class="card-unit">per average query (OpenAI)</p>
-          <p class="card-insight">On-site cooling only, July 2026. The median is 0.002 mL, as some sites evaporate almost no water. Generating the electricity uses another 5.7-11 mL per average query (US sites), depending on how hydropower is counted. Chip fabrication is excluded.</p>
+
+          <div class="comparison-card tone-caution">
+            <h3 class="card-title">The big number</h3>
+            <div class="card-value">~1,068B L</div>
+            <p class="card-unit">per year by 2028<sup class="cite" data-ref="morgan-stanley"></sup></p>
+            <p class="card-insight">Adds power-generation and chip-fabrication water across all AI data centres, projected to 2028 (~11x 2024; range 637-1,485B). A peer-reviewed US-only estimate lands in the same range: Cornell's You et al.<sup class="cite" data-ref="cornell"></sup> project 731-1,125B L/yr for US AI servers by 2030 on a cooling + power-generation boundary, the upper bound roughly New York City's annual drinking water supply.</p>
+          </div>
+
+          <div class="comparison-card">
+            <h3 class="card-title">Withdrawal ≠ consumption</h3>
+            <div class="card-value">~3-4%</div>
+            <p class="card-unit">of power-plant water is consumed</p>
+            <div class="scale" style="--v: 4; --max: 100"></div>
+            <p class="card-insight">US thermoelectric plants withdraw 34% of the nation's freshwater<sup class="cite" data-ref="usgs"></sup> but return almost all of it; only ~3-4% evaporates.<sup class="cite" data-ref="usgs-consumption"></sup> Counting withdrawals as "use" inflates electricity-linked water figures ~25x.</p>
+          </div>
         </div>
 
-        <div class="comparison-card" style="--card-accent: var(--gradient-warm)">
-          <div class="card-icon" style="background: rgba(249, 115, 22, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2">
-              <path d="M3 3v18h18"/>
-              <path d="M7 15l4-4 4 2 5-6"/>
-            </svg>
-          </div>
-          <h3 class="card-title">The Big Number</h3>
-          <div class="card-value" style="color: var(--accent-orange)">~1,068B L</div>
-          <p class="card-unit">per year by 2028 (Morgan Stanley)</p>
-          <p class="card-insight">Adds power-generation and chip-fabrication water across all AI data centres, projected to 2028 (~11x 2024; range 637-1,485B). A peer-reviewed US-only estimate lands in the same range: Cornell's You et al. (Nature Sustainability, 2025) project 731-1,125B L/yr for US AI servers by 2030 on a cooling + power-generation boundary, the upper bound roughly New York City's annual drinking water supply.</p>
+        <div>
+          <h3 class="chart-title">Little of the water is used at the data centre itself</h3>
+          <p class="chart-unit">Share of each water footprint</p>
+          <p class="chart-key"><span class="key-ai">On site, for cooling</span><span class="key-ai-soft">Elsewhere</span></p>
+          <div class="bar-chart-container" id="onSiteShareChart"></div>
         </div>
 
-        <div class="comparison-card" style="--card-accent: var(--gradient-blue)">
-          <div class="card-icon" style="background: rgba(59, 130, 246, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
-              <path d="M17 3v18"/>
-              <path d="M7 3v18"/>
-              <path d="M17 8l-5 4 5 4"/>
-              <path d="M7 8l5 4-5 4"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Withdrawal ≠ Consumption</h3>
-          <div class="card-value text-gradient-blue">~3-4%</div>
-          <p class="card-unit">of power-plant water is consumed</p>
-          <p class="card-insight">US thermoelectric plants withdraw 34% of the nation's freshwater (USGS) but return almost all of it; only ~3-4% evaporates. Counting withdrawals as "use" inflates electricity-linked water figures ~25x.</p>
-        </div>
-      </div>
+        <p class="note">
+          <strong>Most of the water is off-site:</strong> The IEA<sup class="cite" data-ref="iea-weo"></sup> puts all data centres worldwide at 885 billion L in 2025, counting electricity, chip-making and fuel supply. Only 240 billion L of that was used on site. Meta<sup class="cite" data-ref="meta"></sup> used 3.0 billion L directly in 2025. Its purchased electricity used another 98.8 billion L, before counting its clean-energy contracts.
+        </p>
 
-      <div class="highlight-box animate-on-scroll">
-          <strong>Most of the water is off-site:</strong> The <a href="https://www.iea.org/reports/world-energy-outlook-2026" target="_blank" rel="noopener">IEA</a> puts all data centres worldwide at 885 billion L in 2025, counting electricity, chip-making and fuel supply. Only 240 billion L of that was used on site. <a href="https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf" target="_blank" rel="noopener">Meta</a> used 3.0 billion L directly in 2025. Its purchased electricity used another 98.8 billion L, before counting its clean-energy contracts.
-      </div>
+        <p class="note">
+          <strong>Hydropower swings the total:</strong> A UC Riverside preprint<sup class="cite" data-ref="uc-riverside"></sup> puts the water behind electricity for 1,451 US data centres at 86 billion L in 2024. Using LBNL's method, which counts evaporation from hydropower reservoirs, the same sites come to ~580 billion L. A preprint review of 31 studies<sup class="cite" data-ref="masanet"></sup> found that hydropower and other assumptions together can move one US estimate ~24-fold.
+        </p>
 
-      <div class="highlight-box animate-on-scroll">
-          <strong>Hydropower swings the total:</strong> <a href="https://arxiv.org/abs/2612.11647" target="_blank" rel="noopener">A UC Riverside preprint</a> puts the water behind electricity for 1,451 US data centres at 86 billion L in 2024. Using LBNL's method, which counts evaporation from hydropower reservoirs, the same sites come to ~580 billion L. <a href="https://arxiv.org/abs/2610.04735" target="_blank" rel="noopener">A preprint review of 31 studies</a> found that hydropower and other assumptions together can move one US estimate ~24-fold.
-      </div>
+        <p class="note">
+          <strong>Water is local:</strong> ~2/3 of new US data centres since 2022 sit in high water-stress areas,<sup class="cite" data-ref="bloomberg"></sup> and a June 2026 Guardian analysis<sup class="cite" data-ref="guardian"></sup> found the same pattern in what's planned: 517 of 809 upcoming US facilities are on land that spent the past year in drought, drawn there by cheap land, tax breaks and less equipment corrosion. A large site can use up to 5 million gallons a day - the water use of a town of 50,000 people. The same facility can be benign in a wet region and a real problem in a dry one; where water is drawn matters more than how much. Siting swings the total: the Cornell study<sup class="cite" data-ref="cornell"></sup> finds the best versus worst distribution of US AI servers across states moves the 2030 water footprint by -52% to +354%. Texas is the live case: data centres used ~0.6% of the state's water in 2025, including power generation. The study's growth scenarios average 3.7% in 2030 and 5.8% in 2040, but 2030 falls to 1.5% if only the capacity the grid operator expects is built.<sup class="cite" data-ref="ut-austin"></sup>
+        </p>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>Water is local:</strong> ~2/3 of new US data centres since 2022 sit in high water-stress areas (Bloomberg/S&P Global), and a June 2026 Guardian analysis found the same pattern in what's planned: 517 of 809 upcoming US facilities are on land that spent the past year in drought, drawn there by cheap land, tax breaks and less equipment corrosion. A large site can use up to 5 million gallons a day - the water use of a town of 50,000 people. The same facility can be benign in a wet region and a real problem in a dry one; where water is drawn matters more than how much. Siting swings the total: the Cornell study finds the best versus worst distribution of US AI servers across states moves the 2030 water footprint by -52% to +354%. Texas is the live case: data centres drew ~0.75% of the state's water withdrawals in 2025 (including power generation) and could reach 3-9% by 2030-2040 depending on buildout (UT Austin Bureau of Economic Geology). Those are withdrawals, not consumption.
-      </div>
+        <p class="note">
+          <strong>Same company, different water:</strong> Microsoft's own data centres in Phoenix withdrew 981 million L in FY2025, against 18 million L in Dublin. Per kWh, that's about 75x more.<sup class="cite" data-ref="microsoft-data"></sup> In Australia they withdrew 9 million L in Melbourne and 8 million L in Sydney, not counting leased sites. A single site can also grow fast: Google's in New Albany, Ohio consumed 3.2 billion L in 2025,<sup class="cite" data-ref="google-env"></sup> up from 1.3 billion L in 2024.<sup class="cite" data-ref="google-env-2025"></sup>
+        </p>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>Design choices matter, disclosure lags:</strong> Project Rainier - the 2.2 GW AWS campus in Indiana that trains Claude - is air-cooled for ~98% of the year (PUE ~1.15), though AWS won't quantify its operational water use. Microsoft's new designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026; its owned data centres averaged 0.27 L/kWh in FY2025, 25% below 2022), and Google aims to replenish 120% of the freshwater its data centres consume by 2030. Google, Meta and Microsoft publish water use by site or city, but that covers a small fraction of data centres. Mistral's 45 mL per reply is a full lifecycle estimate and Google's 0.26 mL is on-site cooling only, so the two aren't comparable.
-      </div>
+        <p class="note">
+          <strong>Design choices matter, disclosure lags:</strong> Project Rainier - the 2.2 GW AWS campus in Indiana that trains Claude - is air-cooled for ~98% of the year (PUE ~1.15). AWS expects it to use ~18 million gallons (68 million L) a year once fully built.<sup class="cite" data-ref="rainier"></sup> Microsoft's new designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026). The under 10% of its Wisconsin site outside that loop still uses water on the hottest days.<sup class="cite" data-ref="microsoft-wisconsin"></sup> Microsoft's owned data centres averaged 0.27 L/kWh in FY2025, 25% below 2022. Google aims to replenish 120% of the freshwater its offices and data centres consume by 2030. Google, Meta and Microsoft publish water use by site or city, but that covers a small fraction of data centres. Mistral's 45 mL per reply includes electricity and hardware manufacture but not training,<sup class="cite" data-ref="mistral"></sup> and Google's 0.26 mL is on-site cooling only, so the two aren't comparable.
+        </p>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>OpenAI's cooling mix:</strong> Sam Altman said in February 2026 that OpenAI had largely moved off evaporative cooling. <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" target="_blank" rel="noopener">OpenAI's report</a> (Dec 2026) describes a range of closed-loop and evaporative sites. Closed loops save water on site but can need more electricity, which uses water elsewhere. OpenAI has promised public water reporting, but only for future data centres it owns and operates.
+        <p class="note">
+          <strong>OpenAI's cooling mix:</strong> Sam Altman said in February 2026 that OpenAI had largely moved off evaporative cooling. OpenAI's report<sup class="cite" data-ref="openai"></sup> (Dec 2026) describes a range of closed-loop and evaporative sites. Closed loops save water on site but can need more electricity, which uses water elsewhere. OpenAI has promised public water reporting, but only for future data centres it owns and operates.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Energy Section -->
   <section id="energy">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Energy Consumption</span>
-        <h2 class="section-title">Daily Energy Comparison</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Daily energy comparison</h2>
         <p class="section-subtitle">
           Average daily energy consumption across different activities.
         </p>
       </div>
 
-      <div class="chart-container animate-on-scroll">
-        <h3 class="chart-title">Energy Comparison (Watt-hours, drawn to scale)</h3>
-        <div class="bar-chart-container" id="energyBarChart">
-          <div class="loading">Loading chart</div>
+      <div class="section-body">
+        <div>
+          <h3 class="chart-title">Energy comparison (watt-hours, drawn to scale)</h3>
+          <p class="chart-key"><span class="key-ai">AI</span><span>Everything else</span></p>
+          <div class="bar-chart-container" id="energyBarChart"></div>
         </div>
-      </div>
 
-      <!-- Daily Habits Comparison -->
-      <div class="comparison-grid animate-on-scroll">
-        <div class="comparison-card" style="--card-accent: linear-gradient(135deg, #e50914 0%, #b20710 100%)">
-          <div class="card-icon" style="background: rgba(229, 9, 20, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e50914" stroke-width="2">
-              <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
-              <polyline points="17 2 12 7 7 2"/>
-            </svg>
+        <!-- Daily Habits Comparison -->
+        <div class="comparison-grid">
+          <div class="comparison-card">
+            <h3 class="card-title">Daily TV/streaming</h3>
+            <div class="card-value">520 Wh</div>
+            <p class="card-unit">6 hours 45 minutes average</p>
+            <div class="scale" style="--v: 520; --max: 520"></div>
+            <p class="card-insight">Average US adult daily consumption.<sup class="cite" data-ref="tv-hours"></sup></p>
           </div>
-          <h3 class="card-title">Daily TV/Streaming</h3>
-          <div class="card-value" style="color: #e50914">520 Wh</div>
-          <p class="card-unit">6 hours 45 minutes average</p>
-          <p class="card-insight">Average US adult daily consumption. Sources: eMarketer, Nielsen (2025).</p>
-        </div>
 
-        <div class="comparison-card" style="--card-accent: var(--gradient-purple)">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 6v6l4 2"/>
-            </svg>
+          <div class="comparison-card tone-good">
+            <h3 class="card-title">Daily ChatGPT use</h3>
+            <div class="card-value">~10 Wh</div>
+            <p class="card-unit">3-4 queries (average weekly user)</p>
+            <div class="scale" style="--v: 10; --max: 520"></div>
+            <p class="card-insight">At OpenAI's average of 2.9 Wh per query, which heavy jobs pull up. At the 0.33 Wh median, the same queries use ~1 Wh.</p>
           </div>
-          <h3 class="card-title">Daily ChatGPT Use</h3>
-          <div class="card-value text-gradient">~10 Wh</div>
-          <p class="card-unit">3-4 queries (average weekly user)</p>
-          <p class="card-insight">At OpenAI's average of 2.9 Wh per query, which heavy jobs pull up. At the 0.33 Wh median, the same queries use ~1 Wh.</p>
-        </div>
 
-        <div class="comparison-card" style="--card-accent: var(--gradient-green)">
-          <div class="card-icon" style="background: rgba(34, 197, 94, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-              <polyline points="17 6 23 6 23 12"/>
-            </svg>
+          <div class="comparison-card tone-good">
+            <h3 class="card-title">Daily usage ratio</h3>
+            <div class="card-value">~50x</div>
+            <p class="card-unit">TV/streaming vs ChatGPT</p>
+            <p class="card-insight">TV/streaming uses ~50x as much energy as ChatGPT at OpenAI's average query, or ~440x at its median.</p>
           </div>
-          <h3 class="card-title">Daily Usage Ratio</h3>
-          <div class="card-value text-gradient-green">~50x</div>
-          <p class="card-unit">TV/streaming vs ChatGPT</p>
-          <p class="card-insight">TV/streaming uses ~50x as much energy as ChatGPT at OpenAI's average query, or ~440x at its median.</p>
         </div>
-      </div>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>Methodology:</strong> TV/streaming hours from eMarketer/Nielsen (2025). ChatGPT queries from OpenAI data: 2.5B+ daily prompts (July 2025, the latest confirmed) / 700M weekly active users (Aug 2025) ≈ 3.6 queries/day. Energy: streaming at 77 Wh/hour (~72% of which is your TV, not the data centre), ChatGPT at 2.9 Wh per average query (July 2026). 22 average queries a day (≈ 64 Wh) use ~8x less energy than average daily TV/streaming; long Codex jobs could use far more. The 2.9 Wh average includes Codex, so it likely overstates chat-only use.
+        <p class="note">
+          <strong>Methodology:</strong> TV/streaming hours are for 2025.<sup class="cite" data-ref="tv-hours"></sup> ChatGPT queries from OpenAI data: 2.5B+ daily prompts (July 2025, the latest confirmed) / 700M weekly active users (Aug 2025) ≈ 3.6 queries/day. Energy: streaming at 77 Wh/hour (~72% of which is your TV, not the data centre), ChatGPT at 2.9 Wh per average query (July 2026). 22 average queries a day (≈ 64 Wh) use ~8x less energy than average daily TV/streaming; long Codex jobs could use far more. The 2.9 Wh average includes Codex, so it likely overstates chat-only use.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Big Number - Efficiency -->
-  <section class="big-number-section animate-on-scroll">
-    <div class="container">
-      <div class="big-number green">0.24 Wh</div>
+  <section class="big-number-section">
+    <div class="container section-grid">
+      <div class="big-number tone-good">0.24 Wh</div>
       <p class="big-number-label">
         A single Google Gemini query uses <strong>0.24 watt-hours</strong> - equivalent to microwaving for 1 second, or running your fridge for 6 seconds. That's the median; OpenAI's is close, at 0.33 Wh.
       </p>
@@ -1271,156 +1056,141 @@
 
   <!-- Video vs Text Section -->
   <section id="video-text">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Task Comparison</span>
-        <h2 class="section-title">Energy Varies by AI Task Type</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Energy varies by AI task type</h2>
         <p class="section-subtitle">
           Text queries, image generation, and video generation have very different energy requirements.
         </p>
       </div>
 
-      <div class="video-text-compare animate-on-scroll">
-        <div class="compare-item">
-          <div class="compare-icon">💬</div>
-          <div class="compare-label">Typical ChatGPT Query</div>
-          <div class="compare-value text-gradient-green">0.33 Wh</div>
+      <div class="section-body">
+        <div class="video-text-compare">
+          <div class="compare-item tone-good">
+            <div class="compare-label">Typical ChatGPT query</div>
+            <div class="compare-value">0.33 Wh</div>
+            <div class="scale" style="--v: 0.33; --max: 1000"></div>
+          </div>
+          <div class="compare-item">
+            <div class="compare-label">Image generation (measured)</div>
+            <div class="compare-value">0.1-4 Wh</div>
+            <div class="scale" style="--v: 4; --max: 1000"></div>
+          </div>
+          <div class="compare-item tone-caution">
+            <div class="compare-label">10-sec video (Sora 2, estimate)</div>
+            <div class="compare-value">~1,000 Wh</div>
+            <div class="compare-multiplier">~3,000x</div>
+            <div class="scale" style="--v: 1000; --max: 1000"></div>
+          </div>
         </div>
-        <div class="compare-item">
-          <div class="compare-icon">🖼️</div>
-          <div class="compare-label">Image Generation (measured)</div>
-          <div class="compare-value" style="color: var(--accent-orange)">0.1-4 Wh</div>
-        </div>
-        <div class="compare-item highlight">
-          <div class="compare-multiplier">~3,000x</div>
-          <div class="compare-icon">🎬</div>
-          <div class="compare-label">10-sec Video (Sora 2, estimate)</div>
-          <div class="compare-value" style="color: var(--accent-red)">~1,000 Wh</div>
-        </div>
-      </div>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>Note:</strong> Discussions of AI energy consumption often conflate different use cases. One 10-second AI video is estimated at ~3,000x the energy of a typical ChatGPT query - though no official figure exists for closed video models, and measured open video models span 0.14-109 Wh per clip (an 800x range).
+        <p class="note">
+          <strong>Note:</strong> Discussions of AI energy consumption often conflate different use cases. One 10-second AI video is estimated at ~3,000x the energy of a typical ChatGPT query - though no official figure exists for closed video models, and measured open video models span 0.14-109 Wh per clip (an 800x range).
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Reasoning Models Section -->
   <section id="reasoning">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Measured in 2025-2026</span>
-        <h2 class="section-title">Reasoning Models Changed the Maths</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Reasoning models changed the maths</h2>
+        <p class="section-label">Measured in 2025-2026</p>
         <p class="section-subtitle">
           "Thinking" modes answer with ~10x more output tokens. Two independent measured benchmarks put the energy cost at 25-30x a standard query on average - but the 2026 generation is pulling the token side of that multiplier down.
         </p>
       </div>
 
-      <div class="video-text-compare animate-on-scroll">
-        <div class="compare-item">
-          <div class="compare-icon">💬</div>
-          <div class="compare-label">Standard Query</div>
-          <div class="compare-value text-gradient-green">0.24-0.33 Wh</div>
+      <div class="section-body">
+        <div class="video-text-compare">
+          <div class="compare-item tone-good">
+            <div class="compare-label">Standard query</div>
+            <div class="compare-value">0.24-0.33 Wh</div>
+          </div>
+          <div class="compare-item tone-caution">
+            <div class="compare-label">Reasoning mode (average)</div>
+            <div class="compare-value">25-30x</div>
+          </div>
+          <div class="compare-item tone-caution">
+            <div class="compare-label">Same model, reasoning on vs off</div>
+            <div class="compare-value">150-700x</div>
+            <div class="compare-multiplier">extremes</div>
+          </div>
         </div>
-        <div class="compare-item">
-          <div class="compare-icon">🧠</div>
-          <div class="compare-label">Reasoning Mode (average)</div>
-          <div class="compare-value" style="color: var(--accent-orange)">25-30x</div>
-        </div>
-        <div class="compare-item highlight">
-          <div class="compare-multiplier">extremes</div>
-          <div class="compare-icon">🔥</div>
-          <div class="compare-label">Same Model, Reasoning On vs Off</div>
-          <div class="compare-value" style="color: var(--accent-red)">150-700x</div>
-        </div>
-      </div>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>The maths is moving again:</strong> reaching a <em>fixed</em> capability is getting cheap, fast. The same ~27% accuracy on FrontierMath took ~43 million output tokens with o4-mini in April 2025 but ~5 million with GPT-5.2 in December 2025 - about 9x fewer tokens (roughly 3x cheaper after per-token prices) in eight months, a trend <a href="https://epoch.ai/gradient-updates/how-persistent-is-the-inference-cost-burden" target="_blank" rel="noopener">Epoch AI</a> puts at 5-10x per year. And every major lab now ships a thinking dial (effort, reasoning_effort, thinking_level) plus adaptive thinking, making the ~10x token blow-up a per-request choice rather than a default - Anthropic claims Opus 4.5 matched its predecessor's SWE-bench score with 76% fewer output tokens (vendor claim). The catch: at the frontier those savings get spent on harder problems, so per-query token use keeps climbing even as tokens-per-fixed-task collapses.
-      </div>
+        <p class="note">
+          <strong>The maths is moving again:</strong> reaching a <em>fixed</em> capability is getting cheap, fast. The same ~27% accuracy on FrontierMath took ~43 million output tokens with o4-mini in April 2025 but ~5 million with GPT-5.2 in December 2025 - about 9x fewer tokens (roughly 3x cheaper after per-token prices) in eight months, a trend Epoch AI<sup class="cite" data-ref="epoch-burden"></sup> puts at 5-10x per year. And every major lab now ships a thinking dial (effort, reasoning_effort, thinking_level) plus adaptive thinking, making the ~10x token blow-up a per-request choice rather than a default - Anthropic claims Opus 4.5 matched its predecessor's SWE-bench score with 76% fewer output tokens (vendor claim). The catch: at the frontier those savings get spent on harder problems, so per-query token use keeps climbing even as tokens-per-fixed-task collapses.
+        </p>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>A few heavy jobs dominate:</strong> OpenAI's average ChatGPT or Codex query uses 2.9 Wh, ~9x the 0.33 Wh median and above even the 90th percentile (2.7 Wh). By our calculation, the top 10% of queries use more than half of the electricity and the lighter half use about 6% at most. Long agentic jobs, such as extended Codex runs, drive the gap. Separately, Microsoft researchers model <a href="https://www.microsoft.com/en-us/research/publication/energy-use-of-ai-inference-efficiency-pathways-and-test-time-scaling/" target="_blank" rel="noopener">0.31 Wh</a> for a typical query and <a href="https://arxiv.org/abs/2509.20241" target="_blank" rel="noopener">3.91 Wh</a> for one about 15x longer. Source: <a href="https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" target="_blank" rel="noopener">OpenAI's report</a> (July 2026 data).
-      </div>
+        <p class="note">
+          <strong>A few heavy jobs dominate:</strong> OpenAI's average ChatGPT or Codex query uses 2.9 Wh (July 2026 data),<sup class="cite" data-ref="openai"></sup> ~9x the 0.33 Wh median and above even the 90th percentile (2.7 Wh). By our calculation, the top 10% of queries use more than half of the electricity and the lighter half use about 6% at most. Long agentic jobs, such as extended Codex runs, drive the gap. Separately, Microsoft researchers model 0.31 Wh<sup class="cite" data-ref="microsoft-joule"></sup> for a typical query and 3.91 Wh<sup class="cite" data-ref="microsoft-preprint"></sup> for one about 15x longer.
+        </p>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>Why no frontier model comparison?</strong> Google (Gemini: 0.24 Wh per median prompt), OpenAI (ChatGPT and Codex: 0.33 Wh median, 2.9 Wh average) and Mistral (Large 2: 1.14 g CO₂e per reply) publish per-query figures, but they measure different things. Google's and OpenAI's are self-reported, not independently verified and not broken down by model. OpenAI's covers just over a quarter of its inference capacity and excludes API traffic. Anthropic, xAI and Meta disclose nothing per-query as of mid-2026, so a GPT vs Claude vs Gemini energy table would be guesswork. Anthropic declined environmental disclosure in Stanford's transparency index (Dec 2025) and has no sustainability report, though it joined the Frontier carbon-removal coalition in June 2026 and is hiring emissions-reporting staff. The measured data above comes from open models (Hugging Face AI Energy Score v2, ML.Energy v3).
+        <p class="note">
+          <strong>Why no frontier model comparison?</strong> Google (Gemini: 0.24 Wh per median prompt), OpenAI (ChatGPT and Codex: 0.33 Wh median, 2.9 Wh average) and Mistral (Large 2: 1.14 g CO₂e per reply) publish per-query figures, but they measure different things. Google's and OpenAI's are self-reported, not independently verified and not broken down by model. OpenAI's covers just over a quarter of its inference capacity and excludes API traffic. Anthropic, xAI and Meta disclose nothing per-query as of mid-2026, so a GPT vs Claude vs Gemini energy table would be guesswork. Anthropic declined environmental disclosure in Stanford's transparency index (Dec 2025)<sup class="cite" data-ref="stanford"></sup> and has no sustainability report, though it joined the Frontier carbon-removal coalition in June 2026 and is hiring emissions-reporting staff. The measured data above comes from open models.<sup class="cite" data-ref="hugging-face"></sup><sup class="cite" data-ref="ml-energy"></sup>
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Efficiency Section -->
   <section id="efficiency">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Efficiency Trends</span>
-        <h2 class="section-title">AI Efficiency is Improving</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">AI efficiency is improving</h2>
         <p class="section-subtitle">
           Google reports a 33x per-query energy reduction in 12 months, and inference cost per token fell ~50x/year - though reasoning models spend more tokens per query.
         </p>
       </div>
 
-      <div class="efficiency-showcase animate-on-scroll">
-        <div class="efficiency-card before">
-          <div class="efficiency-year">May 2024</div>
-          <div class="efficiency-value">~8 Wh</div>
-          <div class="efficiency-unit">per Gemini query</div>
-        </div>
-        <div class="efficiency-arrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-          <span>33x</span>
-        </div>
-        <div class="efficiency-card after">
-          <div class="efficiency-year">May 2025</div>
-          <div class="efficiency-value">0.24 Wh</div>
-          <div class="efficiency-unit">per Gemini query</div>
-        </div>
-      </div>
-
-      <div class="highlight-box animate-on-scroll">
-        <strong>Technical factors:</strong> Newer accelerators (NVIDIA markets Blackwell as 10-50x more efficient than Hopper; independent teardown puts the real per-watt silicon gain at ~47%), mixture-of-experts architectures, and serving optimisations drive the gains. OpenAI reports average energy per query fell 27% from March to July 2026, mostly through software and despite more tokens per query. On-site water fell 49%, though seasonal cooling or traffic routing may explain part of that. Caveats: Google's and OpenAI's figures are self-reported, and 8 of 14 comparable models measured in Dec 2025 used equal or more energy than their early-2025 predecessors - newer isn't automatically greener.
-      </div>
-
-      <div class="comparison-grid animate-on-scroll">
-        <div class="comparison-card" style="--card-accent: var(--gradient-green)">
-          <div class="card-icon" style="background: rgba(34, 197, 94, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-              <polyline points="17 6 23 6 23 12"/>
-            </svg>
+      <div class="section-body">
+        <div class="efficiency-showcase">
+          <div class="efficiency-card">
+            <div class="efficiency-year">May 2024</div>
+            <div class="efficiency-value">~8 Wh</div>
+            <div class="scale" style="--v: 8; --max: 8"></div>
+            <div class="efficiency-unit">per Gemini query</div>
           </div>
-          <h3 class="card-title">Energy Reduction</h3>
-          <div class="card-value text-gradient-green">33x</div>
-          <p class="card-unit">improvement in 12 months</p>
-          <p class="card-insight">Google Gemini reduced from ~8 Wh to 0.24 Wh per query through hardware and software optimisation (before-value derived from Google's 33x claim).</p>
+          <div class="efficiency-arrow tone-good">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+            <span>33x</span>
+          </div>
+          <div class="efficiency-card tone-good">
+            <div class="efficiency-year">May 2025</div>
+            <div class="efficiency-value">0.24 Wh</div>
+            <div class="scale" style="--v: 0.24; --max: 8"></div>
+            <div class="efficiency-unit">per Gemini query</div>
+          </div>
         </div>
 
-        <div class="comparison-card" style="--card-accent: var(--gradient-blue)">
-          <div class="card-icon" style="background: rgba(59, 130, 246, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
-              <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Emissions Reduction</h3>
-          <div class="card-value text-gradient-blue">44x</div>
-          <p class="card-unit">lower CO₂ per query</p>
-          <p class="card-insight">From 1.32g to 0.03g CO₂e per query, through efficiency and clean-energy purchases (Google's figure is net of those purchases).</p>
-        </div>
+        <p class="note">
+          <strong>Technical factors:</strong> Newer accelerators (NVIDIA markets Blackwell as 10-50x more efficient than Hopper; independent teardown puts the real per-watt silicon gain at ~47%), mixture-of-experts architectures, and serving optimisations drive the gains. OpenAI reports average energy per query fell 27% from March to July 2026, mostly through software and despite more tokens per query. On-site water fell 49%, though seasonal cooling or traffic routing may explain part of that. Caveats: Google's and OpenAI's figures are self-reported, and 8 of 14 comparable models measured in Dec 2025 used equal or more energy than their early-2025 predecessors - newer isn't automatically greener.
+        </p>
 
-        <div class="comparison-card" style="--card-accent: var(--gradient-purple)">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
+        <div class="comparison-grid">
+          <div class="comparison-card tone-good">
+            <h3 class="card-title">Energy reduction</h3>
+            <div class="card-value">33x</div>
+            <p class="card-unit">improvement in 12 months</p>
+            <p class="card-insight">Google Gemini reduced from ~8 Wh to 0.24 Wh per query through hardware and software optimisation (before-value derived from Google's 33x claim).</p>
           </div>
-          <h3 class="card-title">Cost per Token</h3>
-          <div class="card-value text-gradient">~50x/yr</div>
-          <p class="card-unit">inference price decline</p>
-          <p class="card-insight">Median across benchmarks (Epoch AI), expected to slow to 3-5x/year through 2027. MoE models measure 3.6x lower energy/token than similar-size dense models (ML.Energy).</p>
+
+          <div class="comparison-card tone-good">
+            <h3 class="card-title">Emissions reduction</h3>
+            <div class="card-value">44x</div>
+            <p class="card-unit">lower CO₂ per query</p>
+            <p class="card-insight">From 1.32g to 0.03g CO₂e per query, through efficiency and clean-energy purchases (Google's figure is net of those purchases).</p>
+          </div>
+
+          <div class="comparison-card tone-good">
+            <h3 class="card-title">Cost per token</h3>
+            <div class="card-value">~50x/yr</div>
+            <p class="card-unit">inference price decline</p>
+            <p class="card-insight">Median across benchmarks,<sup class="cite" data-ref="epoch-prices"></sup> expected to slow to 3-5x/year through 2027. MoE models measure 3.6x lower energy/token than similar-size dense models.<sup class="cite" data-ref="ml-energy"></sup></p>
+          </div>
         </div>
       </div>
     </div>
@@ -1428,271 +1198,214 @@
 
   <!-- Myth Busters Section -->
   <section id="myths">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Claims vs Data</span>
-        <h2 class="section-title">Common Claims Examined</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Common claims examined</h2>
         <p class="section-subtitle">
           Comparing common claims about AI environmental impact with available research.
         </p>
       </div>
 
-      <div class="myth-grid" id="mythGrid">
-        <div class="loading">Loading myths</div>
+      <div class="section-body">
+        <div class="myth-grid" id="mythGrid"></div>
       </div>
     </div>
   </section>
 
   <!-- Quote Section -->
   <section>
-    <div class="container">
-      <div class="quote-section animate-on-scroll">
-        <span class="quote-mark-large">"</span>
-        <p class="quote-text">Individual usage of ChatGPT and other LLMs for most people is a small part of their carbon and energy footprint.</p>
-        <p class="quote-attribution">
-          <span class="quote-author">Sustainability by Numbers</span> - Analysis of AI environmental impact, 2025
-        </p>
-      </div>
+    <div class="container section-grid">
+      <div></div>
+      <figure>
+        <blockquote class="quote-text">"Individual usage of ChatGPT and other LLMs for most people is a small part of their carbon and energy footprint."</blockquote>
+        <figcaption class="quote-attribution">
+          <span class="quote-author">Sustainability by Numbers</span> - Analysis of AI environmental impact, 2025<sup class="cite" data-ref="sbn"></sup>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- Perspectives Section -->
   <section id="perspectives">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Comparative Data</span>
-        <h2 class="section-title">Additional Context</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Additional context</h2>
         <p class="section-subtitle">
           Related consumption data from various sectors for comparison.
         </p>
       </div>
 
-      <div class="perspective-grid" id="perspectiveGrid">
-        <div class="loading">Loading perspectives</div>
+      <div class="section-body">
+        <div class="perspective-grid" id="perspectiveGrid"></div>
       </div>
     </div>
   </section>
 
   <!-- Data Centre Context -->
   <section id="datacentres">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">Industry Context</span>
-        <h2 class="section-title">Data Centre Energy and Emissions</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Data centre energy and emissions</h2>
         <p class="section-subtitle">
           Where AI fits within the broader data centre industry.
         </p>
       </div>
 
-      <div class="comparison-grid animate-on-scroll">
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(239, 68, 68, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
-              <path d="M18 20V10"/>
-              <path d="M12 20V4"/>
-              <path d="M6 20v-6"/>
-            </svg>
+      <div class="section-body">
+        <div class="comparison-grid">
+          <div class="comparison-card tone-caution">
+            <h3 class="card-title">US data centre energy</h3>
+            <div class="card-value">4.7%</div>
+            <p class="card-unit">of US electricity (2024)</p>
+            <div class="scale" style="--v: 4.7; --max: 100"></div>
+            <p class="card-insight">Up from 1.9% in 2018. LBNL's central forecast is 11.8% by 2030 (range 9.5-15.3%).<sup class="cite" data-ref="lbnl"></sup> Globally: 485 TWh in 2025, up 17%, with AI-focused facilities up ~50%.<sup class="cite" data-ref="iea-questions"></sup> The IEA projects about 1,000 TWh by 2030 under stated policies.<sup class="cite" data-ref="iea-weo"></sup></p>
           </div>
-          <h3 class="card-title">US Data Centre Energy</h3>
-          <div class="card-value" style="color: var(--accent-red)">4.7%</div>
-          <p class="card-unit">of US electricity (2024)</p>
-          <p class="card-insight">Up from 1.9% in 2018. LBNL's central forecast is 11.8% by 2030 (range 9.5-15.3%). Globally: 485 TWh in 2025, up 17%, with AI-focused facilities up ~50%. The IEA projects about 1,000 TWh by 2030 under stated policies.</p>
+
+          <div class="comparison-card tone-caution">
+            <h3 class="card-title">Carbon intensity</h3>
+            <div class="card-value">48%</div>
+            <p class="card-unit">higher than US average</p>
+            <p class="card-insight">95% of data centres are in locations with above-average grid carbon intensity due to 24/7 power requirements.<sup class="cite" data-ref="harvard"></sup> The same team's June 2026 study of 403 hyperscale sites found the same 48% gap.<sup class="cite" data-ref="hyperscale"></sup></p>
+          </div>
+
+          <div class="comparison-card">
+            <h3 class="card-title">Emissions share</h3>
+            <div class="card-value">2.18%</div>
+            <p class="card-unit">of US national emissions</p>
+            <div class="scale" style="--v: 2.18; --max: 100"></div>
+            <p class="card-insight">Comparable to domestic aviation (~2.5%). 105 million metric tons CO₂ (2023 data).<sup class="cite" data-ref="harvard"></sup></p>
+          </div>
         </div>
 
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(249, 115, 22, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 8v8"/>
-              <path d="M8 12h8"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Carbon Intensity</h3>
-          <div class="card-value" style="color: var(--accent-orange)">48%</div>
-          <p class="card-unit">higher than US average</p>
-          <p class="card-insight">95% of data centres are in locations with above-average grid carbon intensity due to 24/7 power requirements. Independently reproduced by a second study in June 2026.</p>
-        </div>
+        <p class="note">
+          <strong>Location factor:</strong> Carbon intensity varies significantly by grid location. Quebec (32 g CO₂e/kWh) vs Central US coal regions (1,000 g CO₂e/kWh) represents a ~31x difference.<sup class="cite" data-ref="harvard-location"></sup>
+        </p>
 
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(6, 182, 212, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2">
-              <path d="M3 3v18h18"/>
-              <path d="M18 17V9"/>
-              <path d="M13 17V5"/>
-              <path d="M8 17v-3"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Emissions Share</h3>
-          <div class="card-value" style="color: var(--accent-cyan)">2.18%</div>
-          <p class="card-unit">of US national emissions</p>
-          <p class="card-insight">Comparable to domestic aviation (~2.5%). 105 million metric tons CO₂ (2023 data, Harvard/UCLA).</p>
-        </div>
-      </div>
+        <p class="note">
+          <strong>Australia:</strong> Data centres on the National Electricity Market, which excludes WA and the NT, used an estimated 5 TWh in 2025-26, ~3% of its consumption. AEMO<sup class="cite" data-ref="aemo"></sup> forecasts about 34 TWh, or 13%, by 2035-36 under its Step Change scenario.
+        </p>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>Location factor:</strong> Carbon intensity varies significantly by grid location. Quebec (32 g CO₂e/kWh) vs Central US coal regions (1,000 g CO₂e/kWh) represents a ~31x difference. Source: Harvard/UCLA Study.
-      </div>
-
-      <div class="highlight-box animate-on-scroll">
-          <strong>Australia:</strong> Data centres on the National Electricity Market, which excludes WA and the NT, used an estimated 5 TWh in 2025-26, ~3% of its consumption. <a href="https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-electricity-statement-of-opportunities.pdf?rev=4f2e73fbd906456288198fdbc24b335a&amp;sc_lang=en" target="_blank" rel="noopener">AEMO</a> forecasts about 34 TWh, or 13%, by 2035-36 under its Step Change scenario.
-      </div>
-
-      <div class="highlight-box animate-on-scroll">
-        <strong>Accounting factor:</strong> Per-query emissions aren't comparable across companies. OpenAI's 0.15 g CO₂e median (1.5 g average, US sites) uses the local grid's emissions. Google's 0.03 g median is net of its clean-energy purchases and includes ~0.01 g for hardware manufacture, which OpenAI leaves out. At the Google sites OpenAI uses, counting clean-energy purchases lowers emissions by 89%.
+        <p class="note">
+          <strong>Accounting factor:</strong> Per-query emissions aren't comparable across companies. OpenAI's 0.15 g CO₂e median (1.5 g average, US sites) uses the local grid's emissions. Google's 0.03 g median is net of its clean-energy purchases and includes ~0.01 g for hardware manufacture, which OpenAI leaves out. At the Google sites OpenAI uses, counting clean-energy purchases lowers emissions by 89%.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Electricity Prices Section -->
   <section id="prices">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">The 2026 Story</span>
-        <h2 class="section-title">Electricity Prices</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Electricity prices</h2>
+        <p class="section-label">The 2026 story</p>
         <p class="section-subtitle">
           In America's largest grid market, data centre demand is already showing up on household power bills.
         </p>
       </div>
 
-      <div class="comparison-grid animate-on-scroll">
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(239, 68, 68, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-              <polyline points="17 6 23 6 23 12"/>
-            </svg>
+      <div class="section-body">
+        <div class="comparison-grid">
+          <div class="comparison-card tone-caution">
+            <h3 class="card-title">Record capacity prices</h3>
+            <div class="card-value">$333.44</div>
+            <p class="card-unit">per MW-day, PJM 2027/28 auction</p>
+            <p class="card-insight">Third consecutive record in America's largest grid market; $16.4B total cost. Would have reached ~$530 without a price cap.<sup class="cite" data-ref="pjm"></sup></p>
           </div>
-          <h3 class="card-title">Record Capacity Prices</h3>
-          <div class="card-value" style="color: var(--accent-red)">$333.44</div>
-          <p class="card-unit">per MW-day, PJM 2027/28 auction</p>
-          <p class="card-insight">Third consecutive record in America's largest grid market; $16.4B total cost. Would have reached ~$530 without a price cap. Source: PJM (Dec 2025).</p>
+
+          <div class="comparison-card tone-caution">
+            <h3 class="card-title">Attributed to data centres</h3>
+            <div class="card-value">63%</div>
+            <p class="card-unit">of the 2025/26 capacity auction's cost</p>
+            <div class="scale" style="--v: 63; --max: 100"></div>
+            <p class="card-insight">PJM's independent market monitor attributes $9.3B of the auction's $14.7B total - recovered from customers - to existing and forecast data centre demand.<sup class="cite" data-ref="market-monitor"></sup></p>
+          </div>
+
+          <div class="comparison-card tone-caution">
+            <h3 class="card-title">Household bills</h3>
+            <div class="card-value">+1.5-5%</div>
+            <p class="card-unit">PJM-state residential bills, from June 2026</p>
+            <p class="card-insight">~$16-18/month in the worst-hit areas.<sup class="cite" data-ref="canary"></sup><sup class="cite" data-ref="ieefa"></sup> NRDC projects up to $163B in PJM bill increases through 2033 (model-dependent scenario).<sup class="cite" data-ref="nrdc"></sup></p>
+          </div>
         </div>
 
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(249, 115, 22, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 6v6l4 2"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Attributed to Data Centres</h3>
-          <div class="card-value" style="color: var(--accent-orange)">63%</div>
-          <p class="card-unit">of the capacity price increase</p>
-          <p class="card-insight">PJM's independent market monitor attributes $9.3B of the 2025/26 increase - recovered from customers - to data centre demand. Source: Monitoring Analytics.</p>
-        </div>
-
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(6, 182, 212, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2">
-              <path d="M3 21h18"/>
-              <path d="M5 21V7l8-4v18"/>
-              <path d="M19 21V11l-6-4"/>
-            </svg>
-          </div>
-          <h3 class="card-title">Household Bills</h3>
-          <div class="card-value" style="color: var(--accent-cyan)">+1.5-5%</div>
-          <p class="card-unit">PJM-state residential bills, from June 2026</p>
-          <p class="card-insight">~$16-18/month in the worst-hit areas. NRDC projects up to $163B in PJM bill increases through 2033 (model-dependent scenario). Sources: Canary Media, IEEFA.</p>
-        </div>
-      </div>
-
-      <div class="highlight-box animate-on-scroll">
-        <strong>Kept in proportion:</strong> Data centres are ~8% of projected global electricity demand growth to 2030 - less than EVs or air conditioning (Carbon Brief). And the buildout may not materialise as promised: Microsoft froze ~1.5 GW of self-build capacity, Satya Nadella conceded "there will be an overbuild", and the Bank for International Settlements lists an AI capex bust among its top systemic risks (2026). The IEA (Nov 2026) finds no clear general link yet between data centre growth and electricity prices, though bills can rise where all customers share the cost of grid upgrades.
+        <p class="note">
+          <strong>Kept in proportion:</strong> Data centres are ~8% of projected global electricity demand growth to 2030 - less than EVs or air conditioning.<sup class="cite" data-ref="carbon-brief"></sup> And the buildout may not materialise as promised: Microsoft froze ~1.5 GW of self-build capacity, Satya Nadella conceded "there will be an overbuild", and the Bank for International Settlements lists an AI capex bust among its top systemic risks (2026).<sup class="cite" data-ref="bis"></sup> The IEA (Nov 2026)<sup class="cite" data-ref="iea-weo"></sup> finds no clear general link yet between data centre growth and electricity prices, though bills can rise where all customers share the cost of grid upgrades.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Training Section -->
   <section id="training">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">AI Training Costs</span>
-        <h2 class="section-title">Training Energy Per User</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">Training energy per user</h2>
         <p class="section-subtitle">
           Training is a one-time cost amortised across the user base.
         </p>
       </div>
 
-      <div class="chart-container animate-on-scroll">
-        <h3 class="chart-title">Training Energy Per User (as user base grows)</h3>
-        <div class="chart-wrapper">
-          <canvas id="trainingChart"></canvas>
+      <div class="section-body">
+        <div>
+          <h3 class="chart-title">Newer models don't always take more energy to train</h3>
+          <p class="chart-unit">Energy for one training run, oldest to newest, drawn to scale</p>
+          <div class="bar-chart-container" id="trainingChart"></div>
         </div>
-        <p id="trainingChartNote" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 12px;"></p>
-      </div>
 
-      <div class="comparison-grid animate-on-scroll">
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(34, 197, 94, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
+        <div class="comparison-grid">
+          <div class="comparison-card">
+            <h3 class="card-title">GPT-4 @ 300M users</h3>
+            <div class="card-value">166.7 Wh</div>
+            <p class="card-unit">Training energy per user</p>
+            <div class="scale" style="--v: 166.7; --max: 166.7"></div>
+            <p class="card-insight">Based on ~50 GWh estimated training energy. One-time cost divided by user base.</p>
           </div>
-          <h3 class="card-title">GPT-4 @ 300M Users</h3>
-          <div class="card-value" style="color: var(--accent-green)">166.7 Wh</div>
-          <p class="card-unit">Training energy per user</p>
-          <p class="card-insight">Based on ~50 GWh estimated training energy. One-time cost divided by user base.</p>
-        </div>
 
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(6, 182, 212, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
+          <div class="comparison-card tone-good">
+            <h3 class="card-title">GPT-4 @ 900M users</h3>
+            <div class="card-value">55.6 Wh</div>
+            <p class="card-unit">Training energy per user</p>
+            <div class="scale" style="--v: 55.6; --max: 166.7"></div>
+            <p class="card-insight">Per-user training energy decreases as adoption increases.</p>
           </div>
-          <h3 class="card-title">GPT-4 @ 900M Users</h3>
-          <div class="card-value" style="color: var(--accent-cyan)">55.6 Wh</div>
-          <p class="card-unit">Training energy per user</p>
-          <p class="card-insight">Per-user training energy decreases as adoption increases.</p>
-        </div>
 
-        <div class="comparison-card">
-          <div class="card-icon" style="background: rgba(139, 92, 246, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-              <polyline points="17 6 23 6 23 12"/>
-            </svg>
+          <div class="comparison-card">
+            <h3 class="card-title">Daily inference volume</h3>
+            <div class="card-value">2.5B+</div>
+            <p class="card-unit">queries per day (July 2025, latest confirmed)</p>
+            <p class="card-insight">Over a deployed model's lifetime, inference is estimated at 60-90% of total footprint depending on boundary. Amortised across 1.2B weekly users (Sep 2026).</p>
           </div>
-          <h3 class="card-title">Daily Inference Volume</h3>
-          <div class="card-value text-gradient">2.5B+</div>
-          <p class="card-unit">queries per day (July 2025, latest confirmed)</p>
-          <p class="card-insight">Over a deployed model's lifetime, inference is estimated at 60-90% of total footprint depending on boundary. Amortised across 1.2B weekly users (Sep 2026).</p>
         </div>
-      </div>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>Frontier training in 2025-2026:</strong> The largest credibly-estimated run is Grok 4 at ~310 GWh (Epoch AI, ~6x GPT-4) - yet GPT-5 used <em>less</em> training compute than GPT-4.5, as OpenAI scaled post-training on a smaller base model. Frontier training is not monotonically growing. Beware GW-scale headlines (Stargate, Colossus 2): those are build-out capacity targets, not measured consumption. Below the frontier, disclosure improves - and newer doesn't mean hungrier: Meta's GPU-hour disclosures put Llama 4 Maverick (2025) at ~1.7 GWh, an eighth of Llama 3.1 405B a year earlier; DeepSeek's technical report implies ~2 GWh for V3; and the only fully <em>measured</em> runs with published totals are small open models (BLOOM at 0.43 GWh; AI2's OLMo 3 series at ~1.9 GWh including facility overhead). Google has published no Gemini training figure and Anthropic none for Claude. OpenAI gives only a per-query share for one recent flagship (2.43 Wh by October 2026), and advises against adding it to inference figures while the model is still in service.
+        <p class="note">
+          <strong>Frontier training in 2025-2026:</strong> The largest credibly-estimated run is Grok 4 at ~310 GWh,<sup class="cite" data-ref="epoch-grok"></sup> ~6x GPT-4 - yet GPT-5 used <em>less</em> training compute than GPT-4.5, as OpenAI scaled post-training on a smaller base model. Frontier training is not monotonically growing. Beware GW-scale headlines (Stargate, Colossus 2): those are build-out capacity targets, not measured consumption. Below the frontier, disclosure improves - and newer doesn't mean hungrier: Meta's GPU-hour disclosures put Llama 4 Maverick (2025) at ~1.7 GWh, about a thirteenth of Llama 3.1 405B a year earlier;<sup class="cite" data-ref="llama4"></sup> DeepSeek's technical report<sup class="cite" data-ref="deepseek"></sup> implies ~2 GWh for V3; and the only fully <em>measured</em> runs with published totals are small open models (BLOOM at 0.43 GWh; AI2's OLMo 3 series at ~1.9 GWh including facility overhead). Google has published no Gemini training figure and Anthropic none for Claude. OpenAI gives only a per-query share for one recent flagship (2.43 Wh by October 2026), and advises against adding it to inference figures while the model is still in service.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Users Section -->
   <section id="users">
-    <div class="container">
-      <div class="section-header animate-on-scroll">
-        <span class="section-label">User Growth</span>
-        <h2 class="section-title">ChatGPT Adoption</h2>
+    <div class="container section-grid">
+      <div class="section-header">
+        <h2 class="section-title">ChatGPT adoption</h2>
         <p class="section-subtitle">
           Weekly active users over time. Per-user resource consumption decreases with scale.
         </p>
       </div>
 
-      <div class="chart-container animate-on-scroll">
-        <h3 class="chart-title">Weekly Active Users (Global)</h3>
-        <div class="chart-wrapper">
-          <canvas id="usersChart"></canvas>
+      <div class="section-body">
+        <div>
+          <h3 class="chart-title">Weekly active users (global)</h3>
+          <div class="chart-wrapper">
+            <canvas id="usersChart"></canvas>
+          </div>
+          <p class="chart-note">The September 2026 bar is OpenAI's "collective" weekly user count, which may include its other products.</p>
         </div>
-        <div class="bar-sublabel" style="margin-top: 16px;">The September 2026 bar is OpenAI's "collective" weekly user count, which may include its other products.</div>
-      </div>
 
-      <div class="highlight-box animate-on-scroll">
-        <strong>US adoption (Pew Research, Feb 2026, n=5,119):</strong> 49% of US adults have used AI chatbots (up from 33% in 2024 and 23% in 2023); 24% use them daily. Platform reach: ChatGPT 44%, Gemini 24%, Copilot 17%, Meta AI 14%, Grok 8%, Claude 6%.
+        <p class="note">
+          <strong>US adoption (Feb 2026, n=5,119):</strong> 49% of US adults have used AI chatbots (up from 33% in 2024 and 23% in 2023); 24% use them daily. Platform reach: ChatGPT 44%, Gemini 24%, Copilot 17%, Meta AI 14%, Grok 8%, Claude 6%.<sup class="cite" data-ref="pew"></sup>
+        </p>
       </div>
     </div>
   </section>
@@ -1700,7 +1413,9 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p class="footer-text">
+      <h2 class="references-title" id="references">References</h2>
+      <ol class="references" id="referenceList"></ol>
+      <p>
         Data compiled from the IEA, LBNL, EPA, USGS, USDA, ASCE, GCSAA/USGA, OpenAI, Google, Mistral, Epoch AI, Hugging Face, ML.Energy, Pew Research, PJM, AEMO, Harvard/UCLA, Cornell, MIT Technology Review, and other sources (2024-2026). Last updated 16 December 2026.
       </p>
       <p class="footer-sources">
@@ -1724,15 +1439,15 @@
   "waterConsumption": {
     "unit": "litres/year",
     "unitDisplay": "litres per year",
-    "scaleNote": "Bar lengths are drawn to scale (linear). The bottom five bars are shown at the minimum visible width - at true scale each would be thinner than a pixel, and ChatGPT's cooling-water bar would be about 1/140,000th of the top bar.",
+    "scaleNote": "Gaps are far bigger than they look here: ChatGPT's cooling water is about 1/140,000th of global network losses. The bars below are drawn to scale.",
     "items": [
       {
         "id": "global_network_losses",
-        "label": "<u>Global</u> Water Network Losses",
+        "label": "<u>Global</u> water network losses",
         "sublabel": "Modelled estimate, not a census",
         "value": 126054153000000,
         "displayValue": "~126 trillion",
-        "color": "#dc2626",
+        "group": "other",
         "icon": "pipe",
         "source": "Liemberger & Wyatt 2019 (IWA), cited by ASCE",
         "sourceUrl": "https://infrastructurereportcard.org/cat-item/drinking-water-infrastructure/",
@@ -1741,11 +1456,11 @@
       },
       {
         "id": "corn_irrigation",
-        "label": "US Corn Irrigation",
+        "label": "US corn irrigation",
         "sublabel": "Irrigation water only, not rainfall",
         "value": 20440000000000,
         "displayValue": "20.4 trillion",
-        "color": "#eab308",
+        "group": "other",
         "icon": "corn",
         "source": "USDA NASS Irrigation Survey 2023",
         "sourceUrl": "https://www.nass.usda.gov/Newsroom/2024/10-31-2024.php",
@@ -1754,11 +1469,11 @@
       },
       {
         "id": "us_infrastructure_leaks",
-        "label": "US Treated Water Lost to Leaks",
+        "label": "US treated water lost to leaks",
         "sublabel": "~6 billion gallons lost every day",
         "value": 8290000000000,
         "displayValue": "8.3 trillion",
-        "color": "#ef4444",
+        "group": "other",
         "icon": "pipe",
         "source": "EPA / ASCE",
         "sourceUrl": "https://www.epa.gov/watersense/statistics-and-facts",
@@ -1767,11 +1482,11 @@
       },
       {
         "id": "residential_leaks",
-        "label": "US Household Leaks",
+        "label": "US household leaks",
         "sublabel": "Dripping taps, toilets, pipes",
         "value": 3406869000000,
         "displayValue": "3.41 trillion",
-        "color": "#f97316",
+        "group": "other",
         "icon": "faucet",
         "source": "EPA WaterSense",
         "sourceUrl": "https://www.epa.gov/watersense/statistics-and-facts",
@@ -1780,11 +1495,11 @@
       },
       {
         "id": "golf_courses",
-        "label": "US Golf Courses",
+        "label": "US golf courses",
         "sublabel": "~16,000 courses nationwide",
         "value": 2010000000000,
         "displayValue": "2.01 trillion",
-        "color": "#22c55e",
+        "group": "other",
         "icon": "golf",
         "source": "GCSAA/USGA National Water Survey (Dec 2025)",
         "sourceUrl": "https://gcsaa.org/who-we-are/media/news-release/2025-news-releases/2025/12/30/golf-courses-reduce-water-usage-by-31-percent-according-to-national-survey",
@@ -1793,11 +1508,11 @@
       },
       {
         "id": "all_datacentres_global",
-        "label": "All <u>Global</u> Data Centres",
+        "label": "All <u>global</u> data centres",
         "sublabel": "AI or not; incl. electricity, chip-making and fuel supply water, 2025",
         "value": 885000000000,
         "displayValue": "885 billion",
-        "color": "#e879f9",
+        "group": "ai",
         "icon": "datacenter",
         "source": "IEA World Energy Outlook 2026, Box 1.10",
         "sourceUrl": "https://www.iea.org/reports/world-energy-outlook-2026",
@@ -1806,11 +1521,12 @@
       },
       {
         "id": "ai_global_all",
-        "label": "All <u>Global</u> AI Data Centres",
+        "range": [312000000000, 765000000000],
+        "label": "All <u>global</u> AI data centres",
         "sublabel": "Incl. water behind their electricity (Scope 1+2); top of range exceeds the IEA's ~590 billion for all data centres on this boundary",
         "value": 540000000000,
         "displayValue": "312-765 billion",
-        "color": "#a855f7",
+        "group": "ai",
         "icon": "ai",
         "source": "de Vries (VU Amsterdam) / UC Riverside via IEEE Spectrum",
         "sourceUrl": "https://spectrum.ieee.org/ai-water-usage",
@@ -1819,11 +1535,11 @@
       },
       {
         "id": "us_datacenters_onsite",
-        "label": "All US Data Centres, On-site Cooling",
+        "label": "All US data centres, on-site cooling",
         "sublabel": "Scope 1 only; every workload, not just AI",
         "value": 66000000000,
         "displayValue": "66 billion",
-        "color": "#c084fc",
+        "group": "ai",
         "icon": "datacenter",
         "source": "LBNL 2024 US Data Center Energy Usage Report",
         "sourceUrl": "https://escholarship.org/uc/item/32d6m0d1",
@@ -1832,11 +1548,11 @@
       },
       {
         "id": "google_datacenters",
-        "label": "Google Data Centres + Offices (<u>Global</u>)",
+        "label": "Google data centres + offices (<u>global</u>)",
         "sublabel": "All Google operations, consumption, 2025",
         "value": 41140000000,
         "displayValue": "41.1 billion",
-        "color": "#4285f4",
+        "group": "ai",
         "icon": "datacenter",
         "source": "Google Environmental Report",
         "sourceUrl": "https://sustainability.google/google-2026-environmental-report/",
@@ -1845,11 +1561,11 @@
       },
       {
         "id": "microsoft_datacenters",
-        "label": "Microsoft (<u>Global</u>, Consumption)",
+        "label": "Microsoft (<u>global</u>, consumption)",
         "sublabel": "Whole company, FY2025; withdrawal was 13.3 billion L",
         "value": 8170000000,
         "displayValue": "8.17 billion",
-        "color": "#0ea5e9",
+        "group": "ai",
         "icon": "datacenter",
         "source": "Microsoft Environmental Data Fact Sheet 2026",
         "sourceUrl": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
@@ -1858,11 +1574,12 @@
       },
       {
         "id": "chatgpt_grid_water",
-        "label": "ChatGPT Electricity Water (<u>Global</u>, Annual)",
+        "range": [5000000000, 10000000000],
+        "label": "ChatGPT electricity water (<u>global</u>, annual)",
         "sublabel": "Rough estimate: OpenAI's US-site rate applied to global queries; range depends on how hydro is counted",
         "value": 7600000000,
         "displayValue": "5-10 billion",
-        "color": "#a78bfa",
+        "group": "ai",
         "icon": "ai",
         "source": "Derived from OpenAI, Inference Water and Energy Use (Dec 2026)",
         "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
@@ -1871,11 +1588,11 @@
       },
       {
         "id": "chatgpt_annual",
-        "label": "ChatGPT Cooling Water (<u>Global</u>, Annual)",
+        "label": "ChatGPT cooling water (<u>global</u>, annual)",
         "sublabel": "On-site cooling only, all queries",
         "value": 885000000,
         "displayValue": "~0.9 billion",
-        "color": "#8b5cf6",
+        "group": "ai",
         "icon": "ai",
         "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
         "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
@@ -1904,21 +1621,21 @@
         "value": 45,
         "unit": "mL",
         "source": "Mistral Large 2 lifecycle analysis (July 2025)",
-        "notes": "Not comparable with Google's figure: Mistral's is a full lifecycle estimate (electricity, hardware manufacture, construction), Google's is on-site cooling only"
+        "notes": "Not comparable with Google's figure: Mistral's includes electricity and hardware manufacture but not training, Google's is on-site cooling only"
       },
       "comparison": "A single dripping tap wastes 11,000+ litres/year - equivalent to ~11 million average ChatGPT queries (on-site cooling)"
     }
   },
   "energyConsumption": {
     "unit": "kWh",
-    "scaleNote": "Bar lengths are drawn to scale (linear). Even so, the sub-1 Wh query bars are only a few pixels wide - at true scale a typical ChatGPT query is about 1/360th of an hour of big-screen TV. AI video generation is left off this chart because it would flatten everything else: a 10-second Sora 2 clip is an estimated ~1,000 Wh (1 kWh), roughly 3,000x a typical ChatGPT query - see 'Energy Varies by AI Task Type' below.",
+    "scaleNote": "Bar lengths are drawn to scale (linear). Even so, the sub-1 Wh query bars are only a few pixels wide - at true scale a typical ChatGPT query is about 1/360th of an hour of big-screen TV. AI video generation is left off this chart because it would flatten everything else: a 10-second Sora 2 clip is an estimated ~1,000 Wh (1 kWh), roughly 3,000x a typical ChatGPT query - see 'Energy varies by AI task type' below.",
     "items": [
       {
         "id": "gemini_query",
-        "label": "Google Gemini Query",
+        "label": "Google Gemini query",
         "value": 0.00024,
         "displayValue": "0.24 Wh",
-        "color": "#4285f4",
+        "group": "ai",
         "source": "Google (Official)",
         "sourceUrl": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
         "year": 2025,
@@ -1926,10 +1643,10 @@
       },
       {
         "id": "chatgpt_query",
-        "label": "ChatGPT Query (median)",
+        "label": "ChatGPT query (median)",
         "value": 0.00033,
         "displayValue": "0.33 Wh",
-        "color": "#8b5cf6",
+        "group": "ai",
         "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
         "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
         "year": 2026,
@@ -1937,10 +1654,10 @@
       },
       {
         "id": "chatgpt_query_average",
-        "label": "ChatGPT Query (average)",
+        "label": "ChatGPT query (average)",
         "value": 0.0029,
         "displayValue": "2.9 Wh",
-        "color": "#a78bfa",
+        "group": "ai",
         "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
         "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
         "year": 2026,
@@ -1948,10 +1665,10 @@
       },
       {
         "id": "gemini_query_2024",
-        "label": "Google Gemini Query (2024)",
+        "label": "Google Gemini query (2024)",
         "value": 0.008,
         "displayValue": "~8 Wh",
-        "color": "#ea4335",
+        "group": "ai",
         "source": "Google (Official)",
         "year": 2024,
         "notes": "Same query type, 12 months earlier - 33x less efficient (derived: 0.24 Wh x 33)"
@@ -1961,27 +1678,27 @@
         "label": "Google Search",
         "value": 0.0003,
         "displayValue": "0.3 Wh",
-        "color": "#34a853",
+        "group": "other",
         "source": "Google (2009 figure - stale baseline, no modern disclosure)",
         "year": 2009
       },
       {
         "id": "reasoning_query",
-        "label": "Reasoning Query (complex)",
+        "label": "Reasoning query (complex)",
         "value": 0.0039,
         "displayValue": "~3.9 Wh",
-        "color": "#ec4899",
+        "group": "ai",
         "source": "Epoch AI (o3-style estimate)",
         "sourceUrl": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
         "year": 2025,
-        "notes": "Epoch AI point estimate (~12x a typical query); measured open-model averages run higher at 25-30x (HF AI Energy Score v2, ML.Energy v3)"
+        "notes": "Epoch AI point estimate (~12x a typical query); measured open-model averages run higher at 25-30x[^hugging-face][^ml-energy]"
       },
       {
         "id": "image_generation",
-        "label": "AI Image Generation",
+        "label": "AI image generation",
         "value": 0.002,
         "displayValue": "0.1-4 Wh",
-        "color": "#f97316",
+        "group": "ai",
         "source": "Measured, 17 models (arXiv 2506.17016)",
         "sourceUrl": "https://arxiv.org/abs/2506.17016",
         "year": 2025,
@@ -1989,10 +1706,10 @@
       },
       {
         "id": "netflix_hour",
-        "label": "Netflix Streaming (1 hour HD)",
+        "label": "Netflix streaming (1 hour HD)",
         "value": 0.077,
         "displayValue": "77 Wh",
-        "color": "#e50914",
+        "group": "other",
         "source": "IEA / Carbon Trust (DIMPACT)",
         "sourceUrl": "https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines",
         "year": 2025,
@@ -2003,7 +1720,7 @@
         "label": "165 cm OLED TV (1 hour)",
         "value": 0.12,
         "displayValue": "120 Wh",
-        "color": "#0e7490",
+        "group": "other",
         "source": "RTINGS / Solar Tech Online",
         "sourceUrl": "https://www.rtings.com/tv/learn/led-oled-power-consumption-and-electricity-cost",
         "year": 2025,
@@ -2095,6 +1812,29 @@
     }
   },
   "boundaries": {
+    "onSiteShare": [
+      {
+        "label": "All data centres worldwide, 2025",
+        "sublabel": "The rest is electricity, chip-making and fuel supply[^iea-weo]",
+        "onSite": 240,
+        "total": [885],
+        "unit": "billion litres"
+      },
+      {
+        "label": "Meta, whole company, 2025",
+        "sublabel": "The rest is purchased electricity, before clean-energy contracts[^meta]",
+        "onSite": 2.99,
+        "total": [101.79],
+        "unit": "billion litres"
+      },
+      {
+        "label": "Average ChatGPT or Codex query",
+        "sublabel": "The rest is electricity at US sites. The striped part depends on how hydropower is counted[^openai]",
+        "onSite": 0.97,
+        "total": [6.67, 11.97],
+        "unit": "mL"
+      }
+    ],
     "title": "Why the Water Numbers Disagree",
     "explainer": "Resource figures depend on where the measurement boundary sits. Small numbers count only on-site cooling at query time; large numbers add the water consumed generating the electricity (Scope 2), chip fabrication (Scope 3), every AI data centre rather than one query, and projections of growth. Both can be arithmetically honest.",
     "bookends": {
@@ -2147,11 +1887,19 @@
       "plannedBuildsSource": "Guardian analysis of Cleanview and US Drought Monitor data, June 2026",
       "plannedBuildsUrl": "https://www.theguardian.com/us-news/2026/jun/08/datacenter-ai-drought-water",
       "sitingSwing": "Best vs worst distribution of US AI servers across states moves the 2030 water footprint by -52% to +354% (You et al., Nature Sustainability 2025)",
-      "texas": "Data centres drew ~0.75% of Texas water withdrawals in 2025 (43.5 billion gallons incl. power generation); projected 3-5% by 2030-2040 at 40-60 GW or 5-9% at 70-110 GW. Withdrawals, not consumption",
-      "texasSource": "UT Austin Bureau of Economic Geology, Water Requirements for Data Centers white paper (2025)",
+      "texas": "Data centres used ~0.6% of Texas water in 2025 (33 billion gallons, 13 billion of it on site). Scenario averages: 3.7% in 2030 at 40-70 GW and 5.8% in 2040 at 60-110 GW. At the 22 GW the grid operator expects, 2030 is 1.5%. The power-generation share is calculated from water consumed",
+      "texasSource": "UT Austin Bureau of Economic Geology, Water Requirements for Data Centers white paper (Dec 2025, updated Aug 2026)",
       "texasSourceUrl": "https://compass.beg.utexas.edu/files/publications/Water_Requirements_for_DC_White_Paper.pdf",
       "note": "Water is local: the same facility can be benign in a wet region and a real problem in a dry one. Quantity matters less than where it is drawn.",
-      "operatorResponse": "Sam Altman said in Feb 2026 that OpenAI's data centres had largely moved off evaporative cooling (CNBC), and OpenAI's Dec 2026 report describes a range of closed-loop and evaporative sites; it will publish water use only for future data centres it owns and operates; Project Rainier, the 2.2 GW AWS campus that trains Claude, is air-cooled ~98% of the year at an estimated PUE ~1.15, though AWS won't quantify operational water (MeasuredAI, from permits and utility filings); all new Microsoft designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026; owned data centres averaged 0.27 L/kWh in FY2025, 25% below 2022); Google aims to replenish 120% of the freshwater its data centres consume by 2030; Google, Meta and Microsoft publish water use by site or city, but that covers a small fraction of data centres"
+      "siteExamples": [
+        { "operator": "Microsoft", "site": "Phoenix, Arizona", "year": "FY2025", "withdrawnML": 981, "electricityMWh": 954206, "ref": "microsoft-data" },
+        { "operator": "Microsoft", "site": "Dublin, Ireland", "year": "FY2025", "withdrawnML": 18, "electricityMWh": 1308581, "ref": "microsoft-data" },
+        { "operator": "Microsoft", "site": "Melbourne, Australia", "year": "FY2025", "withdrawnML": 9, "electricityMWh": 12821, "ref": "microsoft-data" },
+        { "operator": "Microsoft", "site": "Sydney, Australia", "year": "FY2025", "withdrawnML": 8, "electricityMWh": 7704, "ref": "microsoft-data" },
+        { "operator": "Google", "site": "New Albany, Ohio", "year": 2025, "consumedML": 3163, "ref": "google-env" },
+        { "operator": "Google", "site": "New Albany, Ohio", "year": 2024, "consumedML": 1335, "ref": "google-env-2025" }
+      ],
+      "operatorResponse": "Sam Altman said in Feb 2026 that OpenAI's data centres had largely moved off evaporative cooling (CNBC), and OpenAI's Dec 2026 report describes a range of closed-loop and evaporative sites; it will publish water use only for future data centres it owns and operates; Project Rainier, the 2.2 GW AWS campus that trains Claude, is air-cooled ~98% of the year at an estimated PUE ~1.15, from permits and utility filings (MeasuredAI); AWS expects ~18 million gallons a year at full construction (Oct 2026); all new Microsoft designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026), though the under 10% of the Wisconsin site outside the loop uses water on the hottest days; owned Microsoft data centres averaged 0.27 L/kWh in FY2025, 25% below 2022; Google aims to replenish 120% of the freshwater its offices and data centres consume by 2030; Google, Meta and Microsoft publish water use by site or city, but that covers a small fraction of data centres"
     }
   },
   "videoVsText": {
@@ -2250,7 +1998,7 @@
       "year": 2023,
       "percentOfNational": 2.18,
       "comparison": "Comparable to domestic aviation (~2.5%)",
-      "source": "Harvard/UCLA Study (2023 data; hyperscale subset independently reproduced June 2026)"
+      "source": "Harvard/UCLA Study (2023 data; same team's June 2026 hyperscale study agrees)"
     },
     "carbonIntensity": {
       "dataCentreAverage": 548,
@@ -2258,7 +2006,7 @@
       "premium": 48,
       "unit": "g CO₂e/kWh",
       "reason": "95% of US data centres in locations with dirtier-than-average electricity due to 24/7 power needs",
-      "source": "Harvard/UCLA Study; independently reproduced (~545 g) by June 2026 hyperscale study"
+      "source": "Harvard/UCLA Study; ~545 g in the same team's June 2026 hyperscale study"
     },
     "regionalVariation": {
       "bestCase": { "location": "Quebec, Canada", "intensity": 32 },
@@ -2283,7 +2031,7 @@
     "electricityPrices": {
       "title": "The 2026 story: electricity prices",
       "pjmRecord": "$333.44/MW-day record capacity price (2027/28 auction, third consecutive record); $16.4B total market cost",
-      "attribution": "PJM's market monitor attributes 63% of the 2025/26 auction price increase ($9.3B recovered from customers) to data centres",
+      "attribution": "PJM's market monitor attributes 63% of the 2025/26 auction's $14.7B cost ($9.3B, recovered from customers) to existing and forecast data centres",
       "billImpact": "Residential bills in PJM states rising 1.5-5% from June 2026 (~$16-18/month in the worst-hit areas); NRDC projects up to $163B in PJM bill increases through 2033 (model-dependent scenario)",
       "ieaFinding": "No clear general relationship yet between data centre growth and electricity prices; bills can rise where network or generation costs are recovered from all users (World Energy Outlook 2026)",
       "sources": "PJM, Monitoring Analytics, Canary Media, IEEFA (Dec 2025 - 2026)"
@@ -2377,6 +2125,7 @@
       },
       {
         "id": "gpt4",
+        "basis": "Leaked data, unverified",
         "label": "GPT-4 Training",
         "parameters": "~200-280 billion (estimated)",
         "energyGWh": 50,
@@ -2398,6 +2147,7 @@
       },
       {
         "id": "gemini_ultra",
+        "basis": "Third-party estimate",
         "label": "Gemini 1.0 Ultra Training",
         "energyGWh": 70,
         "energyDisplay": "~70 GWh",
@@ -2412,6 +2162,7 @@
       },
       {
         "id": "llama31_405b",
+        "basis": "GPUs only, from disclosed GPU-hours",
         "label": "Llama 3.1 405B Training",
         "parameters": "405 billion",
         "energyGWh": 21.6,
@@ -2428,6 +2179,7 @@
       },
       {
         "id": "deepseek_v3",
+        "basis": "GPUs only, from disclosed GPU-hours",
         "label": "DeepSeek-V3 Training",
         "parameters": "671 billion (37B active)",
         "energyGWh": 1.95,
@@ -2443,6 +2195,7 @@
       },
       {
         "id": "llama4_maverick",
+        "basis": "GPUs only, from disclosed GPU-hours",
         "label": "Llama 4 Maverick Training",
         "parameters": "400 billion (17B active, 128 experts)",
         "energyGWh": 1.67,
@@ -2455,10 +2208,11 @@
         "source": "Derived from Meta's model card: 2.38M H100 GPU-hours x 700 W (GPU-only)",
         "sourceUrl": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
         "year": 2025,
-        "notes": "An eighth of Llama 3.1 405B's training energy a year earlier - mixture-of-experts efficiency. Scout used ~3.5 GWh (5.0M GPU-hours). GPU-only; 645 tCO2e location-based, offset to zero market-based"
+        "notes": "About a thirteenth of Llama 3.1 405B's training energy a year earlier - mixture-of-experts efficiency. Scout used ~3.5 GWh (5.0M GPU-hours). GPU-only; 645 tCO2e location-based, offset to zero market-based"
       },
       {
         "id": "grok4",
+        "basis": "Third-party estimate",
         "label": "Grok 4 Training",
         "energyGWh": 310,
         "energyDisplay": "~310 GWh",
@@ -2625,70 +2379,77 @@
   },
   "perspectives": [
     {
-      "title": "Household Leaks",
+      "title": "Household leaks",
+      "tone": "good",
       "fact": "A single dripping tap wastes 11,000+ litres per year",
       "comparison": "Equivalent to the on-site cooling water of ~11 million average ChatGPT queries",
-      "context": "EPA estimates 10% of US homes have leaks wasting 340+ litres daily"
+      "context": "EPA estimates 10% of US homes have leaks wasting 340+ litres daily[^epa]"
     },
     {
-      "title": "Daily Media Consumption",
-      "fact": "Average American watches 6 hours 45 minutes of TV/streaming per day",
-      "comparison": "Uses 520 Wh daily vs ~10 Wh for average ChatGPT use (3-4 queries)",
-      "context": "Sources: eMarketer, Nielsen (2025)"
+      "title": "Daily media consumption",
+      "tone": "good",
+      "fact": "Average American watches 6 hours 45 minutes of TV/streaming per day[^tv-hours]",
+      "comparison": "Uses 520 Wh daily vs ~10 Wh for average ChatGPT use (3-4 queries)"
     },
     {
-      "title": "Streaming Energy",
+      "title": "Streaming energy",
+      "tone": "good",
       "fact": "1 hour of Netflix streaming uses 77 Wh",
       "comparison": "Equivalent to ~230 typical ChatGPT queries or ~27 average ones - and ~72% of it is your TV, not the data centre",
       "context": "Video streaming accounts for ~60% of global internet traffic"
     },
     {
-      "title": "Golf Course Water Use",
+      "title": "Golf course water use",
+      "tone": "good",
       "fact": "US golf courses use 2.01 trillion litres of water per year",
-      "comparison": "Roughly 2.3x every data centre on Earth, AI or not - including water for their electricity, chips and fuel supply (IEA)",
+      "comparison": "Roughly 2.3x every data centre on Earth, AI or not - including water for their electricity, chips and fuel supply[^iea-weo]",
       "context": "~16,000 courses serving 29.1 million golfers vs 1.2 billion weekly ChatGPT users"
     },
     {
-      "title": "Corn and Ethanol",
+      "title": "Corn and ethanol",
+      "tone": "good",
       "fact": "US corn irrigation draws ~20.4 trillion litres per year - and ~35-40% of the crop is burned as car fuel",
       "comparison": "26-65x the water footprint of all global AI data centres",
-      "context": "Each litre of ethanol carries a ~1,200-1,500 litre water footprint (USDA/Water Resources Research). Different water kinds: irrigation is largely non-potable; data centre cooling is often municipal"
+      "context": "Each litre of ethanol carries a ~1,200-1,500 litre water footprint.[^ethanol] Different water kinds: irrigation is largely non-potable; data centre cooling is often municipal"
     },
     {
-      "title": "Same Industry, 170x Apart",
+      "title": "Same industry, 170x apart",
       "fact": "Mistral discloses 45 mL of water per reply; Google discloses 0.26 mL per prompt",
       "comparison": "The two figures count different things",
-      "context": "Mistral's is a lifecycle estimate covering electricity, hardware manufacture and construction; Google's is on-site cooling only. Adding electricity water at OpenAI's US rate would lift Google's figure only ~3-5x"
+      "context": "Mistral's covers electricity and hardware manufacture but not training;[^mistral] Google's is on-site cooling only. Adding electricity water at OpenAI's US rate would lift Google's figure only ~3-5x"
     },
     {
-      "title": "Water is Local",
-      "fact": "~2/3 of new US data centres since 2022 are in high water-stress areas",
+      "title": "Water is local",
+      "tone": "caution",
+      "fact": "~2/3 of new US data centres since 2022 are in high water-stress areas[^bloomberg]",
       "comparison": "The same facility can be benign in a wet region and a problem in a dry one",
-      "context": "Bloomberg / S&P Global; a Jun 2026 Guardian analysis found 517 of 809 planned US facilities on drought-hit land. Few data centres publish site-level water use"
+      "context": "A Jun 2026 Guardian analysis[^guardian] found 517 of 809 planned US facilities on drought-hit land. Few data centres publish site-level water use"
     },
     {
-      "title": "Reasoning Costs Tokens",
-      "fact": "Reasoning modes use 25-30x more energy than standard queries on average",
+      "title": "Reasoning costs tokens",
+      "tone": "caution",
+      "fact": "Reasoning modes use 25-30x more energy than standard queries on average[^hugging-face][^ml-energy]",
       "comparison": "Extreme cases measured at 150-700x, driven by ~10x more output tokens",
-      "context": "Measured: Hugging Face AI Energy Score v2, ML.Energy v3 (Dec 2025). One visible query can be many hidden ones"
+      "context": "Measured in Dec 2025. One visible query can be many hidden ones"
     },
     {
-      "title": "Electricity Prices",
-      "fact": "Data centres drove 63% of the record PJM capacity price increase - $9.3B recovered from customers",
-      "comparison": "Residential bills in PJM states rising 1.5-5% from June 2026",
-      "context": "PJM market monitor / Canary Media. The strongest evidence yet of AI's cost to ordinary bill-payers"
+      "title": "Electricity prices",
+      "tone": "caution",
+      "fact": "Data centres accounted for 63% of PJM's 2025/26 capacity auction cost - $9.3B recovered from customers[^market-monitor]",
+      "comparison": "Residential bills in PJM states rising 1.5-5% from June 2026[^canary]",
+      "context": "The strongest evidence yet of AI's cost to ordinary bill-payers"
     },
     {
-      "title": "Commuting Emissions",
+      "title": "Commuting emissions",
       "fact": "One year of average US car commuting uses 1,066 litres of fuel",
       "comparison": "Produces approximately 2.5 tonnes of CO₂",
       "context": "69% of Americans drive alone to work"
     },
     {
-      "title": "Claude's Undisclosed Footprint",
-      "fact": "Anthropic holds ~40% of enterprise LLM API spend but publishes no query volume or per-query figures",
-      "comparison": "Only 6% consumer reach, yet the largest enterprise share - an API-shaped footprint",
-      "context": "Menlo Ventures (year-end 2025); Pew (Feb 2026). With no disclosed volume or per-query data, Claude's total footprint can't be independently estimated"
+      "title": "Claude's undisclosed footprint",
+      "fact": "Anthropic holds ~40% of enterprise LLM API spend (year-end 2025)[^menlo] but publishes no query volume or per-query figures",
+      "comparison": "Only 6% consumer reach (Feb 2026),[^pew] yet the largest enterprise share - an API-shaped footprint",
+      "context": "With no disclosed volume or per-query data, Claude's total footprint can't be independently estimated"
     }
   ],
   "keyInsights": [
@@ -2726,38 +2487,31 @@
   "mythBusters": [
     {
       "myth": "AI is destroying the climate",
-      "reality": "US data centres are 2.18% of national emissions (2023 data) - comparable to aviation. The concern is the trajectory: global data centre electricity grew 17% in 2025, with AI-focused facilities up ~50%.",
-      "source": "Harvard/UCLA Study; IEA Key Questions on Energy and AI"
+      "reality": "US data centres are 2.18% of national emissions (2023 data)[^harvard] - comparable to aviation. The concern is the trajectory: global data centre electricity grew 17% in 2025, with AI-focused facilities up ~50%.[^iea-questions]"
     },
     {
       "myth": "Every AI query wastes massive resources",
-      "reality": "A typical query uses 0.24-0.33 Wh, like microwaving for 1 second, and at most ~5 drops of on-site water. Heavy use is different: OpenAI's average is 2.9 Wh, ~9x its median, because of long agentic jobs. Reasoning modes (25-30x) and video generation (~3,000x) are the other outliers.",
-      "source": "Google, OpenAI, HF AI Energy Score"
+      "reality": "A typical query uses 0.24-0.33 Wh,[^google-ai][^openai] like microwaving for 1 second, and at most ~5 drops of on-site water. Heavy use is different: OpenAI's average is 2.9 Wh, ~9x its median, because of long agentic jobs. Reasoning modes (25-30x)[^hugging-face] and video generation (~3,000x) are the other outliers."
     },
     {
       "myth": "Each query uses a bottle of water",
-      "reality": "On-site, Google reports 0.26 mL (median) and OpenAI 0.97 mL (average). The water behind the electricity adds 6-11 mL to OpenAI's average query (US sites). Even counting that, the viral ~500 mL figure is at least 40x higher: it was an estimate for an older model writing a 100-word email.",
-      "source": "Google, OpenAI, UC Riverside"
+      "reality": "On-site, Google reports 0.26 mL (median)[^google-ai] and OpenAI 0.97 mL (average).[^openai] The water behind the electricity adds 6-11 mL to OpenAI's average query (US sites). Even counting that, the viral ~500 mL figure is at least 40x higher: it was an estimate for an older model writing a 100-word email.[^washington-post]"
     },
     {
       "myth": "AI efficiency isn't improving",
-      "reality": "Inference cost per token fell ~50x/year (Epoch AI) and Google reports a 33x per-query gain. OpenAI's average energy per query fell 27% from March to July 2026. But reasoning models spend ~10x more tokens, so energy per query can still rise.",
-      "source": "Epoch AI, Google, OpenAI, ML.Energy"
+      "reality": "Inference cost per token fell ~50x/year[^epoch-prices] and Google reports a 33x per-query gain.[^google-ai] OpenAI's average energy per query fell 27% from March to July 2026.[^openai] But reasoning models spend ~10x more tokens,[^ml-energy] so energy per query can still rise."
     },
     {
       "myth": "Data centres run on clean energy",
-      "reality": "95% of US data centres sit on dirtier-than-average grids (48% above US average carbon intensity, independently reproduced in 2026), ~2/3 of new builds are in water-stressed areas, and the near-term buildout is gas-heavy.",
-      "source": "Harvard/UCLA, S&P Global, RBC"
+      "reality": "95% of US data centres sit on dirtier-than-average grids (48% above US average carbon intensity,[^harvard] and the same in that team's 2026 study of hyperscale sites[^hyperscale]), ~2/3 of new builds are in water-stressed areas,[^bloomberg] and the near-term buildout is gas-heavy.[^rbc]"
     },
     {
       "myth": "Training is the main energy cost",
-      "reality": "Over a model's lifetime, inference is estimated at 60-90% of the footprint. Early in a model's life training weighs more: one OpenAI flagship's pretraining worked out at 2.43 Wh per query served by October 2026, falling 34% a month. Frontier training isn't monotonically growing either: GPT-5 used less training compute than GPT-4.5.",
-      "source": "Epoch AI, UNU-INWEH, OpenAI"
+      "reality": "Over a model's lifetime, inference is estimated at 60-90% of the footprint.[^epoch-query][^unu] Early in a model's life training weighs more: one OpenAI flagship's pretraining worked out at 2.43 Wh per query served by October 2026, falling 34% a month.[^openai] Frontier training isn't monotonically growing either: GPT-5 used less training compute than GPT-4.5.[^epoch-gpt5]"
     },
     {
       "myth": "The water numbers must be lies - they differ by 1,000x",
-      "reality": "OpenAI's 0.97 mL is on-site cooling for one average query. Morgan Stanley's ~1 trillion litres covers every AI data centre in 2028, including power-generation and chip-fab water. Both can be arithmetically honest. Check the boundary, the scope and the year.",
-      "source": "OpenAI, Morgan Stanley, USGS"
+      "reality": "OpenAI's 0.97 mL[^openai] is on-site cooling for one average query. Morgan Stanley's ~1 trillion litres[^morgan-stanley] covers every AI data centre in 2028, including power-generation and chip-fab water. Both can be arithmetically honest. Check the boundary, the scope and the year."
     }
   ],
   "quotes": [
@@ -2785,6 +2539,61 @@
       "source": "BIS"
     }
   ],
+  "references": {
+    "openai": { "label": "OpenAI, Inference Water and Energy Use (Dec 2026)", "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" },
+    "google-ai": { "label": "Google, Measuring the environmental impact of AI inference (Aug 2025)", "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" },
+    "morgan-stanley": { "label": "Morgan Stanley forecast (Sep 2025), reported by the Times of Oman", "url": "https://timesofoman.com/article/162474-ai-data-centres-to-drive-11-fold-rise-in-global-water-consumption-by-2028-morgan-stanley" },
+    "cornell": { "label": "You et al., Cornell, Nature Sustainability (2025)", "url": "https://www.nature.com/articles/s41893-025-01681-y" },
+    "usgs": { "label": "US Geological Survey, Estimated Use of Water in the United States in 2015 (Circular 1441)", "url": "https://pubs.usgs.gov/publication/cir1441" },
+    "usgs-consumption": { "label": "US Geological Survey, Thermoelectric Power Water Use", "url": "https://www.usgs.gov/mission-areas/water-resources/science/thermoelectric-power-water-use" },
+    "iea-weo": { "label": "IEA, World Energy Outlook 2026", "url": "https://www.iea.org/reports/world-energy-outlook-2026" },
+    "iea-questions": { "label": "IEA, Key Questions on Energy and AI (Apr 2026)", "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai" },
+    "meta": { "label": "Meta, 2026 Sustainability Report", "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf" },
+    "uc-riverside": { "label": "Han et al., UC Riverside, arXiv 2612.11647 (preprint)", "url": "https://arxiv.org/abs/2612.11647" },
+    "masanet": { "label": "Masanet, review of 31 studies, arXiv 2610.04735 (preprint)", "url": "https://arxiv.org/abs/2610.04735" },
+    "bloomberg": { "label": "Bloomberg and S&P Global, AI Is Draining Water From Areas That Need It Most (2025)", "url": "https://www.bloomberg.com/graphics/2025-ai-impacts-data-centers-water-data/" },
+    "guardian": { "label": "The Guardian, data centres planned on drought-hit land (Jun 2026)", "url": "https://www.theguardian.com/us-news/2026/jun/08/datacenter-ai-drought-water" },
+    "rainier": { "label": "ABC57, Amazon details water and energy usage at New Carlisle data centre (Oct 2026)", "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center" },
+    "microsoft-wisconsin": { "label": "Microsoft, Made in Wisconsin (Sep 2025)", "url": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/" },
+    "microsoft-data": { "label": "Microsoft, 2026 Environmental Data Fact Sheet, Table 15", "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf" },
+    "google-env": { "label": "Google, 2026 Environmental Report", "url": "https://sustainability.google/files/google-2026-environmental-report.pdf" },
+    "google-env-2025": { "label": "Google, 2025 Environmental Report", "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf" },
+    "mistral": { "label": "Mistral, Our contribution to a global environmental standard for AI (Jul 2025)", "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai" },
+    "ut-austin": { "label": "UT Austin Bureau of Economic Geology, water requirements for data centres white paper (updated Aug 2026)", "url": "https://compass.beg.utexas.edu/files/publications/Water_Requirements_for_DC_White_Paper.pdf" },
+    "tv-hours": { "label": "eMarketer and Nielsen, US TV and streaming time (2025)" },
+    "epoch-burden": { "label": "Epoch AI, How persistent is the inference cost burden?", "url": "https://epoch.ai/gradient-updates/how-persistent-is-the-inference-cost-burden" },
+    "epoch-prices": { "label": "Epoch AI, LLM inference price trends", "url": "https://epoch.ai/data-insights/llm-inference-price-trends" },
+    "epoch-grok": { "label": "Epoch AI, Grok 4 training resources", "url": "https://epoch.ai/data-insights/grok-4-training-resources" },
+    "epoch-gpt5": { "label": "Epoch AI, Why GPT-5 used less training compute than GPT-4.5", "url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont" },
+    "epoch-query": { "label": "Epoch AI, How much energy does ChatGPT use?", "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use" },
+    "microsoft-joule": { "label": "Oviedo et al., Microsoft, Joule (Apr 2026)", "url": "https://www.microsoft.com/en-us/research/publication/energy-use-of-ai-inference-efficiency-pathways-and-test-time-scaling/" },
+    "microsoft-preprint": { "label": "Oviedo et al., Microsoft, arXiv 2509.20241 (preprint of the Joule paper)", "url": "https://arxiv.org/abs/2509.20241" },
+    "hugging-face": { "label": "Hugging Face, AI Energy Score v2 (Dec 2025)", "url": "https://huggingface.co/blog/sasha/ai-energy-score-v2" },
+    "ml-energy": { "label": "ML.Energy, Leaderboard v3 (Dec 2025)", "url": "https://ml.energy/blog/measurement/energy/diagnosing-inference-energy-consumption-with-the-mlenergy-leaderboard-v30/" },
+    "stanford": { "label": "Stanford, Foundation Model Transparency Index, Anthropic report (Dec 2025)", "url": "https://crfm.stanford.edu/fmti/December-2025/company-reports/Anthropic_FinalReport_FMTI2025.html" },
+    "lbnl": { "label": "LBNL, US Data Center Energy Usage Report, 2025 Update (Jun 2026)", "url": "https://escholarship.org/uc/item/33m6w3x0" },
+    "harvard": { "label": "Guidi et al., Harvard/UCLA, Environmental Burden of United States Data Centers, arXiv 2411.09786 (preprint)", "url": "https://arxiv.org/abs/2411.09786" },
+    "hyperscale": { "label": "Guidi et al., Carbon Emissions and Energy Consumption of US Hyperscale Data Centers, arXiv 2606.05420 (Jun 2026)", "url": "https://arxiv.org/abs/2606.05420" },
+    "harvard-location": { "label": "Harvard/UCLA study, carbon intensity by grid location" },
+    "aemo": { "label": "AEMO, 2026 Electricity Statement of Opportunities", "url": "https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-electricity-statement-of-opportunities.pdf?rev=4f2e73fbd906456288198fdbc24b335a&sc_lang=en" },
+    "pjm": { "label": "PJM, 2027/28 capacity auction results (Dec 2025)", "url": "https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/" },
+    "market-monitor": { "label": "Monitoring Analytics, analysis of the 2025/26 PJM capacity auction, Part G (Jun 2025)", "url": "https://www.monitoringanalytics.com/reports/Reports/2025/IMM_Analysis_of_the_20252026_RPM_Base_Residual_Auction_Part_G_20250603_Revised.pdf" },
+    "canary": { "label": "Canary Media, PJM's capacity costs hit record (Dec 2025)", "url": "https://www.canarymedia.com/articles/data-centers/pjm-record-capacity-costs-rising-bills" },
+    "ieefa": { "label": "IEEFA, Projected data center growth spurs PJM capacity prices by factor of 10", "url": "https://ieefa.org/resources/projected-data-center-growth-spurs-pjm-capacity-prices-factor-10" },
+    "nrdc": { "label": "NRDC, Building Data Centers Without Breaking PJM", "url": "https://www.nrdc.org/bio/tom-rutigliano/building-data-centers-without-breaking-pjm" },
+    "carbon-brief": { "label": "Carbon Brief, AI: Five charts that put data-centre energy use and emissions into context", "url": "https://www.carbonbrief.org/ai-five-charts-that-put-data-centre-energy-use-and-emissions-into-context/" },
+    "bis": { "label": "Bank for International Settlements, Annual Economic Report 2026", "url": "https://www.bis.org/publ/arpdf/ar2026e1.htm" },
+    "llama4": { "label": "Meta, Llama 4 model card", "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md" },
+    "deepseek": { "label": "DeepSeek-V3 technical report", "url": "https://arxiv.org/abs/2412.19437" },
+    "sbn": { "label": "Hannah Ritchie, Sustainability by Numbers (Aug 2025)", "url": "https://hannahritchie.substack.com/p/ai-footprint-august-2025" },
+    "pew": { "label": "Pew Research Center, Americans and AI 2026", "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/" },
+    "washington-post": { "label": "UC Riverside estimate in The Washington Post (Sep 2024)", "url": "https://www.washingtonpost.com/technology/2024/09/18/energy-ai-use-electricity-water-data-centers/" },
+    "epa": { "label": "US EPA WaterSense, Statistics and Facts", "url": "https://www.epa.gov/watersense/statistics-and-facts" },
+    "ethanol": { "label": "USDA; Water Resources Research, ethanol water footprint" },
+    "menlo": { "label": "Menlo Ventures, 2025: The State of Generative AI in the Enterprise", "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/" },
+    "unu": { "label": "UNU-INWEH, environmental cost of AI's energy use", "url": "https://unu.edu/inweh/news/environmental-cost-of-AIs-Enrgy-Use-carbon-water-and-land-footprints" },
+    "rbc": { "label": "RBC, data centre power outlook" }
+  },
   "credits": {
     "framing": "The measurement-boundary framing of the water section was prompted by Hank Green's video 'Why is Everyone So Wrong About AI Water Use?' (June 2026). Figures were independently verified against primary sources; where his numbers didn't hold (corn total, the 'training is 50%' claim), the verified figures are used instead.",
     "url": "https://youtu.be/H_c6MWk7PQc"
@@ -2796,19 +2605,48 @@
 
     // Initialise dashboard
     function init() {
-      renderAll();
-      initScrollAnimations();
-    }
-
-    function renderAll() {
       renderHeroStats();
-      renderWaterBarChart();
+      renderWaterDotPlot();
       renderWaterComparisons();
       renderMythBusters();
       renderPerspectives();
       renderEnergyBarChart();
-      renderTrainingChart();
+      renderOnSiteShare();
+      renderTrainingBars();
+      renderReferences();
       renderUsersChart();
+    }
+
+    function toneClass(item) {
+      return item.tone ? ' tone-' + item.tone : '';
+    }
+
+    // "[^id]" in a data string cites appData.references[id]
+    function cite(text) {
+      return text.replace(/\[\^([\w-]+)\]/g, '<sup class="cite" data-ref="$1"></sup>');
+    }
+
+    // Numbers citations in reading order, so run it after everything that cites
+    function renderReferences() {
+      const usesById = new Map();
+
+      document.querySelectorAll('.cite').forEach(el => {
+        const id = el.dataset.ref;
+        if (!usesById.has(id)) usesById.set(id, { number: usesById.size + 1, uses: [] });
+        const { number, uses } = usesById.get(id);
+        el.id = `cite-${id}-${uses.length + 1}`;
+        el.innerHTML = `<a href="#ref-${id}" aria-label="Reference ${number}">${number}</a>`;
+        uses.push(el.id);
+      });
+
+      document.getElementById('referenceList').innerHTML = [...usesById].map(([id, { uses }]) => {
+        const { label, url } = appData.references[id];
+        const backlinks = uses.length === 1
+          ? `<a href="#${uses[0]}" aria-label="Back to the text">^</a>`
+          : '^ ' + uses.map((use, i) => `<a href="#${use}" aria-label="Back to use ${i + 1}">${String.fromCharCode(97 + i)}</a>`).join(' ');
+        const source = url ? `<a href="${url}" target="_blank" rel="noopener">${label}</a>` : label;
+        return `<li id="ref-${id}"><span class="backlinks">${backlinks}</span> ${source}</li>`;
+      }).join('');
     }
 
     function renderHeroStats() {
@@ -2816,120 +2654,114 @@
       const stats = appData.keyInsights;
 
       container.innerHTML = stats.map(stat => `
-        <div class="stat-card">
-          <div class="stat-number${stat.tone ? ' tone-' + stat.tone : ''}">${stat.stat}</div>
+        <div class="stat-card${toneClass(stat)}">
+          <div class="stat-number">${stat.stat}</div>
           <div class="stat-label">${stat.description}</div>
         </div>
       `).join('');
     }
 
-    function renderWaterBarChart() {
-      const container = document.getElementById('waterBarChart');
-      const items = appData.waterConsumption.items;
+    // Linear scale, so bar length is true to the numbers. The CSS min-width keeps
+    // the smallest visible
+    function renderBars(containerId, items, note) {
+      const maxValue = Math.max(...items.map(item => item.value));
 
-      // Sort items by value (largest to smallest)
-      const sortedItems = [...items].sort((a, b) => b.value - a.value);
-
-      // Linear scale so bar length is true to the numbers; a px min-width
-      // keeps sub-pixel bars visible, flagged in their sublabel
-      const maxValue = sortedItems[0].value;
-      const linearWidth = v => v / maxValue * 100;
-
-      container.innerHTML = sortedItems.map(item => {
-        const pct = linearWidth(item.value);
-        const clamped = pct < 0.1;
-        return `
+      document.getElementById(containerId).innerHTML = items.map(item => `
         <div class="bar-item">
-          <div class="bar-header">
-            <div>
-              <div class="bar-label">${item.label}</div>
-              <div class="bar-sublabel">${item.sublabel}${clamped ? ' - bar drawn at minimum visible width' : ''}</div>
-            </div>
-            <div class="bar-value" style="color: ${item.color}">${item.displayValue}</div>
-          </div>
+          ${barHeader(item)}
           <div class="bar-track">
-            <div class="bar-fill" style="width: 0%; min-width: 3px; background: ${item.color};" data-width="${pct.toFixed(4)}%"></div>
+            <div class="bar-fill ${item.group}" style="width: ${(item.value / maxValue * 100).toFixed(4)}%"></div>
           </div>
         </div>
-      `}).join('') + `
-        <div class="bar-sublabel" style="margin-top: 16px;">${appData.waterConsumption.scaleNote}</div>
-      `;
+      `).join('') + `<p class="chart-note">${note}</p>`;
+    }
 
-      // Animate bars
-      setTimeout(() => {
-        container.querySelectorAll('.bar-fill').forEach(bar => {
-          bar.style.width = bar.dataset.width;
-        });
-      }, 100);
+    function barHeader({ label, sublabel, displayValue }) {
+      return `
+          <div class="bar-header">
+            <div>
+              <div class="bar-label">${label}</div>
+              ${sublabel ? `<div class="bar-sublabel">${cite(sublabel)}</div>` : ''}
+            </div>
+            <div class="bar-value">${displayValue}</div>
+          </div>`;
+    }
+
+    const byValueDescending = (a, b) => b.value - a.value;
+
+    // Dots because the values span five orders of magnitude, and a log scale has
+    // no zero for a bar to start from
+    function renderWaterDotPlot() {
+      const { items, scaleNote } = appData.waterConsumption;
+      const ticks = ['1 billion', '10', '100', '1 trillion', '10', '100'];
+      // Starts half a step before the first gridline, at 10^8.5
+      const position = value => (Math.log10(value) - 8.5) / ticks.length * 100;
+
+      const axis = ticks.map((tick, i) =>
+        `<span style="left: ${(i + 0.5) / ticks.length * 100}%">${tick}</span>`).join('');
+
+      const rows = [...items].sort(byValueDescending).map(item => {
+        const [from, to] = (item.range || [item.value, item.value]).map(position);
+        return `
+        <div class="dot-row">
+          <div class="dot-label">
+            <div class="bar-label">${item.label}</div>
+            <div class="bar-sublabel">${cite(item.sublabel)}</div>
+          </div>
+          <div class="dot-plot" aria-hidden="true">
+            <span class="dot ${item.group}" style="left: ${from.toFixed(2)}%; --span: ${(to - from).toFixed(2)}%"></span>
+          </div>
+          <div class="bar-value">${item.displayValue}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('waterDotPlot').innerHTML = `
+        <div class="dot-rows" style="--steps: ${ticks.length}">
+          <div class="dot-row" aria-hidden="true"><div class="dot-axis">${axis}</div></div>
+          ${rows}
+        </div>
+        <p class="chart-note">${scaleNote}</p>`;
+    }
+
+    // A second total marks an uncertain share, drawn as a striped segment
+    function renderOnSiteShare() {
+      document.getElementById('onSiteShareChart').innerHTML = appData.boundaries.onSiteShare.map(item => {
+        const shares = item.total.map(total => item.onSite / total * 100);
+        const low = Math.min(...shares), high = Math.max(...shares);
+        const range = [...new Set([low, high].map(Math.round))].join('-');
+        return `
+        <div class="bar-item">
+          ${barHeader({ ...item, displayValue: `${range}% on site` })}
+          <div class="bar-track split">
+            <div class="bar-fill ai" style="width: ${low.toFixed(2)}%"></div>
+            ${high > low ? `<div class="bar-fill uncertain" style="width: ${(high - low).toFixed(2)}%"></div>` : ''}
+          </div>
+        </div>`;
+      }).join('');
     }
 
     function renderWaterComparisons() {
-      const container = document.getElementById('waterComparisons');
-      const items = appData.waterConsumption.items;
+      const byId = id => appData.waterConsumption.items.find(i => i.id === id);
+      const golf = byId('golf_courses');
+      const chatgpt = byId('chatgpt_annual');
 
-      const chatgptItem = items.find(i => i.id === 'chatgpt_annual');
-      const infraItem = items.find(i => i.id === 'us_infrastructure_leaks');
-      const golfItem = items.find(i => i.id === 'golf_courses');
-      const cornItem = items.find(i => i.id === 'corn_irrigation');
+      const cards = [
+        byId('us_infrastructure_leaks'),
+        { ...golf, notes: `${golf.notes}. Roughly 2.3x the water footprint of all the world's data centres, AI or not.` },
+        byId('corn_irrigation'),
+        { ...chatgpt, tone: 'good' }
+      ];
+      const maxValue = Math.max(...cards.map(item => item.value));
 
-      container.innerHTML = `
-        <div class="comparison-card" style="--card-accent: linear-gradient(135deg, ${infraItem.color} 0%, #dc2626 100%)">
-          <div class="card-icon" style="background: rgba(239, 68, 68, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${infraItem.color}" stroke-width="2">
-              <path d="M4 14h6v7H4z"/>
-              <path d="M14 9h6v12h-6z"/>
-              <path d="M2 21h20"/>
-            </svg>
-          </div>
-          <h3 class="card-title">${infraItem.label}</h3>
-          <div class="card-value" style="color: ${infraItem.color}">${infraItem.displayValue}</div>
+      document.getElementById('waterComparisons').innerHTML = cards.map(item => `
+        <div class="comparison-card${toneClass(item)}">
+          <h3 class="card-title">${item.label}</h3>
+          <div class="card-value">${item.displayValue}</div>
           <p class="card-unit">litres per year</p>
-          <p class="card-insight">${infraItem.notes}</p>
+          <div class="scale" style="--v: ${item.value}; --max: ${maxValue}"></div>
+          <p class="card-insight">${item.notes}</p>
         </div>
-
-        <div class="comparison-card" style="--card-accent: linear-gradient(135deg, ${golfItem.color} 0%, #16a34a 100%)">
-          <div class="card-icon" style="background: rgba(34, 197, 94, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${golfItem.color}" stroke-width="2">
-              <circle cx="12" cy="18" r="3"/>
-              <path d="M12 2v13"/>
-              <path d="M12 5l7-2v6l-7 2"/>
-            </svg>
-          </div>
-          <h3 class="card-title">${golfItem.label}</h3>
-          <div class="card-value" style="color: ${golfItem.color}">${golfItem.displayValue}</div>
-          <p class="card-unit">litres per year</p>
-          <p class="card-insight">${golfItem.notes}. Roughly 2.3x the water footprint of all the world's data centres, AI or not.</p>
-        </div>
-
-        <div class="comparison-card" style="--card-accent: linear-gradient(135deg, ${cornItem.color} 0%, #ca8a04 100%)">
-          <div class="card-icon" style="background: rgba(234, 179, 8, 0.1);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${cornItem.color}" stroke-width="2">
-              <path d="M12 2v20"/>
-              <path d="M12 8c-3 0-5-2-5-5 3 0 5 2 5 5z"/>
-              <path d="M12 8c3 0 5-2 5-5-3 0-5 2-5 5z"/>
-              <path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z"/>
-              <path d="M12 14c3 0 5-2 5-5-3 0-5 2-5 5z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">${cornItem.label}</h3>
-          <div class="card-value" style="color: ${cornItem.color}">${cornItem.displayValue}</div>
-          <p class="card-unit">litres per year</p>
-          <p class="card-insight">${cornItem.notes}</p>
-        </div>
-
-        <div class="comparison-card" style="--card-accent: var(--gradient-purple)">
-          <div class="card-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
-              <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
-              <path d="M12 2a10 10 0 0 1 10 10"/>
-            </svg>
-          </div>
-          <h3 class="card-title">${chatgptItem.label}</h3>
-          <div class="card-value text-gradient">${chatgptItem.displayValue}</div>
-          <p class="card-unit">litres per year</p>
-          <p class="card-insight">${chatgptItem.notes}</p>
-        </div>
-      `;
+      `).join('');
     }
 
     function renderMythBusters() {
@@ -2937,12 +2769,15 @@
       const myths = appData.mythBusters;
 
       container.innerHTML = myths.map(m => `
-        <div class="myth-card animate-on-scroll">
-          <span class="myth-label">Claim</span>
-          <p class="myth-text">${m.myth}</p>
-          <span class="reality-label">Data</span>
-          <p class="reality-text">${m.reality}</p>
-          <p class="myth-source">Source: ${m.source}</p>
+        <div class="myth-card">
+          <div>
+            <p class="myth-label">Claim</p>
+            <p class="myth-text">${m.myth}</p>
+          </div>
+          <div>
+            <p class="reality-label">Data</p>
+            <p class="reality-text">${cite(m.reality)}</p>
+          </div>
         </div>
       `).join('');
     }
@@ -2952,182 +2787,67 @@
       const perspectives = appData.perspectives;
 
       container.innerHTML = perspectives.map(p => `
-        <div class="perspective-card animate-on-scroll">
+        <div class="perspective-card${toneClass(p)}">
           <h3 class="perspective-title">${p.title}</h3>
-          <p class="perspective-fact">${p.fact}</p>
-          <p class="perspective-comparison">${p.comparison}</p>
-          <p class="perspective-takeaway">${p.context}</p>
+          <p class="perspective-fact">${cite(p.fact)}</p>
+          <p class="perspective-comparison">${cite(p.comparison)}</p>
+          ${p.context ? `<p class="perspective-takeaway">${cite(p.context)}</p>` : ''}
         </div>
       `).join('');
     }
 
     function renderEnergyBarChart() {
-      const container = document.getElementById('energyBarChart');
-      const items = appData.energyConsumption.items;
+      const { items, scaleNote } = appData.energyConsumption;
 
       // Filter out the 2024 Gemini comparison for chart clarity
-      const chartItems = items.filter(i => i.id !== 'gemini_query_2024');
+      const chartItems = items
+        .filter(i => i.id !== 'gemini_query_2024')
+        .map(i => ({ ...i, sublabel: i.notes }))
+        .sort(byValueDescending);
 
-      // Sort items by value (largest to smallest)
-      const sortedItems = [...chartItems].sort((a, b) => b.value - a.value);
-
-      // Linear scale so bar length is true to the numbers; a px min-width
-      // keeps sub-pixel bars visible, flagged in their sublabel
-      const maxValue = sortedItems[0].value;
-
-      container.innerHTML = sortedItems.map(item => {
-        const pct = item.value / maxValue * 100;
-        const clamped = pct < 0.1;
-        const sublabel = [item.notes, clamped ? 'bar drawn at minimum visible width' : ''].filter(Boolean).join(' - ');
-        return `
-            <div class="bar-item">
-              <div class="bar-header">
-                <div>
-                  <div class="bar-label">${item.label}</div>
-                  ${sublabel ? `<div class="bar-sublabel">${sublabel}</div>` : ''}
-                </div>
-                <div class="bar-value" style="color: ${item.color}">${item.displayValue}</div>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width: 0%; min-width: 3px; background: ${item.color};" data-width="${pct.toFixed(4)}%"></div>
-              </div>
-            </div>
-          `;
-      }).join('') + `
-        <div class="bar-sublabel" style="margin-top: 16px;">${appData.energyConsumption.scaleNote}</div>
-      `;
-
-      // Animate bars
-      setTimeout(() => {
-        container.querySelectorAll('.bar-fill').forEach(bar => {
-          bar.style.width = bar.dataset.width;
-        });
-      }, 100);
+      renderBars('energyBarChart', chartItems, scaleNote);
     }
 
-    function renderTrainingChart() {
-      const ctx = document.getElementById('trainingChart').getContext('2d');
+    function renderTrainingBars() {
+      const { models, chartNote } = appData.aiTraining;
 
-      // Wh per user = GWh x 1e9 / (millions x 1e6) = GWh x 1000 / millions
-      const usersMillions = [100, 200, 300, 400, 500, 600, 700, 800, 900];
-      const seriesDefs = [
-        { id: 'grok4', color: '#ef4444' },
-        { id: 'gemini_ultra', color: '#f59e0b' },
-        { id: 'gpt4', color: '#8b5cf6' },
-        { id: 'llama31_405b', color: '#06b6d4' },
-        { id: 'deepseek_v3', color: '#22c55e' },
-        { id: 'llama4_maverick', color: '#ec4899' }
-      ];
-      const datasets = seriesDefs.map(def => {
-        const model = appData.aiTraining.models.find(m => m.id === def.id);
-        return {
-          label: `${model.label.replace(' Training', '')} (${model.year}, ${model.energyDisplay})`,
-          data: usersMillions.map(n => +(model.energyGWh * 1000 / n).toFixed(1)),
-          borderColor: def.color,
-          backgroundColor: 'transparent',
-          fill: false,
-          tension: 0.4,
-          pointBackgroundColor: def.color,
-          pointBorderColor: '#fff',
-          pointBorderWidth: 1,
-          pointRadius: 3,
-          pointHoverRadius: 5
-        };
-      });
+      const chartItems = models
+        .filter(model => model.basis)
+        .map(model => ({
+          label: `${model.label.replace(' Training', '')} (${model.year})`,
+          sublabel: `${model.basis}. ${model.perUserWh.users900M} Wh per user across 900M users`,
+          displayValue: model.energyDisplay,
+          value: model.energyGWh,
+          year: model.year,
+          group: 'ai'
+        }))
+        .sort((a, b) => a.year - b.year || byValueDescending(a, b));
 
-      document.getElementById('trainingChartNote').textContent = appData.aiTraining.chartNote;
-
-      new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: usersMillions.map(n => n + 'M'),
-          datasets: datasets
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              display: true,
-              labels: {
-                color: '#a1a1aa',
-                usePointStyle: true,
-                padding: 20
-              }
-            },
-            tooltip: {
-              backgroundColor: '#1a1a24',
-              titleColor: '#f5f5f7',
-              bodyColor: '#a1a1aa',
-              borderColor: 'rgba(255,255,255,0.1)',
-              borderWidth: 1,
-              padding: 12,
-              callbacks: {
-                label: function(context) {
-                  return context.dataset.label.split(' (')[0] + ': ' + Number(context.raw).toLocaleString() + ' Wh per user';
-                }
-              }
-            }
-          },
-          scales: {
-            x: {
-              title: {
-                display: true,
-                text: 'Number of Users',
-                color: '#71717a'
-              },
-              grid: {
-                color: 'rgba(255,255,255,0.05)'
-              },
-              ticks: {
-                color: '#71717a'
-              }
-            },
-            y: {
-              title: {
-                display: true,
-                text: 'Watt-hours per User',
-                color: '#71717a'
-              },
-              grid: {
-                color: 'rgba(255,255,255,0.05)'
-              },
-              ticks: {
-                color: '#71717a'
-              }
-            }
-          }
-        }
-      });
+      renderBars('trainingChart', chartItems, chartNote);
     }
 
+    let usersChart;
+
+    // Chart.js copies colours at creation, so a theme change redraws the chart
     function renderUsersChart() {
+      usersChart?.destroy();
+      Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+      Chart.defaults.animation = false;
+      Chart.defaults.color = cssVar('--ink-2');
+      Chart.defaults.borderColor = cssVar('--rule');
+
       const ctx = document.getElementById('usersChart').getContext('2d');
       const userData = appData.chatgptUsers.global.weeklyActive;
 
-      new Chart(ctx, {
+      usersChart = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: userData.map(d => d.date),
           datasets: [{
-            label: 'Weekly Active Users',
+            label: 'Weekly active users',
             data: userData.map(d => d.users / 1000000),
-            backgroundColor: [
-              'rgba(139, 92, 246, 0.8)',
-              'rgba(99, 102, 241, 0.8)',
-              'rgba(59, 130, 246, 0.8)',
-              'rgba(6, 182, 212, 0.8)',
-              'rgba(34, 197, 94, 0.8)'
-            ],
-            borderColor: [
-              '#8b5cf6',
-              '#6366f1',
-              '#3b82f6',
-              '#06b6d4',
-              '#22c55e'
-            ],
-            borderWidth: 2,
-            borderRadius: 8
+            backgroundColor: cssVar('--ai'),
+            maxBarThickness: 72
           }]
         },
         options: {
@@ -3138,96 +2858,40 @@
               display: false
             },
             tooltip: {
-              backgroundColor: '#1a1a24',
-              titleColor: '#f5f5f7',
-              bodyColor: '#a1a1aa',
-              borderColor: 'rgba(255,255,255,0.1)',
+              backgroundColor: cssVar('--bg'),
+              titleColor: cssVar('--ink'),
+              bodyColor: cssVar('--ink'),
+              borderColor: cssVar('--ink-2'),
               borderWidth: 1,
+              cornerRadius: 2,
               padding: 12,
-              callbacks: {
-                label: function(context) {
-                  return context.raw + ' million users';
-                }
-              }
+              callbacks: { label: context => context.raw + ' million users' }
             }
           },
           scales: {
-            x: {
-              grid: {
-                display: false
-              },
-              ticks: {
-                color: '#a1a1aa'
-              }
-            },
+            x: { grid: { display: false } },
             y: {
-              title: {
-                display: true,
-                text: 'Users (millions)',
-                color: '#71717a'
-              },
-              grid: {
-                color: 'rgba(255,255,255,0.05)'
-              },
-              ticks: {
-                color: '#71717a',
-                callback: function(value) {
-                  return value + 'M';
-                }
-              }
+              title: { display: true, text: 'Users (millions)' },
+              ticks: { callback: value => value + 'M' }
             }
           }
         }
       });
     }
 
-    function initScrollAnimations() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      });
-
-      document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        observer.observe(el);
-      });
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
     // Theme toggle functionality
     function initTheme() {
-      const themeToggle = document.getElementById('themeToggle');
-      const darkIcon = document.getElementById('darkIcon');
-      const lightIcon = document.getElementById('lightIcon');
-      const html = document.documentElement;
+      const root = document.documentElement;
 
-      // Get saved theme or default to dark
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      html.setAttribute('data-theme', savedTheme);
-      updateIcons(savedTheme);
-
-      themeToggle.addEventListener('click', () => {
-        const currentTheme = html.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-        html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateIcons(newTheme);
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', root.dataset.theme);
+        renderUsersChart();
       });
-
-      function updateIcons(theme) {
-        if (theme === 'dark') {
-          darkIcon.style.display = 'block';
-          lightIcon.style.display = 'none';
-        } else {
-          darkIcon.style.display = 'none';
-          lightIcon.style.display = 'block';
-        }
-      }
     }
 
     // Initialise

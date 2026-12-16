@@ -8,15 +8,15 @@
   "waterConsumption": {
     "unit": "litres/year",
     "unitDisplay": "litres per year",
-    "scaleNote": "Bar lengths are drawn to scale (linear). The bottom five bars are shown at the minimum visible width - at true scale each would be thinner than a pixel, and ChatGPT's cooling-water bar would be about 1/140,000th of the top bar.",
+    "scaleNote": "Gaps are far bigger than they look here: ChatGPT's cooling water is about 1/140,000th of global network losses. The bars below are drawn to scale.",
     "items": [
       {
         "id": "global_network_losses",
-        "label": "<u>Global</u> Water Network Losses",
+        "label": "<u>Global</u> water network losses",
         "sublabel": "Modelled estimate, not a census",
         "value": 126054153000000,
         "displayValue": "~126 trillion",
-        "color": "#dc2626",
+        "group": "other",
         "icon": "pipe",
         "source": "Liemberger & Wyatt 2019 (IWA), cited by ASCE",
         "sourceUrl": "https://infrastructurereportcard.org/cat-item/drinking-water-infrastructure/",
@@ -25,11 +25,11 @@
       },
       {
         "id": "corn_irrigation",
-        "label": "US Corn Irrigation",
+        "label": "US corn irrigation",
         "sublabel": "Irrigation water only, not rainfall",
         "value": 20440000000000,
         "displayValue": "20.4 trillion",
-        "color": "#eab308",
+        "group": "other",
         "icon": "corn",
         "source": "USDA NASS Irrigation Survey 2023",
         "sourceUrl": "https://www.nass.usda.gov/Newsroom/2024/10-31-2024.php",
@@ -38,11 +38,11 @@
       },
       {
         "id": "us_infrastructure_leaks",
-        "label": "US Treated Water Lost to Leaks",
+        "label": "US treated water lost to leaks",
         "sublabel": "~6 billion gallons lost every day",
         "value": 8290000000000,
         "displayValue": "8.3 trillion",
-        "color": "#ef4444",
+        "group": "other",
         "icon": "pipe",
         "source": "EPA / ASCE",
         "sourceUrl": "https://www.epa.gov/watersense/statistics-and-facts",
@@ -51,11 +51,11 @@
       },
       {
         "id": "residential_leaks",
-        "label": "US Household Leaks",
+        "label": "US household leaks",
         "sublabel": "Dripping taps, toilets, pipes",
         "value": 3406869000000,
         "displayValue": "3.41 trillion",
-        "color": "#f97316",
+        "group": "other",
         "icon": "faucet",
         "source": "EPA WaterSense",
         "sourceUrl": "https://www.epa.gov/watersense/statistics-and-facts",
@@ -64,11 +64,11 @@
       },
       {
         "id": "golf_courses",
-        "label": "US Golf Courses",
+        "label": "US golf courses",
         "sublabel": "~16,000 courses nationwide",
         "value": 2010000000000,
         "displayValue": "2.01 trillion",
-        "color": "#22c55e",
+        "group": "other",
         "icon": "golf",
         "source": "GCSAA/USGA National Water Survey (Dec 2025)",
         "sourceUrl": "https://gcsaa.org/who-we-are/media/news-release/2025-news-releases/2025/12/30/golf-courses-reduce-water-usage-by-31-percent-according-to-national-survey",
@@ -77,11 +77,11 @@
       },
       {
         "id": "all_datacentres_global",
-        "label": "All <u>Global</u> Data Centres",
+        "label": "All <u>global</u> data centres",
         "sublabel": "AI or not; incl. electricity, chip-making and fuel supply water, 2025",
         "value": 885000000000,
         "displayValue": "885 billion",
-        "color": "#e879f9",
+        "group": "ai",
         "icon": "datacenter",
         "source": "IEA World Energy Outlook 2026, Box 1.10",
         "sourceUrl": "https://www.iea.org/reports/world-energy-outlook-2026",
@@ -90,11 +90,12 @@
       },
       {
         "id": "ai_global_all",
-        "label": "All <u>Global</u> AI Data Centres",
+        "range": [312000000000, 765000000000],
+        "label": "All <u>global</u> AI data centres",
         "sublabel": "Incl. water behind their electricity (Scope 1+2); top of range exceeds the IEA's ~590 billion for all data centres on this boundary",
         "value": 540000000000,
         "displayValue": "312-765 billion",
-        "color": "#a855f7",
+        "group": "ai",
         "icon": "ai",
         "source": "de Vries (VU Amsterdam) / UC Riverside via IEEE Spectrum",
         "sourceUrl": "https://spectrum.ieee.org/ai-water-usage",
@@ -103,11 +104,11 @@
       },
       {
         "id": "us_datacenters_onsite",
-        "label": "All US Data Centres, On-site Cooling",
+        "label": "All US data centres, on-site cooling",
         "sublabel": "Scope 1 only; every workload, not just AI",
         "value": 66000000000,
         "displayValue": "66 billion",
-        "color": "#c084fc",
+        "group": "ai",
         "icon": "datacenter",
         "source": "LBNL 2024 US Data Center Energy Usage Report",
         "sourceUrl": "https://escholarship.org/uc/item/32d6m0d1",
@@ -116,11 +117,11 @@
       },
       {
         "id": "google_datacenters",
-        "label": "Google Data Centres + Offices (<u>Global</u>)",
+        "label": "Google data centres + offices (<u>global</u>)",
         "sublabel": "All Google operations, consumption, 2025",
         "value": 41140000000,
         "displayValue": "41.1 billion",
-        "color": "#4285f4",
+        "group": "ai",
         "icon": "datacenter",
         "source": "Google Environmental Report",
         "sourceUrl": "https://sustainability.google/google-2026-environmental-report/",
@@ -129,11 +130,11 @@
       },
       {
         "id": "microsoft_datacenters",
-        "label": "Microsoft (<u>Global</u>, Consumption)",
+        "label": "Microsoft (<u>global</u>, consumption)",
         "sublabel": "Whole company, FY2025; withdrawal was 13.3 billion L",
         "value": 8170000000,
         "displayValue": "8.17 billion",
-        "color": "#0ea5e9",
+        "group": "ai",
         "icon": "datacenter",
         "source": "Microsoft Environmental Data Fact Sheet 2026",
         "sourceUrl": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
@@ -142,11 +143,12 @@
       },
       {
         "id": "chatgpt_grid_water",
-        "label": "ChatGPT Electricity Water (<u>Global</u>, Annual)",
+        "range": [5000000000, 10000000000],
+        "label": "ChatGPT electricity water (<u>global</u>, annual)",
         "sublabel": "Rough estimate: OpenAI's US-site rate applied to global queries; range depends on how hydro is counted",
         "value": 7600000000,
         "displayValue": "5-10 billion",
-        "color": "#a78bfa",
+        "group": "ai",
         "icon": "ai",
         "source": "Derived from OpenAI, Inference Water and Energy Use (Dec 2026)",
         "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
@@ -155,11 +157,11 @@
       },
       {
         "id": "chatgpt_annual",
-        "label": "ChatGPT Cooling Water (<u>Global</u>, Annual)",
+        "label": "ChatGPT cooling water (<u>global</u>, annual)",
         "sublabel": "On-site cooling only, all queries",
         "value": 885000000,
         "displayValue": "~0.9 billion",
-        "color": "#8b5cf6",
+        "group": "ai",
         "icon": "ai",
         "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
         "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
@@ -188,21 +190,21 @@
         "value": 45,
         "unit": "mL",
         "source": "Mistral Large 2 lifecycle analysis (July 2025)",
-        "notes": "Not comparable with Google's figure: Mistral's is a full lifecycle estimate (electricity, hardware manufacture, construction), Google's is on-site cooling only"
+        "notes": "Not comparable with Google's figure: Mistral's includes electricity and hardware manufacture but not training, Google's is on-site cooling only"
       },
       "comparison": "A single dripping tap wastes 11,000+ litres/year - equivalent to ~11 million average ChatGPT queries (on-site cooling)"
     }
   },
   "energyConsumption": {
     "unit": "kWh",
-    "scaleNote": "Bar lengths are drawn to scale (linear). Even so, the sub-1 Wh query bars are only a few pixels wide - at true scale a typical ChatGPT query is about 1/360th of an hour of big-screen TV. AI video generation is left off this chart because it would flatten everything else: a 10-second Sora 2 clip is an estimated ~1,000 Wh (1 kWh), roughly 3,000x a typical ChatGPT query - see 'Energy Varies by AI Task Type' below.",
+    "scaleNote": "Bar lengths are drawn to scale (linear). Even so, the sub-1 Wh query bars are only a few pixels wide - at true scale a typical ChatGPT query is about 1/360th of an hour of big-screen TV. AI video generation is left off this chart because it would flatten everything else: a 10-second Sora 2 clip is an estimated ~1,000 Wh (1 kWh), roughly 3,000x a typical ChatGPT query - see 'Energy varies by AI task type' below.",
     "items": [
       {
         "id": "gemini_query",
-        "label": "Google Gemini Query",
+        "label": "Google Gemini query",
         "value": 0.00024,
         "displayValue": "0.24 Wh",
-        "color": "#4285f4",
+        "group": "ai",
         "source": "Google (Official)",
         "sourceUrl": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
         "year": 2025,
@@ -210,10 +212,10 @@
       },
       {
         "id": "chatgpt_query",
-        "label": "ChatGPT Query (median)",
+        "label": "ChatGPT query (median)",
         "value": 0.00033,
         "displayValue": "0.33 Wh",
-        "color": "#8b5cf6",
+        "group": "ai",
         "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
         "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
         "year": 2026,
@@ -221,10 +223,10 @@
       },
       {
         "id": "chatgpt_query_average",
-        "label": "ChatGPT Query (average)",
+        "label": "ChatGPT query (average)",
         "value": 0.0029,
         "displayValue": "2.9 Wh",
-        "color": "#a78bfa",
+        "group": "ai",
         "source": "OpenAI, Inference Water and Energy Use (Dec 2026)",
         "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
         "year": 2026,
@@ -232,10 +234,10 @@
       },
       {
         "id": "gemini_query_2024",
-        "label": "Google Gemini Query (2024)",
+        "label": "Google Gemini query (2024)",
         "value": 0.008,
         "displayValue": "~8 Wh",
-        "color": "#ea4335",
+        "group": "ai",
         "source": "Google (Official)",
         "year": 2024,
         "notes": "Same query type, 12 months earlier - 33x less efficient (derived: 0.24 Wh x 33)"
@@ -245,27 +247,27 @@
         "label": "Google Search",
         "value": 0.0003,
         "displayValue": "0.3 Wh",
-        "color": "#34a853",
+        "group": "other",
         "source": "Google (2009 figure - stale baseline, no modern disclosure)",
         "year": 2009
       },
       {
         "id": "reasoning_query",
-        "label": "Reasoning Query (complex)",
+        "label": "Reasoning query (complex)",
         "value": 0.0039,
         "displayValue": "~3.9 Wh",
-        "color": "#ec4899",
+        "group": "ai",
         "source": "Epoch AI (o3-style estimate)",
         "sourceUrl": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
         "year": 2025,
-        "notes": "Epoch AI point estimate (~12x a typical query); measured open-model averages run higher at 25-30x (HF AI Energy Score v2, ML.Energy v3)"
+        "notes": "Epoch AI point estimate (~12x a typical query); measured open-model averages run higher at 25-30x[^hugging-face][^ml-energy]"
       },
       {
         "id": "image_generation",
-        "label": "AI Image Generation",
+        "label": "AI image generation",
         "value": 0.002,
         "displayValue": "0.1-4 Wh",
-        "color": "#f97316",
+        "group": "ai",
         "source": "Measured, 17 models (arXiv 2506.17016)",
         "sourceUrl": "https://arxiv.org/abs/2506.17016",
         "year": 2025,
@@ -273,10 +275,10 @@
       },
       {
         "id": "netflix_hour",
-        "label": "Netflix Streaming (1 hour HD)",
+        "label": "Netflix streaming (1 hour HD)",
         "value": 0.077,
         "displayValue": "77 Wh",
-        "color": "#e50914",
+        "group": "other",
         "source": "IEA / Carbon Trust (DIMPACT)",
         "sourceUrl": "https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines",
         "year": 2025,
@@ -287,7 +289,7 @@
         "label": "165 cm OLED TV (1 hour)",
         "value": 0.12,
         "displayValue": "120 Wh",
-        "color": "#0e7490",
+        "group": "other",
         "source": "RTINGS / Solar Tech Online",
         "sourceUrl": "https://www.rtings.com/tv/learn/led-oled-power-consumption-and-electricity-cost",
         "year": 2025,
@@ -379,6 +381,29 @@
     }
   },
   "boundaries": {
+    "onSiteShare": [
+      {
+        "label": "All data centres worldwide, 2025",
+        "sublabel": "The rest is electricity, chip-making and fuel supply[^iea-weo]",
+        "onSite": 240,
+        "total": [885],
+        "unit": "billion litres"
+      },
+      {
+        "label": "Meta, whole company, 2025",
+        "sublabel": "The rest is purchased electricity, before clean-energy contracts[^meta]",
+        "onSite": 2.99,
+        "total": [101.79],
+        "unit": "billion litres"
+      },
+      {
+        "label": "Average ChatGPT or Codex query",
+        "sublabel": "The rest is electricity at US sites. The striped part depends on how hydropower is counted[^openai]",
+        "onSite": 0.97,
+        "total": [6.67, 11.97],
+        "unit": "mL"
+      }
+    ],
     "title": "Why the Water Numbers Disagree",
     "explainer": "Resource figures depend on where the measurement boundary sits. Small numbers count only on-site cooling at query time; large numbers add the water consumed generating the electricity (Scope 2), chip fabrication (Scope 3), every AI data centre rather than one query, and projections of growth. Both can be arithmetically honest.",
     "bookends": {
@@ -431,11 +456,19 @@
       "plannedBuildsSource": "Guardian analysis of Cleanview and US Drought Monitor data, June 2026",
       "plannedBuildsUrl": "https://www.theguardian.com/us-news/2026/jun/08/datacenter-ai-drought-water",
       "sitingSwing": "Best vs worst distribution of US AI servers across states moves the 2030 water footprint by -52% to +354% (You et al., Nature Sustainability 2025)",
-      "texas": "Data centres drew ~0.75% of Texas water withdrawals in 2025 (43.5 billion gallons incl. power generation); projected 3-5% by 2030-2040 at 40-60 GW or 5-9% at 70-110 GW. Withdrawals, not consumption",
-      "texasSource": "UT Austin Bureau of Economic Geology, Water Requirements for Data Centers white paper (2025)",
+      "texas": "Data centres used ~0.6% of Texas water in 2025 (33 billion gallons, 13 billion of it on site). Scenario averages: 3.7% in 2030 at 40-70 GW and 5.8% in 2040 at 60-110 GW. At the 22 GW the grid operator expects, 2030 is 1.5%. The power-generation share is calculated from water consumed",
+      "texasSource": "UT Austin Bureau of Economic Geology, Water Requirements for Data Centers white paper (Dec 2025, updated Aug 2026)",
       "texasSourceUrl": "https://compass.beg.utexas.edu/files/publications/Water_Requirements_for_DC_White_Paper.pdf",
       "note": "Water is local: the same facility can be benign in a wet region and a real problem in a dry one. Quantity matters less than where it is drawn.",
-      "operatorResponse": "Sam Altman said in Feb 2026 that OpenAI's data centres had largely moved off evaporative cooling (CNBC), and OpenAI's Dec 2026 report describes a range of closed-loop and evaporative sites; it will publish water use only for future data centres it owns and operates; Project Rainier, the 2.2 GW AWS campus that trains Claude, is air-cooled ~98% of the year at an estimated PUE ~1.15, though AWS won't quantify operational water (MeasuredAI, from permits and utility filings); all new Microsoft designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026; owned data centres averaged 0.27 L/kWh in FY2025, 25% below 2022); Google aims to replenish 120% of the freshwater its data centres consume by 2030; Google, Meta and Microsoft publish water use by site or city, but that covers a small fraction of data centres"
+      "siteExamples": [
+        { "operator": "Microsoft", "site": "Phoenix, Arizona", "year": "FY2025", "withdrawnML": 981, "electricityMWh": 954206, "ref": "microsoft-data" },
+        { "operator": "Microsoft", "site": "Dublin, Ireland", "year": "FY2025", "withdrawnML": 18, "electricityMWh": 1308581, "ref": "microsoft-data" },
+        { "operator": "Microsoft", "site": "Melbourne, Australia", "year": "FY2025", "withdrawnML": 9, "electricityMWh": 12821, "ref": "microsoft-data" },
+        { "operator": "Microsoft", "site": "Sydney, Australia", "year": "FY2025", "withdrawnML": 8, "electricityMWh": 7704, "ref": "microsoft-data" },
+        { "operator": "Google", "site": "New Albany, Ohio", "year": 2025, "consumedML": 3163, "ref": "google-env" },
+        { "operator": "Google", "site": "New Albany, Ohio", "year": 2024, "consumedML": 1335, "ref": "google-env-2025" }
+      ],
+      "operatorResponse": "Sam Altman said in Feb 2026 that OpenAI's data centres had largely moved off evaporative cooling (CNBC), and OpenAI's Dec 2026 report describes a range of closed-loop and evaporative sites; it will publish water use only for future data centres it owns and operates; Project Rainier, the 2.2 GW AWS campus that trains Claude, is air-cooled ~98% of the year at an estimated PUE ~1.15, from permits and utility filings (MeasuredAI); AWS expects ~18 million gallons a year at full construction (Oct 2026); all new Microsoft designs since Aug 2024 use closed-loop chip-level cooling that evaporates no water (pilots in Phoenix and Wisconsin in 2026), though the under 10% of the Wisconsin site outside the loop uses water on the hottest days; owned Microsoft data centres averaged 0.27 L/kWh in FY2025, 25% below 2022; Google aims to replenish 120% of the freshwater its offices and data centres consume by 2030; Google, Meta and Microsoft publish water use by site or city, but that covers a small fraction of data centres"
     }
   },
   "videoVsText": {
@@ -534,7 +567,7 @@
       "year": 2023,
       "percentOfNational": 2.18,
       "comparison": "Comparable to domestic aviation (~2.5%)",
-      "source": "Harvard/UCLA Study (2023 data; hyperscale subset independently reproduced June 2026)"
+      "source": "Harvard/UCLA Study (2023 data; same team's June 2026 hyperscale study agrees)"
     },
     "carbonIntensity": {
       "dataCentreAverage": 548,
@@ -542,7 +575,7 @@
       "premium": 48,
       "unit": "g CO₂e/kWh",
       "reason": "95% of US data centres in locations with dirtier-than-average electricity due to 24/7 power needs",
-      "source": "Harvard/UCLA Study; independently reproduced (~545 g) by June 2026 hyperscale study"
+      "source": "Harvard/UCLA Study; ~545 g in the same team's June 2026 hyperscale study"
     },
     "regionalVariation": {
       "bestCase": { "location": "Quebec, Canada", "intensity": 32 },
@@ -567,7 +600,7 @@
     "electricityPrices": {
       "title": "The 2026 story: electricity prices",
       "pjmRecord": "$333.44/MW-day record capacity price (2027/28 auction, third consecutive record); $16.4B total market cost",
-      "attribution": "PJM's market monitor attributes 63% of the 2025/26 auction price increase ($9.3B recovered from customers) to data centres",
+      "attribution": "PJM's market monitor attributes 63% of the 2025/26 auction's $14.7B cost ($9.3B, recovered from customers) to existing and forecast data centres",
       "billImpact": "Residential bills in PJM states rising 1.5-5% from June 2026 (~$16-18/month in the worst-hit areas); NRDC projects up to $163B in PJM bill increases through 2033 (model-dependent scenario)",
       "ieaFinding": "No clear general relationship yet between data centre growth and electricity prices; bills can rise where network or generation costs are recovered from all users (World Energy Outlook 2026)",
       "sources": "PJM, Monitoring Analytics, Canary Media, IEEFA (Dec 2025 - 2026)"
@@ -661,6 +694,7 @@
       },
       {
         "id": "gpt4",
+        "basis": "Leaked data, unverified",
         "label": "GPT-4 Training",
         "parameters": "~200-280 billion (estimated)",
         "energyGWh": 50,
@@ -682,6 +716,7 @@
       },
       {
         "id": "gemini_ultra",
+        "basis": "Third-party estimate",
         "label": "Gemini 1.0 Ultra Training",
         "energyGWh": 70,
         "energyDisplay": "~70 GWh",
@@ -696,6 +731,7 @@
       },
       {
         "id": "llama31_405b",
+        "basis": "GPUs only, from disclosed GPU-hours",
         "label": "Llama 3.1 405B Training",
         "parameters": "405 billion",
         "energyGWh": 21.6,
@@ -712,6 +748,7 @@
       },
       {
         "id": "deepseek_v3",
+        "basis": "GPUs only, from disclosed GPU-hours",
         "label": "DeepSeek-V3 Training",
         "parameters": "671 billion (37B active)",
         "energyGWh": 1.95,
@@ -727,6 +764,7 @@
       },
       {
         "id": "llama4_maverick",
+        "basis": "GPUs only, from disclosed GPU-hours",
         "label": "Llama 4 Maverick Training",
         "parameters": "400 billion (17B active, 128 experts)",
         "energyGWh": 1.67,
@@ -739,10 +777,11 @@
         "source": "Derived from Meta's model card: 2.38M H100 GPU-hours x 700 W (GPU-only)",
         "sourceUrl": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md",
         "year": 2025,
-        "notes": "An eighth of Llama 3.1 405B's training energy a year earlier - mixture-of-experts efficiency. Scout used ~3.5 GWh (5.0M GPU-hours). GPU-only; 645 tCO2e location-based, offset to zero market-based"
+        "notes": "About a thirteenth of Llama 3.1 405B's training energy a year earlier - mixture-of-experts efficiency. Scout used ~3.5 GWh (5.0M GPU-hours). GPU-only; 645 tCO2e location-based, offset to zero market-based"
       },
       {
         "id": "grok4",
+        "basis": "Third-party estimate",
         "label": "Grok 4 Training",
         "energyGWh": 310,
         "energyDisplay": "~310 GWh",
@@ -909,70 +948,77 @@
   },
   "perspectives": [
     {
-      "title": "Household Leaks",
+      "title": "Household leaks",
+      "tone": "good",
       "fact": "A single dripping tap wastes 11,000+ litres per year",
       "comparison": "Equivalent to the on-site cooling water of ~11 million average ChatGPT queries",
-      "context": "EPA estimates 10% of US homes have leaks wasting 340+ litres daily"
+      "context": "EPA estimates 10% of US homes have leaks wasting 340+ litres daily[^epa]"
     },
     {
-      "title": "Daily Media Consumption",
-      "fact": "Average American watches 6 hours 45 minutes of TV/streaming per day",
-      "comparison": "Uses 520 Wh daily vs ~10 Wh for average ChatGPT use (3-4 queries)",
-      "context": "Sources: eMarketer, Nielsen (2025)"
+      "title": "Daily media consumption",
+      "tone": "good",
+      "fact": "Average American watches 6 hours 45 minutes of TV/streaming per day[^tv-hours]",
+      "comparison": "Uses 520 Wh daily vs ~10 Wh for average ChatGPT use (3-4 queries)"
     },
     {
-      "title": "Streaming Energy",
+      "title": "Streaming energy",
+      "tone": "good",
       "fact": "1 hour of Netflix streaming uses 77 Wh",
       "comparison": "Equivalent to ~230 typical ChatGPT queries or ~27 average ones - and ~72% of it is your TV, not the data centre",
       "context": "Video streaming accounts for ~60% of global internet traffic"
     },
     {
-      "title": "Golf Course Water Use",
+      "title": "Golf course water use",
+      "tone": "good",
       "fact": "US golf courses use 2.01 trillion litres of water per year",
-      "comparison": "Roughly 2.3x every data centre on Earth, AI or not - including water for their electricity, chips and fuel supply (IEA)",
+      "comparison": "Roughly 2.3x every data centre on Earth, AI or not - including water for their electricity, chips and fuel supply[^iea-weo]",
       "context": "~16,000 courses serving 29.1 million golfers vs 1.2 billion weekly ChatGPT users"
     },
     {
-      "title": "Corn and Ethanol",
+      "title": "Corn and ethanol",
+      "tone": "good",
       "fact": "US corn irrigation draws ~20.4 trillion litres per year - and ~35-40% of the crop is burned as car fuel",
       "comparison": "26-65x the water footprint of all global AI data centres",
-      "context": "Each litre of ethanol carries a ~1,200-1,500 litre water footprint (USDA/Water Resources Research). Different water kinds: irrigation is largely non-potable; data centre cooling is often municipal"
+      "context": "Each litre of ethanol carries a ~1,200-1,500 litre water footprint.[^ethanol] Different water kinds: irrigation is largely non-potable; data centre cooling is often municipal"
     },
     {
-      "title": "Same Industry, 170x Apart",
+      "title": "Same industry, 170x apart",
       "fact": "Mistral discloses 45 mL of water per reply; Google discloses 0.26 mL per prompt",
       "comparison": "The two figures count different things",
-      "context": "Mistral's is a lifecycle estimate covering electricity, hardware manufacture and construction; Google's is on-site cooling only. Adding electricity water at OpenAI's US rate would lift Google's figure only ~3-5x"
+      "context": "Mistral's covers electricity and hardware manufacture but not training;[^mistral] Google's is on-site cooling only. Adding electricity water at OpenAI's US rate would lift Google's figure only ~3-5x"
     },
     {
-      "title": "Water is Local",
-      "fact": "~2/3 of new US data centres since 2022 are in high water-stress areas",
+      "title": "Water is local",
+      "tone": "caution",
+      "fact": "~2/3 of new US data centres since 2022 are in high water-stress areas[^bloomberg]",
       "comparison": "The same facility can be benign in a wet region and a problem in a dry one",
-      "context": "Bloomberg / S&P Global; a Jun 2026 Guardian analysis found 517 of 809 planned US facilities on drought-hit land. Few data centres publish site-level water use"
+      "context": "A Jun 2026 Guardian analysis[^guardian] found 517 of 809 planned US facilities on drought-hit land. Few data centres publish site-level water use"
     },
     {
-      "title": "Reasoning Costs Tokens",
-      "fact": "Reasoning modes use 25-30x more energy than standard queries on average",
+      "title": "Reasoning costs tokens",
+      "tone": "caution",
+      "fact": "Reasoning modes use 25-30x more energy than standard queries on average[^hugging-face][^ml-energy]",
       "comparison": "Extreme cases measured at 150-700x, driven by ~10x more output tokens",
-      "context": "Measured: Hugging Face AI Energy Score v2, ML.Energy v3 (Dec 2025). One visible query can be many hidden ones"
+      "context": "Measured in Dec 2025. One visible query can be many hidden ones"
     },
     {
-      "title": "Electricity Prices",
-      "fact": "Data centres drove 63% of the record PJM capacity price increase - $9.3B recovered from customers",
-      "comparison": "Residential bills in PJM states rising 1.5-5% from June 2026",
-      "context": "PJM market monitor / Canary Media. The strongest evidence yet of AI's cost to ordinary bill-payers"
+      "title": "Electricity prices",
+      "tone": "caution",
+      "fact": "Data centres accounted for 63% of PJM's 2025/26 capacity auction cost - $9.3B recovered from customers[^market-monitor]",
+      "comparison": "Residential bills in PJM states rising 1.5-5% from June 2026[^canary]",
+      "context": "The strongest evidence yet of AI's cost to ordinary bill-payers"
     },
     {
-      "title": "Commuting Emissions",
+      "title": "Commuting emissions",
       "fact": "One year of average US car commuting uses 1,066 litres of fuel",
       "comparison": "Produces approximately 2.5 tonnes of CO₂",
       "context": "69% of Americans drive alone to work"
     },
     {
-      "title": "Claude's Undisclosed Footprint",
-      "fact": "Anthropic holds ~40% of enterprise LLM API spend but publishes no query volume or per-query figures",
-      "comparison": "Only 6% consumer reach, yet the largest enterprise share - an API-shaped footprint",
-      "context": "Menlo Ventures (year-end 2025); Pew (Feb 2026). With no disclosed volume or per-query data, Claude's total footprint can't be independently estimated"
+      "title": "Claude's undisclosed footprint",
+      "fact": "Anthropic holds ~40% of enterprise LLM API spend (year-end 2025)[^menlo] but publishes no query volume or per-query figures",
+      "comparison": "Only 6% consumer reach (Feb 2026),[^pew] yet the largest enterprise share - an API-shaped footprint",
+      "context": "With no disclosed volume or per-query data, Claude's total footprint can't be independently estimated"
     }
   ],
   "keyInsights": [
@@ -1010,38 +1056,31 @@
   "mythBusters": [
     {
       "myth": "AI is destroying the climate",
-      "reality": "US data centres are 2.18% of national emissions (2023 data) - comparable to aviation. The concern is the trajectory: global data centre electricity grew 17% in 2025, with AI-focused facilities up ~50%.",
-      "source": "Harvard/UCLA Study; IEA Key Questions on Energy and AI"
+      "reality": "US data centres are 2.18% of national emissions (2023 data)[^harvard] - comparable to aviation. The concern is the trajectory: global data centre electricity grew 17% in 2025, with AI-focused facilities up ~50%.[^iea-questions]"
     },
     {
       "myth": "Every AI query wastes massive resources",
-      "reality": "A typical query uses 0.24-0.33 Wh, like microwaving for 1 second, and at most ~5 drops of on-site water. Heavy use is different: OpenAI's average is 2.9 Wh, ~9x its median, because of long agentic jobs. Reasoning modes (25-30x) and video generation (~3,000x) are the other outliers.",
-      "source": "Google, OpenAI, HF AI Energy Score"
+      "reality": "A typical query uses 0.24-0.33 Wh,[^google-ai][^openai] like microwaving for 1 second, and at most ~5 drops of on-site water. Heavy use is different: OpenAI's average is 2.9 Wh, ~9x its median, because of long agentic jobs. Reasoning modes (25-30x)[^hugging-face] and video generation (~3,000x) are the other outliers."
     },
     {
       "myth": "Each query uses a bottle of water",
-      "reality": "On-site, Google reports 0.26 mL (median) and OpenAI 0.97 mL (average). The water behind the electricity adds 6-11 mL to OpenAI's average query (US sites). Even counting that, the viral ~500 mL figure is at least 40x higher: it was an estimate for an older model writing a 100-word email.",
-      "source": "Google, OpenAI, UC Riverside"
+      "reality": "On-site, Google reports 0.26 mL (median)[^google-ai] and OpenAI 0.97 mL (average).[^openai] The water behind the electricity adds 6-11 mL to OpenAI's average query (US sites). Even counting that, the viral ~500 mL figure is at least 40x higher: it was an estimate for an older model writing a 100-word email.[^washington-post]"
     },
     {
       "myth": "AI efficiency isn't improving",
-      "reality": "Inference cost per token fell ~50x/year (Epoch AI) and Google reports a 33x per-query gain. OpenAI's average energy per query fell 27% from March to July 2026. But reasoning models spend ~10x more tokens, so energy per query can still rise.",
-      "source": "Epoch AI, Google, OpenAI, ML.Energy"
+      "reality": "Inference cost per token fell ~50x/year[^epoch-prices] and Google reports a 33x per-query gain.[^google-ai] OpenAI's average energy per query fell 27% from March to July 2026.[^openai] But reasoning models spend ~10x more tokens,[^ml-energy] so energy per query can still rise."
     },
     {
       "myth": "Data centres run on clean energy",
-      "reality": "95% of US data centres sit on dirtier-than-average grids (48% above US average carbon intensity, independently reproduced in 2026), ~2/3 of new builds are in water-stressed areas, and the near-term buildout is gas-heavy.",
-      "source": "Harvard/UCLA, S&P Global, RBC"
+      "reality": "95% of US data centres sit on dirtier-than-average grids (48% above US average carbon intensity,[^harvard] and the same in that team's 2026 study of hyperscale sites[^hyperscale]), ~2/3 of new builds are in water-stressed areas,[^bloomberg] and the near-term buildout is gas-heavy.[^rbc]"
     },
     {
       "myth": "Training is the main energy cost",
-      "reality": "Over a model's lifetime, inference is estimated at 60-90% of the footprint. Early in a model's life training weighs more: one OpenAI flagship's pretraining worked out at 2.43 Wh per query served by October 2026, falling 34% a month. Frontier training isn't monotonically growing either: GPT-5 used less training compute than GPT-4.5.",
-      "source": "Epoch AI, UNU-INWEH, OpenAI"
+      "reality": "Over a model's lifetime, inference is estimated at 60-90% of the footprint.[^epoch-query][^unu] Early in a model's life training weighs more: one OpenAI flagship's pretraining worked out at 2.43 Wh per query served by October 2026, falling 34% a month.[^openai] Frontier training isn't monotonically growing either: GPT-5 used less training compute than GPT-4.5.[^epoch-gpt5]"
     },
     {
       "myth": "The water numbers must be lies - they differ by 1,000x",
-      "reality": "OpenAI's 0.97 mL is on-site cooling for one average query. Morgan Stanley's ~1 trillion litres covers every AI data centre in 2028, including power-generation and chip-fab water. Both can be arithmetically honest. Check the boundary, the scope and the year.",
-      "source": "OpenAI, Morgan Stanley, USGS"
+      "reality": "OpenAI's 0.97 mL[^openai] is on-site cooling for one average query. Morgan Stanley's ~1 trillion litres[^morgan-stanley] covers every AI data centre in 2028, including power-generation and chip-fab water. Both can be arithmetically honest. Check the boundary, the scope and the year."
     }
   ],
   "quotes": [
@@ -1069,6 +1108,61 @@
       "source": "BIS"
     }
   ],
+  "references": {
+    "openai": { "label": "OpenAI, Inference Water and Energy Use (Dec 2026)", "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf" },
+    "google-ai": { "label": "Google, Measuring the environmental impact of AI inference (Aug 2025)", "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" },
+    "morgan-stanley": { "label": "Morgan Stanley forecast (Sep 2025), reported by the Times of Oman", "url": "https://timesofoman.com/article/162474-ai-data-centres-to-drive-11-fold-rise-in-global-water-consumption-by-2028-morgan-stanley" },
+    "cornell": { "label": "You et al., Cornell, Nature Sustainability (2025)", "url": "https://www.nature.com/articles/s41893-025-01681-y" },
+    "usgs": { "label": "US Geological Survey, Estimated Use of Water in the United States in 2015 (Circular 1441)", "url": "https://pubs.usgs.gov/publication/cir1441" },
+    "usgs-consumption": { "label": "US Geological Survey, Thermoelectric Power Water Use", "url": "https://www.usgs.gov/mission-areas/water-resources/science/thermoelectric-power-water-use" },
+    "iea-weo": { "label": "IEA, World Energy Outlook 2026", "url": "https://www.iea.org/reports/world-energy-outlook-2026" },
+    "iea-questions": { "label": "IEA, Key Questions on Energy and AI (Apr 2026)", "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai" },
+    "meta": { "label": "Meta, 2026 Sustainability Report", "url": "https://sustainability.atmeta.com/wp-content/uploads/2026/08/Meta-2026-Sustainability-Report.pdf" },
+    "uc-riverside": { "label": "Han et al., UC Riverside, arXiv 2612.11647 (preprint)", "url": "https://arxiv.org/abs/2612.11647" },
+    "masanet": { "label": "Masanet, review of 31 studies, arXiv 2610.04735 (preprint)", "url": "https://arxiv.org/abs/2610.04735" },
+    "bloomberg": { "label": "Bloomberg and S&P Global, AI Is Draining Water From Areas That Need It Most (2025)", "url": "https://www.bloomberg.com/graphics/2025-ai-impacts-data-centers-water-data/" },
+    "guardian": { "label": "The Guardian, data centres planned on drought-hit land (Jun 2026)", "url": "https://www.theguardian.com/us-news/2026/jun/08/datacenter-ai-drought-water" },
+    "rainier": { "label": "ABC57, Amazon details water and energy usage at New Carlisle data centre (Oct 2026)", "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center" },
+    "microsoft-wisconsin": { "label": "Microsoft, Made in Wisconsin (Sep 2025)", "url": "https://blogs.microsoft.com/on-the-issues/2025/09/18/made-in-wisconsin-the-worlds-most-powerful-ai-datacenter/" },
+    "microsoft-data": { "label": "Microsoft, 2026 Environmental Data Fact Sheet, Table 15", "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf" },
+    "google-env": { "label": "Google, 2026 Environmental Report", "url": "https://sustainability.google/files/google-2026-environmental-report.pdf" },
+    "google-env-2025": { "label": "Google, 2025 Environmental Report", "url": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf" },
+    "mistral": { "label": "Mistral, Our contribution to a global environmental standard for AI (Jul 2025)", "url": "https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai" },
+    "ut-austin": { "label": "UT Austin Bureau of Economic Geology, water requirements for data centres white paper (updated Aug 2026)", "url": "https://compass.beg.utexas.edu/files/publications/Water_Requirements_for_DC_White_Paper.pdf" },
+    "tv-hours": { "label": "eMarketer and Nielsen, US TV and streaming time (2025)" },
+    "epoch-burden": { "label": "Epoch AI, How persistent is the inference cost burden?", "url": "https://epoch.ai/gradient-updates/how-persistent-is-the-inference-cost-burden" },
+    "epoch-prices": { "label": "Epoch AI, LLM inference price trends", "url": "https://epoch.ai/data-insights/llm-inference-price-trends" },
+    "epoch-grok": { "label": "Epoch AI, Grok 4 training resources", "url": "https://epoch.ai/data-insights/grok-4-training-resources" },
+    "epoch-gpt5": { "label": "Epoch AI, Why GPT-5 used less training compute than GPT-4.5", "url": "https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont" },
+    "epoch-query": { "label": "Epoch AI, How much energy does ChatGPT use?", "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use" },
+    "microsoft-joule": { "label": "Oviedo et al., Microsoft, Joule (Apr 2026)", "url": "https://www.microsoft.com/en-us/research/publication/energy-use-of-ai-inference-efficiency-pathways-and-test-time-scaling/" },
+    "microsoft-preprint": { "label": "Oviedo et al., Microsoft, arXiv 2509.20241 (preprint of the Joule paper)", "url": "https://arxiv.org/abs/2509.20241" },
+    "hugging-face": { "label": "Hugging Face, AI Energy Score v2 (Dec 2025)", "url": "https://huggingface.co/blog/sasha/ai-energy-score-v2" },
+    "ml-energy": { "label": "ML.Energy, Leaderboard v3 (Dec 2025)", "url": "https://ml.energy/blog/measurement/energy/diagnosing-inference-energy-consumption-with-the-mlenergy-leaderboard-v30/" },
+    "stanford": { "label": "Stanford, Foundation Model Transparency Index, Anthropic report (Dec 2025)", "url": "https://crfm.stanford.edu/fmti/December-2025/company-reports/Anthropic_FinalReport_FMTI2025.html" },
+    "lbnl": { "label": "LBNL, US Data Center Energy Usage Report, 2025 Update (Jun 2026)", "url": "https://escholarship.org/uc/item/33m6w3x0" },
+    "harvard": { "label": "Guidi et al., Harvard/UCLA, Environmental Burden of United States Data Centers, arXiv 2411.09786 (preprint)", "url": "https://arxiv.org/abs/2411.09786" },
+    "hyperscale": { "label": "Guidi et al., Carbon Emissions and Energy Consumption of US Hyperscale Data Centers, arXiv 2606.05420 (Jun 2026)", "url": "https://arxiv.org/abs/2606.05420" },
+    "harvard-location": { "label": "Harvard/UCLA study, carbon intensity by grid location" },
+    "aemo": { "label": "AEMO, 2026 Electricity Statement of Opportunities", "url": "https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-electricity-statement-of-opportunities.pdf?rev=4f2e73fbd906456288198fdbc24b335a&sc_lang=en" },
+    "pjm": { "label": "PJM, 2027/28 capacity auction results (Dec 2025)", "url": "https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/" },
+    "market-monitor": { "label": "Monitoring Analytics, analysis of the 2025/26 PJM capacity auction, Part G (Jun 2025)", "url": "https://www.monitoringanalytics.com/reports/Reports/2025/IMM_Analysis_of_the_20252026_RPM_Base_Residual_Auction_Part_G_20250603_Revised.pdf" },
+    "canary": { "label": "Canary Media, PJM's capacity costs hit record (Dec 2025)", "url": "https://www.canarymedia.com/articles/data-centers/pjm-record-capacity-costs-rising-bills" },
+    "ieefa": { "label": "IEEFA, Projected data center growth spurs PJM capacity prices by factor of 10", "url": "https://ieefa.org/resources/projected-data-center-growth-spurs-pjm-capacity-prices-factor-10" },
+    "nrdc": { "label": "NRDC, Building Data Centers Without Breaking PJM", "url": "https://www.nrdc.org/bio/tom-rutigliano/building-data-centers-without-breaking-pjm" },
+    "carbon-brief": { "label": "Carbon Brief, AI: Five charts that put data-centre energy use and emissions into context", "url": "https://www.carbonbrief.org/ai-five-charts-that-put-data-centre-energy-use-and-emissions-into-context/" },
+    "bis": { "label": "Bank for International Settlements, Annual Economic Report 2026", "url": "https://www.bis.org/publ/arpdf/ar2026e1.htm" },
+    "llama4": { "label": "Meta, Llama 4 model card", "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md" },
+    "deepseek": { "label": "DeepSeek-V3 technical report", "url": "https://arxiv.org/abs/2412.19437" },
+    "sbn": { "label": "Hannah Ritchie, Sustainability by Numbers (Aug 2025)", "url": "https://hannahritchie.substack.com/p/ai-footprint-august-2025" },
+    "pew": { "label": "Pew Research Center, Americans and AI 2026", "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/" },
+    "washington-post": { "label": "UC Riverside estimate in The Washington Post (Sep 2024)", "url": "https://www.washingtonpost.com/technology/2024/09/18/energy-ai-use-electricity-water-data-centers/" },
+    "epa": { "label": "US EPA WaterSense, Statistics and Facts", "url": "https://www.epa.gov/watersense/statistics-and-facts" },
+    "ethanol": { "label": "USDA; Water Resources Research, ethanol water footprint" },
+    "menlo": { "label": "Menlo Ventures, 2025: The State of Generative AI in the Enterprise", "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/" },
+    "unu": { "label": "UNU-INWEH, environmental cost of AI's energy use", "url": "https://unu.edu/inweh/news/environmental-cost-of-AIs-Enrgy-Use-carbon-water-and-land-footprints" },
+    "rbc": { "label": "RBC, data centre power outlook" }
+  },
   "credits": {
     "framing": "The measurement-boundary framing of the water section was prompted by Hank Green's video 'Why is Everyone So Wrong About AI Water Use?' (June 2026). Figures were independently verified against primary sources; where his numbers didn't hold (corn total, the 'training is 50%' claim), the verified figures are used instead.",
     "url": "https://youtu.be/H_c6MWk7PQc"
