@@ -93,6 +93,27 @@ test('a page with windowTile opens tiled to the left, full height, clear of the 
   }
 });
 
+test('a page with windowMaximised opens maximised, restores to its default size, and phones ignore it', async t => {
+  // the example site's page, then smcleod.net's
+  const [path] = (await present([['/tools/maximised/'], ['/tools/ai-consumption/']]))[0] || [];
+  if (!path) return t.skip('no page with windowMaximised on this site');
+  const key = 'tool:' + path;
+  for (const vp of [desktop, laptop]) {
+    const page = await opened(vp, path, key), at = `${vp.width}x${vp.height}`;
+    const { win: w, desk, dock } = await layout(page, key);
+    assert.ok(w.l - desk.l <= 8 && desk.r - w.r <= 8, `the desk's full width: ${at} ${JSON.stringify(w)}`);
+    assert.ok(w.b <= dock.t && dock.t - w.b <= 30, `reaches down to the dock: ${at}`);
+    await page.locator('.win:not([hidden])', { has: page.locator(`.view[data-key="${key}"]`) }).getByRole('button', { name: 'Restore' }).click();
+    const { win: r, icons } = await layout(page, key);
+    assert.ok(r.l >= icons.r + 4 && r.w <= desk.w * 0.85, `restores to the app's default size: ${at} ${JSON.stringify(r)}`);
+    assert.deepEqual(page.errors, []);
+    await page.context().close();
+  }
+  const page = await opened(phone, path, key);
+  assert.equal(await page.getByRole('button', { name: 'Restore' }).count(), 0, 'not maximised on a phone');
+  await page.context().close();
+});
+
 test('About this desktop opens just right of the Posts window, top edges level, when there is room', async t => {
   if (!(await fetch(env.base + '/about-desktop/')).ok) return t.skip('no /about-desktop/ on this site');
   for (const vp of [desktop, laptop]) {

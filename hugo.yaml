@@ -105,6 +105,7 @@ params:
           - { page: /vram-estimator }
           - { page: /tools/tiers }
           - { page: /tools/quantisation-dashboard }
+          - { page: /tools/ai-consumption }
           - { page: /terminal }
           - { page: /screensaver }
           - { page: /sketch }

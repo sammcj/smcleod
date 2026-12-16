@@ -95,6 +95,7 @@ windowWidth: 880          # default window width for this page in any app (px; p
 windowHeight: 546         # default window height, likewise; a page with either size opens centred, clamped to the desk
 windowBesidePosts: true   # with a size: no taller than the Posts window, and just right of its home spot when it fits there
 windowTile: 60            # tile to the left: full height, from just right of the desktop icons to 60% of the desk's width
+windowMaximised: true     # open maximised; Restore gives the window its default size
 hideTitle: true           # keep the page's <h1> for screen readers but hide it, for a page whose window title says it all
 folderWeight: 1           # in a folder, list this page after the others (sorted by title), lowest weight first
 math: true                # load MathJax (\( \), \[ \], $$ $$); prose with those delimiters also triggers it

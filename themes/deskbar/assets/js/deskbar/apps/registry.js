@@ -22,7 +22,7 @@
 // view showing that page to the element with that id. A view can set scrollTo(id) to do this its own way.
 import { h } from '../lib/dom.js';
 import { safeDecode } from '../lib/format.js';
-import { createWindow, addView, findView, focusView, renderTabs, deskRect, tabH, allViews, activeView, iconsRight, clearOfIcons, retile, postsHome, isPhone } from '../wm/windows.js';
+import { createWindow, addView, findView, focusView, renderTabs, deskRect, tabH, allViews, activeView, iconsRight, clearOfIcons, retile, postsHome, isPhone, snapTo } from '../wm/windows.js';
 import { S } from '../wm/state.js';
 import { snapRect, GAP } from '../wm/snap.js';
 import * as router from '../router.js';
@@ -94,6 +94,8 @@ function open(app, page, opts) {
     kin.tabsEl.querySelector('.tab.on .tt')?.focus({ preventScroll: true });
   } else if (fresh) {
     createWindow(v, geometry(app, page));
+    // windowMaximised: Restore goes back to the size above. Phones show every window full screen anyway (D17)
+    if (page.maximised && !isPhone()) snapTo(v.win, 'max');
     // side by side rather than piled up, and clear of an open Posts window (wm/windows.js retile)
     if (app.tile) {
       v.tile = app.kind;
