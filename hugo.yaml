@@ -44,10 +44,10 @@ params:
     favicon: /favicon-32x32.png
     icons:
       - { name: Posts, url: /posts/, icon: folder }
-      - { page: /photos }
       - { page: /tools }
       - { page: /favourites }
       - { page: /projects }
+      - { page: /photos }
       - { name: Sam, url: /about/, icon: person }
       - { page: /control-panel }
       - { page: /chiptunes }

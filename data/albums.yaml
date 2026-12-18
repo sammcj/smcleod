@@ -74,17 +74,14 @@
 - id: jimothy
   title: Jimothy
   source: { type: post, slug: rest-in-peace-jimothy }
-  # photo numbers as the post orders them (12 is 13.jpeg, 16 is 19.jpeg, 35 is 38.jpeg)
-  exclude: [12, 16, 35]
+  # photo numbers as the post orders them (11 is 13.jpeg, 15 is 19.jpeg, 34 is 38.jpeg)
+  exclude: [11, 15, 34]
 - id: castle-hill
   title: Castle Hill winter trip 2016
   source: { type: post, slug: castle-hill-winter-trip-2016-photos }
 - id: silvia
   title: Rancilio Silvia upgrade
   source: { type: post, slug: rancilio-silvia-upgrade }
-- id: dalle-2
-  title: DALL-E 2 selected works
-  source: { type: post, slug: dalle-2-selected-works }
 - id: albums-2017
   title: Album picks 2017
   source: { type: post, slug: top-album-picks-for-2017 }

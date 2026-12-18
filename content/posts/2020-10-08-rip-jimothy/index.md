@@ -25,7 +25,6 @@ You magnificent girl, you brought me 14 years of love and happiness
 ![](https://github.com/sammcj/smcleod_files/blob/master/images/rip_jimothy/4.jpeg?raw=true)
 ![](https://github.com/sammcj/smcleod_files/blob/master/images/rip_jimothy/5.jpeg?raw=true)
 ![](https://github.com/sammcj/smcleod_files/blob/master/images/rip_jimothy/6.jpeg?raw=true)
-![](https://github.com/sammcj/smcleod_files/blob/master/images/rip_jimothy/8.jpeg?raw=true)
 ![](https://github.com/sammcj/smcleod_files/blob/master/images/rip_jimothy/9.jpeg?raw=true)
 ![](https://github.com/sammcj/smcleod_files/blob/master/images/rip_jimothy/10.jpeg?raw=true)
 ![](https://github.com/sammcj/smcleod_files/blob/master/images/rip_jimothy/11.jpeg?raw=true)
